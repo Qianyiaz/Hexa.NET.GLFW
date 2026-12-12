@@ -94,6 +94,118 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
+        public static GLFWwindowPtr CreateWindow(int width, int height, string title, ref GLFWmonitor monitor, GLFWwindowPtr share)
+        {
+            byte* pStr0 = null;
+            int pStrSize0 = 0;
+            if (title != null)
+            {
+                pStrSize0 = Utils.GetByteCountUTF8(title);
+                if (pStrSize0 >= Utils.MaxStackallocSize)
+                {
+                    pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
+                }
+                else
+                {
+                    byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
+                    pStr0 = pStrStack0;
+                }
+
+                int pStrOffset0 = Utils.EncodeStringUTF8(title, pStr0, pStrSize0);
+                pStr0[pStrOffset0] = 0;
+            }
+
+            fixed (GLFWmonitor* pmonitor = &monitor)
+            {
+                GLFWwindowPtr ret = CreateWindowNative(width, height, pStr0, (GLFWmonitor*)pmonitor, (GLFWwindow*)share);
+                if (pStrSize0 >= Utils.MaxStackallocSize)
+                {
+                    Utils.Free(pStr0);
+                }
+
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function creates a window and its associated OpenGL or OpenGL ES<br/>
+        /// context.  Most of the options controlling how the window and its context<br/>
+        /// should be created are specified with [window hints](<br/>
+        /// Successful creation does not change which context is current.  Before you<br/>
+        /// can use the newly created context, you need to<br/>
+        /// [make it current](<br/>
+        /// For information about the `share`<br/>
+        /// parameter, see <br/>
+        /// The created window, framebuffer and context may differ from what you<br/>
+        /// requested, as not all parameters and hints are<br/>
+        /// [hard constraints](<br/>
+        /// This includes the size of the<br/>
+        /// window, especially for full screen windows.  To query the actual attributes<br/>
+        /// of the created window, framebuffer and context, see <br/>
+        /// <br/>
+        /// and <br/>
+        /// To create a full screen window, you need to specify the monitor the window<br/>
+        /// will cover.  If no monitor is specified, the window will be windowed mode.<br/>
+        /// Unless you have a way for the user to choose a specific monitor, it is<br/>
+        /// recommended that you pick the primary monitor.  For more information on how<br/>
+        /// to query connected monitors, see <br/>
+        /// For full screen windows, the specified size becomes the resolution of the<br/>
+        /// window's _desired video mode_.  As long as a full screen window is not<br/>
+        /// iconified, the supported video mode most closely matching the desired video<br/>
+        /// mode is set for the specified monitor.  For more information about full<br/>
+        /// screen windows, including the creation of so called _windowed full screen_<br/>
+        /// or _borderless full screen_ windows, see <br/>
+        /// Once you have created the window, you can switch it between windowed and<br/>
+        /// full screen mode with <br/>
+        /// This will not affect its<br/>
+        /// OpenGL or OpenGL ES context.<br/>
+        /// By default, newly created windows use the placement recommended by the<br/>
+        /// window system.  To create the window at a specific position, set the <br/>
+        /// and <br/>
+        /// window hints before creation.  To<br/>
+        /// restore the default behavior, set either or both hints back to<br/>
+        /// `GLFW_ANY_POSITION`.<br/>
+        /// As long as at least one full screen window is not iconified, the screensaver<br/>
+        /// is prohibited from starting.<br/>
+        /// Window systems put limits on window sizes.  Very large or very small window<br/>
+        /// dimensions may be overridden by the window system on creation.  Check the<br/>
+        /// actual [size](<br/>
+        /// after creation.<br/>
+        /// The [swap interval](<br/>
+        /// is not set during window creation and<br/>
+        /// the initial value may vary depending on driver settings and defaults.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// [bundle-guide]: https://developer.apple.com/library/mac/documentation/CoreFoundation/Conceptual/CFBundles/<br/>
+        /// <br/>
+        /// [hidpi-guide]: https://developer.apple.com/library/mac/documentation/GraphicsAnimation/Conceptual/HighResolutionOSX/Explained/Explained.html<br/>
+        /// <br/>
+        /// <br/>
+        /// [libdecor]: https://gitlab.freedesktop.org/libdecor/libdecor<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// _safety This function must only be called from the main thread.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
         public static GLFWwindowPtr CreateWindow(int width, int height, byte* title, GLFWmonitorPtr monitor, ref GLFWwindow share)
         {
             fixed (GLFWwindow* pshare = &share)
@@ -4962,78 +5074,6 @@ namespace Hexa.NET.GLFW
         public static void SetWindowMonitor(GLFWwindowPtr window, GLFWmonitorPtr monitor, int xpos, int ypos, int width, int height, int refreshRate)
         {
             SetWindowMonitorNative((GLFWwindow*)window, (GLFWmonitor*)monitor, xpos, ypos, width, height, refreshRate);
-        }
-
-        /// <summary>
-        /// <br/>
-        /// This function sets the monitor that the window uses for full screen mode or,<br/>
-        /// if the monitor is `NULL`, makes it windowed mode.<br/>
-        /// When setting a monitor, this function updates the width, height and refresh<br/>
-        /// rate of the desired video mode and switches to the video mode closest to it.<br/>
-        /// The window position is ignored when setting a monitor.<br/>
-        /// When the monitor is `NULL`, the position, width and height are used to<br/>
-        /// place the window content area.  The refresh rate is ignored when no monitor<br/>
-        /// is specified.<br/>
-        /// If you only wish to update the resolution of a full screen window or the<br/>
-        /// size of a windowed mode window, see <br/>
-        /// When a window transitions from full screen to windowed mode, this function<br/>
-        /// restores any previous window settings such as whether it is decorated,<br/>
-        /// floating, resizable, has size or aspect ratio limits, etc.<br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// _safety This function must only be called from the main thread.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static void SetWindowMonitor(ref GLFWwindow window, GLFWmonitorPtr monitor, int xpos, int ypos, int width, int height, int refreshRate)
-        {
-            fixed (GLFWwindow* pwindow = &window)
-            {
-                SetWindowMonitorNative((GLFWwindow*)pwindow, (GLFWmonitor*)monitor, xpos, ypos, width, height, refreshRate);
-            }
-        }
-
-        /// <summary>
-        /// <br/>
-        /// This function sets the monitor that the window uses for full screen mode or,<br/>
-        /// if the monitor is `NULL`, makes it windowed mode.<br/>
-        /// When setting a monitor, this function updates the width, height and refresh<br/>
-        /// rate of the desired video mode and switches to the video mode closest to it.<br/>
-        /// The window position is ignored when setting a monitor.<br/>
-        /// When the monitor is `NULL`, the position, width and height are used to<br/>
-        /// place the window content area.  The refresh rate is ignored when no monitor<br/>
-        /// is specified.<br/>
-        /// If you only wish to update the resolution of a full screen window or the<br/>
-        /// size of a windowed mode window, see <br/>
-        /// When a window transitions from full screen to windowed mode, this function<br/>
-        /// restores any previous window settings such as whether it is decorated,<br/>
-        /// floating, resizable, has size or aspect ratio limits, etc.<br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// _safety This function must only be called from the main thread.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static void SetWindowMonitor(GLFWwindowPtr window, ref GLFWmonitor monitor, int xpos, int ypos, int width, int height, int refreshRate)
-        {
-            fixed (GLFWmonitor* pmonitor = &monitor)
-            {
-                SetWindowMonitorNative((GLFWwindow*)window, (GLFWmonitor*)pmonitor, xpos, ypos, width, height, refreshRate);
-            }
         }
     }
 }

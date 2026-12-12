@@ -44,6 +44,41 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
+        public static string GetJoystickButtonsS(int jid, int* count)
+        {
+            string ret = Utils.DecodeStringUTF8(GetJoystickButtonsNative(jid, count));
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function returns the state of all buttons of the specified joystick.<br/>
+        /// Each element in the array is either `GLFW_PRESS` or `GLFW_RELEASE`.<br/>
+        /// For backward compatibility with earlier versions that did not have <br/>
+        /// the button array also includes all hats, each<br/>
+        /// represented as four buttons.  The hats are in the same order as returned by<br/>
+        /// __glfwGetJoystickHats__ and are in the order _up_, _right_, _down_ and<br/>
+        /// _left_.  To disable these extra buttons, set the <br/>
+        /// init hint before initialization.<br/>
+        /// If the specified joystick is not present this function will return `NULL`<br/>
+        /// but will not generate an error.  This can be used instead of first calling<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// _lifetime The returned array is allocated and freed by GLFW.  You<br/>
+        /// should not free it yourself.  It is valid until the specified joystick is<br/>
+        /// disconnected or the library is terminated.<br/>
+        /// <br/>
+        /// _safety This function must only be called from the main thread.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
         public static byte* GetJoystickButtons(int jid, ref int count)
         {
             fixed (int* pcount = &count)
@@ -2710,7 +2745,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwGetInstanceProcAddress")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<void> GetInstanceProcAddressNative(VkInstance instance, byte* procname);
+        internal static partial delegate*<void> GetInstanceProcAddressNative(void* instance, byte* procname);
         /// <summary>
         /// <br/>
         /// This function returns the address of the specified Vulkan core or extension<br/>
@@ -2741,7 +2776,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<void> GetInstanceProcAddress(VkInstance instance, byte* procname)
+        public static delegate*<void> GetInstanceProcAddress(void* instance, byte* procname)
         {
             delegate*<void> ret = GetInstanceProcAddressNative(instance, procname);
             return ret;
@@ -2777,7 +2812,43 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<void> GetInstanceProcAddress(VkInstance instance, in byte procname)
+        public static delegate*<void> GetInstanceProcAddress(nint instance, byte* procname)
+        {
+            delegate*<void> ret = GetInstanceProcAddressNative((void*)instance, procname);
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function returns the address of the specified Vulkan core or extension<br/>
+        /// function for the specified instance.  If instance is set to `NULL` it can<br/>
+        /// return any function exported from the Vulkan loader, including at least the<br/>
+        /// following functions:<br/>
+        /// - `vkEnumerateInstanceExtensionProperties`<br/>
+        /// - `vkEnumerateInstanceLayerProperties`<br/>
+        /// - `vkCreateInstance`<br/>
+        /// - `vkGetInstanceProcAddr`<br/>
+        /// If Vulkan is not available on the machine, this function returns `NULL` and<br/>
+        /// generates a <br/>
+        /// error.  Call <br/>
+        /// to check whether Vulkan is at least minimally available.<br/>
+        /// This function is equivalent to calling `vkGetInstanceProcAddr` with<br/>
+        /// a platform-specific query of the Vulkan loader as a fallback.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _lifetime The returned function pointer is valid until the library<br/>
+        /// is terminated.<br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static delegate*<void> GetInstanceProcAddress(void* instance, in byte procname)
         {
             fixed (byte* pprocname = &procname)
             {
@@ -2816,7 +2887,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<void> GetInstanceProcAddress(VkInstance instance, ReadOnlySpan<byte> procname)
+        public static delegate*<void> GetInstanceProcAddress(void* instance, ReadOnlySpan<byte> procname)
         {
             fixed (byte* pprocname = procname)
             {
@@ -2855,7 +2926,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<void> GetInstanceProcAddress(VkInstance instance, string procname)
+        public static delegate*<void> GetInstanceProcAddress(void* instance, string procname)
         {
             byte* pStr0 = null;
             int pStrSize0 = 0;
@@ -2877,6 +2948,144 @@ namespace Hexa.NET.GLFW
             }
 
             delegate*<void> ret = GetInstanceProcAddressNative(instance, pStr0);
+            if (pStrSize0 >= Utils.MaxStackallocSize)
+            {
+                Utils.Free(pStr0);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function returns the address of the specified Vulkan core or extension<br/>
+        /// function for the specified instance.  If instance is set to `NULL` it can<br/>
+        /// return any function exported from the Vulkan loader, including at least the<br/>
+        /// following functions:<br/>
+        /// - `vkEnumerateInstanceExtensionProperties`<br/>
+        /// - `vkEnumerateInstanceLayerProperties`<br/>
+        /// - `vkCreateInstance`<br/>
+        /// - `vkGetInstanceProcAddr`<br/>
+        /// If Vulkan is not available on the machine, this function returns `NULL` and<br/>
+        /// generates a <br/>
+        /// error.  Call <br/>
+        /// to check whether Vulkan is at least minimally available.<br/>
+        /// This function is equivalent to calling `vkGetInstanceProcAddr` with<br/>
+        /// a platform-specific query of the Vulkan loader as a fallback.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _lifetime The returned function pointer is valid until the library<br/>
+        /// is terminated.<br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static delegate*<void> GetInstanceProcAddress(nint instance, in byte procname)
+        {
+            fixed (byte* pprocname = &procname)
+            {
+                delegate*<void> ret = GetInstanceProcAddressNative((void*)instance, (byte*)pprocname);
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function returns the address of the specified Vulkan core or extension<br/>
+        /// function for the specified instance.  If instance is set to `NULL` it can<br/>
+        /// return any function exported from the Vulkan loader, including at least the<br/>
+        /// following functions:<br/>
+        /// - `vkEnumerateInstanceExtensionProperties`<br/>
+        /// - `vkEnumerateInstanceLayerProperties`<br/>
+        /// - `vkCreateInstance`<br/>
+        /// - `vkGetInstanceProcAddr`<br/>
+        /// If Vulkan is not available on the machine, this function returns `NULL` and<br/>
+        /// generates a <br/>
+        /// error.  Call <br/>
+        /// to check whether Vulkan is at least minimally available.<br/>
+        /// This function is equivalent to calling `vkGetInstanceProcAddr` with<br/>
+        /// a platform-specific query of the Vulkan loader as a fallback.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _lifetime The returned function pointer is valid until the library<br/>
+        /// is terminated.<br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static delegate*<void> GetInstanceProcAddress(nint instance, ReadOnlySpan<byte> procname)
+        {
+            fixed (byte* pprocname = procname)
+            {
+                delegate*<void> ret = GetInstanceProcAddressNative((void*)instance, (byte*)pprocname);
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function returns the address of the specified Vulkan core or extension<br/>
+        /// function for the specified instance.  If instance is set to `NULL` it can<br/>
+        /// return any function exported from the Vulkan loader, including at least the<br/>
+        /// following functions:<br/>
+        /// - `vkEnumerateInstanceExtensionProperties`<br/>
+        /// - `vkEnumerateInstanceLayerProperties`<br/>
+        /// - `vkCreateInstance`<br/>
+        /// - `vkGetInstanceProcAddr`<br/>
+        /// If Vulkan is not available on the machine, this function returns `NULL` and<br/>
+        /// generates a <br/>
+        /// error.  Call <br/>
+        /// to check whether Vulkan is at least minimally available.<br/>
+        /// This function is equivalent to calling `vkGetInstanceProcAddr` with<br/>
+        /// a platform-specific query of the Vulkan loader as a fallback.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _lifetime The returned function pointer is valid until the library<br/>
+        /// is terminated.<br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static delegate*<void> GetInstanceProcAddress(nint instance, string procname)
+        {
+            byte* pStr0 = null;
+            int pStrSize0 = 0;
+            if (procname != null)
+            {
+                pStrSize0 = Utils.GetByteCountUTF8(procname);
+                if (pStrSize0 >= Utils.MaxStackallocSize)
+                {
+                    pStr0 = Utils.Alloc<byte>(pStrSize0 + 1);
+                }
+                else
+                {
+                    byte* pStrStack0 = stackalloc byte[pStrSize0 + 1];
+                    pStr0 = pStrStack0;
+                }
+
+                int pStrOffset0 = Utils.EncodeStringUTF8(procname, pStr0, pStrSize0);
+                pStr0[pStrOffset0] = 0;
+            }
+
+            delegate*<void> ret = GetInstanceProcAddressNative((void*)instance, pStr0);
             if (pStrSize0 >= Utils.MaxStackallocSize)
             {
                 Utils.Free(pStr0);
@@ -2913,7 +3122,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwGetPhysicalDevicePresentationSupport")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial int GetPhysicalDevicePresentationSupportNative(VkInstance instance, VkPhysicalDevice device, uint queuefamily);
+        internal static partial int GetPhysicalDevicePresentationSupportNative(void* instance, void* device, uint queuefamily);
         /// <summary>
         /// <br/>
         /// This function returns whether the specified queue family of the specified<br/>
@@ -2940,9 +3149,105 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetPhysicalDevicePresentationSupport(VkInstance instance, VkPhysicalDevice device, uint queuefamily)
+        public static int GetPhysicalDevicePresentationSupport(void* instance, void* device, uint queuefamily)
         {
             int ret = GetPhysicalDevicePresentationSupportNative(instance, device, queuefamily);
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function returns whether the specified queue family of the specified<br/>
+        /// physical device supports presentation to the platform GLFW was built for.<br/>
+        /// If Vulkan or the required window surface creation instance extensions are<br/>
+        /// not available on the machine, or if the specified instance was not created<br/>
+        /// with the required extensions, this function returns `GLFW_FALSE` and<br/>
+        /// generates a <br/>
+        /// error.  Call <br/>
+        /// to check whether Vulkan is at least minimally available and <br/>
+        /// to check what instance extensions are<br/>
+        /// required.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  For<br/>
+        /// synchronization details of Vulkan objects, see the Vulkan specification.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int GetPhysicalDevicePresentationSupport(nint instance, void* device, uint queuefamily)
+        {
+            int ret = GetPhysicalDevicePresentationSupportNative((void*)instance, device, queuefamily);
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function returns whether the specified queue family of the specified<br/>
+        /// physical device supports presentation to the platform GLFW was built for.<br/>
+        /// If Vulkan or the required window surface creation instance extensions are<br/>
+        /// not available on the machine, or if the specified instance was not created<br/>
+        /// with the required extensions, this function returns `GLFW_FALSE` and<br/>
+        /// generates a <br/>
+        /// error.  Call <br/>
+        /// to check whether Vulkan is at least minimally available and <br/>
+        /// to check what instance extensions are<br/>
+        /// required.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  For<br/>
+        /// synchronization details of Vulkan objects, see the Vulkan specification.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int GetPhysicalDevicePresentationSupport(void* instance, nint device, uint queuefamily)
+        {
+            int ret = GetPhysicalDevicePresentationSupportNative(instance, (void*)device, queuefamily);
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function returns whether the specified queue family of the specified<br/>
+        /// physical device supports presentation to the platform GLFW was built for.<br/>
+        /// If Vulkan or the required window surface creation instance extensions are<br/>
+        /// not available on the machine, or if the specified instance was not created<br/>
+        /// with the required extensions, this function returns `GLFW_FALSE` and<br/>
+        /// generates a <br/>
+        /// error.  Call <br/>
+        /// to check whether Vulkan is at least minimally available and <br/>
+        /// to check what instance extensions are<br/>
+        /// required.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  For<br/>
+        /// synchronization details of Vulkan objects, see the Vulkan specification.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int GetPhysicalDevicePresentationSupport(nint instance, nint device, uint queuefamily)
+        {
+            int ret = GetPhysicalDevicePresentationSupportNative((void*)instance, (void*)device, queuefamily);
             return ret;
         }
 
@@ -2990,7 +3295,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwCreateWindowSurface")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial int CreateWindowSurfaceNative(VkInstance instance, GLFWwindow* window, void** allocator, VkSurfaceKHR* surface);
+        internal static partial int CreateWindowSurfaceNative(void* instance, GLFWwindow* window, void** allocator, void** surface);
         /// <summary>
         /// <br/>
         /// This function creates a Vulkan surface for the specified window.<br/>
@@ -3033,7 +3338,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(VkInstance instance, GLFWwindowPtr window, void** allocator, VkSurfaceKHR* surface)
+        public static int CreateWindowSurface(void* instance, GLFWwindowPtr window, void** allocator, void** surface)
         {
             int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)window, allocator, surface);
             return ret;
@@ -3081,7 +3386,55 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(VkInstance instance, ref GLFWwindow window, void** allocator, VkSurfaceKHR* surface)
+        public static int CreateWindowSurface(nint instance, GLFWwindowPtr window, void** allocator, void** surface)
+        {
+            int ret = CreateWindowSurfaceNative((void*)instance, (GLFWwindow*)window, allocator, surface);
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function creates a Vulkan surface for the specified window.<br/>
+        /// If the Vulkan loader or at least one minimally functional ICD were not found,<br/>
+        /// this function returns `VK_ERROR_INITIALIZATION_FAILED` and generates a <br/>
+        /// error.  Call <br/>
+        /// to check whether<br/>
+        /// Vulkan is at least minimally available.<br/>
+        /// If the required window surface creation instance extensions are not<br/>
+        /// available or if the specified instance was not created with these extensions<br/>
+        /// enabled, this function returns `VK_ERROR_EXTENSION_NOT_PRESENT` and<br/>
+        /// generates a <br/>
+        /// error.  Call <br/>
+        /// to check what instance extensions are<br/>
+        /// required.<br/>
+        /// The window surface cannot be shared with another API so the window must<br/>
+        /// have been created with the [client api hint](<br/>
+        /// set to `GLFW_NO_API` otherwise it generates a <br/>
+        /// error<br/>
+        /// and returns `VK_ERROR_NATIVE_WINDOW_IN_USE_KHR`.<br/>
+        /// The window surface must be destroyed before the specified Vulkan instance.<br/>
+        /// It is the responsibility of the caller to destroy the window surface.  GLFW<br/>
+        /// does not destroy it for you.  Call `vkDestroySurfaceKHR` to destroy the<br/>
+        /// surface.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  For<br/>
+        /// synchronization details of Vulkan objects, see the Vulkan specification.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int CreateWindowSurface(void* instance, ref GLFWwindow window, void** allocator, void** surface)
         {
             fixed (GLFWwindow* pwindow = &window)
             {
@@ -3132,7 +3485,58 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(VkInstance instance, GLFWwindowPtr window, in nint allocator, VkSurfaceKHR* surface)
+        public static int CreateWindowSurface(nint instance, ref GLFWwindow window, void** allocator, void** surface)
+        {
+            fixed (GLFWwindow* pwindow = &window)
+            {
+                int ret = CreateWindowSurfaceNative((void*)instance, (GLFWwindow*)pwindow, allocator, surface);
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function creates a Vulkan surface for the specified window.<br/>
+        /// If the Vulkan loader or at least one minimally functional ICD were not found,<br/>
+        /// this function returns `VK_ERROR_INITIALIZATION_FAILED` and generates a <br/>
+        /// error.  Call <br/>
+        /// to check whether<br/>
+        /// Vulkan is at least minimally available.<br/>
+        /// If the required window surface creation instance extensions are not<br/>
+        /// available or if the specified instance was not created with these extensions<br/>
+        /// enabled, this function returns `VK_ERROR_EXTENSION_NOT_PRESENT` and<br/>
+        /// generates a <br/>
+        /// error.  Call <br/>
+        /// to check what instance extensions are<br/>
+        /// required.<br/>
+        /// The window surface cannot be shared with another API so the window must<br/>
+        /// have been created with the [client api hint](<br/>
+        /// set to `GLFW_NO_API` otherwise it generates a <br/>
+        /// error<br/>
+        /// and returns `VK_ERROR_NATIVE_WINDOW_IN_USE_KHR`.<br/>
+        /// The window surface must be destroyed before the specified Vulkan instance.<br/>
+        /// It is the responsibility of the caller to destroy the window surface.  GLFW<br/>
+        /// does not destroy it for you.  Call `vkDestroySurfaceKHR` to destroy the<br/>
+        /// surface.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  For<br/>
+        /// synchronization details of Vulkan objects, see the Vulkan specification.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int CreateWindowSurface(void* instance, GLFWwindowPtr window, in nint allocator, void** surface)
         {
             fixed (nint* pallocator = &allocator)
             {
@@ -3183,7 +3587,58 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(VkInstance instance, ref GLFWwindow window, in nint allocator, VkSurfaceKHR* surface)
+        public static int CreateWindowSurface(nint instance, GLFWwindowPtr window, in nint allocator, void** surface)
+        {
+            fixed (nint* pallocator = &allocator)
+            {
+                int ret = CreateWindowSurfaceNative((void*)instance, (GLFWwindow*)window, (void**)pallocator, surface);
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function creates a Vulkan surface for the specified window.<br/>
+        /// If the Vulkan loader or at least one minimally functional ICD were not found,<br/>
+        /// this function returns `VK_ERROR_INITIALIZATION_FAILED` and generates a <br/>
+        /// error.  Call <br/>
+        /// to check whether<br/>
+        /// Vulkan is at least minimally available.<br/>
+        /// If the required window surface creation instance extensions are not<br/>
+        /// available or if the specified instance was not created with these extensions<br/>
+        /// enabled, this function returns `VK_ERROR_EXTENSION_NOT_PRESENT` and<br/>
+        /// generates a <br/>
+        /// error.  Call <br/>
+        /// to check what instance extensions are<br/>
+        /// required.<br/>
+        /// The window surface cannot be shared with another API so the window must<br/>
+        /// have been created with the [client api hint](<br/>
+        /// set to `GLFW_NO_API` otherwise it generates a <br/>
+        /// error<br/>
+        /// and returns `VK_ERROR_NATIVE_WINDOW_IN_USE_KHR`.<br/>
+        /// The window surface must be destroyed before the specified Vulkan instance.<br/>
+        /// It is the responsibility of the caller to destroy the window surface.  GLFW<br/>
+        /// does not destroy it for you.  Call `vkDestroySurfaceKHR` to destroy the<br/>
+        /// surface.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  For<br/>
+        /// synchronization details of Vulkan objects, see the Vulkan specification.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int CreateWindowSurface(void* instance, ref GLFWwindow window, in nint allocator, void** surface)
         {
             fixed (GLFWwindow* pwindow = &window)
             {
@@ -3237,11 +3692,65 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(VkInstance instance, GLFWwindowPtr window, void** allocator, ref VkSurfaceKHR surface)
+        public static int CreateWindowSurface(nint instance, ref GLFWwindow window, in nint allocator, void** surface)
         {
-            fixed (VkSurfaceKHR* psurface = &surface)
+            fixed (GLFWwindow* pwindow = &window)
             {
-                int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)window, allocator, (VkSurfaceKHR*)psurface);
+                fixed (nint* pallocator = &allocator)
+                {
+                    int ret = CreateWindowSurfaceNative((void*)instance, (GLFWwindow*)pwindow, (void**)pallocator, surface);
+                    return ret;
+                }
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function creates a Vulkan surface for the specified window.<br/>
+        /// If the Vulkan loader or at least one minimally functional ICD were not found,<br/>
+        /// this function returns `VK_ERROR_INITIALIZATION_FAILED` and generates a <br/>
+        /// error.  Call <br/>
+        /// to check whether<br/>
+        /// Vulkan is at least minimally available.<br/>
+        /// If the required window surface creation instance extensions are not<br/>
+        /// available or if the specified instance was not created with these extensions<br/>
+        /// enabled, this function returns `VK_ERROR_EXTENSION_NOT_PRESENT` and<br/>
+        /// generates a <br/>
+        /// error.  Call <br/>
+        /// to check what instance extensions are<br/>
+        /// required.<br/>
+        /// The window surface cannot be shared with another API so the window must<br/>
+        /// have been created with the [client api hint](<br/>
+        /// set to `GLFW_NO_API` otherwise it generates a <br/>
+        /// error<br/>
+        /// and returns `VK_ERROR_NATIVE_WINDOW_IN_USE_KHR`.<br/>
+        /// The window surface must be destroyed before the specified Vulkan instance.<br/>
+        /// It is the responsibility of the caller to destroy the window surface.  GLFW<br/>
+        /// does not destroy it for you.  Call `vkDestroySurfaceKHR` to destroy the<br/>
+        /// surface.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  For<br/>
+        /// synchronization details of Vulkan objects, see the Vulkan specification.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int CreateWindowSurface(void* instance, GLFWwindowPtr window, void** allocator, ref nint surface)
+        {
+            fixed (nint* psurface = &surface)
+            {
+                int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)window, allocator, (void**)psurface);
                 return ret;
             }
         }
@@ -3288,13 +3797,64 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(VkInstance instance, ref GLFWwindow window, void** allocator, ref VkSurfaceKHR surface)
+        public static int CreateWindowSurface(nint instance, GLFWwindowPtr window, void** allocator, ref nint surface)
+        {
+            fixed (nint* psurface = &surface)
+            {
+                int ret = CreateWindowSurfaceNative((void*)instance, (GLFWwindow*)window, allocator, (void**)psurface);
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function creates a Vulkan surface for the specified window.<br/>
+        /// If the Vulkan loader or at least one minimally functional ICD were not found,<br/>
+        /// this function returns `VK_ERROR_INITIALIZATION_FAILED` and generates a <br/>
+        /// error.  Call <br/>
+        /// to check whether<br/>
+        /// Vulkan is at least minimally available.<br/>
+        /// If the required window surface creation instance extensions are not<br/>
+        /// available or if the specified instance was not created with these extensions<br/>
+        /// enabled, this function returns `VK_ERROR_EXTENSION_NOT_PRESENT` and<br/>
+        /// generates a <br/>
+        /// error.  Call <br/>
+        /// to check what instance extensions are<br/>
+        /// required.<br/>
+        /// The window surface cannot be shared with another API so the window must<br/>
+        /// have been created with the [client api hint](<br/>
+        /// set to `GLFW_NO_API` otherwise it generates a <br/>
+        /// error<br/>
+        /// and returns `VK_ERROR_NATIVE_WINDOW_IN_USE_KHR`.<br/>
+        /// The window surface must be destroyed before the specified Vulkan instance.<br/>
+        /// It is the responsibility of the caller to destroy the window surface.  GLFW<br/>
+        /// does not destroy it for you.  Call `vkDestroySurfaceKHR` to destroy the<br/>
+        /// surface.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  For<br/>
+        /// synchronization details of Vulkan objects, see the Vulkan specification.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int CreateWindowSurface(void* instance, ref GLFWwindow window, void** allocator, ref nint surface)
         {
             fixed (GLFWwindow* pwindow = &window)
             {
-                fixed (VkSurfaceKHR* psurface = &surface)
+                fixed (nint* psurface = &surface)
                 {
-                    int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)pwindow, allocator, (VkSurfaceKHR*)psurface);
+                    int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)pwindow, allocator, (void**)psurface);
                     return ret;
                 }
             }
@@ -3342,13 +3902,67 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(VkInstance instance, GLFWwindowPtr window, in nint allocator, ref VkSurfaceKHR surface)
+        public static int CreateWindowSurface(nint instance, ref GLFWwindow window, void** allocator, ref nint surface)
+        {
+            fixed (GLFWwindow* pwindow = &window)
+            {
+                fixed (nint* psurface = &surface)
+                {
+                    int ret = CreateWindowSurfaceNative((void*)instance, (GLFWwindow*)pwindow, allocator, (void**)psurface);
+                    return ret;
+                }
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function creates a Vulkan surface for the specified window.<br/>
+        /// If the Vulkan loader or at least one minimally functional ICD were not found,<br/>
+        /// this function returns `VK_ERROR_INITIALIZATION_FAILED` and generates a <br/>
+        /// error.  Call <br/>
+        /// to check whether<br/>
+        /// Vulkan is at least minimally available.<br/>
+        /// If the required window surface creation instance extensions are not<br/>
+        /// available or if the specified instance was not created with these extensions<br/>
+        /// enabled, this function returns `VK_ERROR_EXTENSION_NOT_PRESENT` and<br/>
+        /// generates a <br/>
+        /// error.  Call <br/>
+        /// to check what instance extensions are<br/>
+        /// required.<br/>
+        /// The window surface cannot be shared with another API so the window must<br/>
+        /// have been created with the [client api hint](<br/>
+        /// set to `GLFW_NO_API` otherwise it generates a <br/>
+        /// error<br/>
+        /// and returns `VK_ERROR_NATIVE_WINDOW_IN_USE_KHR`.<br/>
+        /// The window surface must be destroyed before the specified Vulkan instance.<br/>
+        /// It is the responsibility of the caller to destroy the window surface.  GLFW<br/>
+        /// does not destroy it for you.  Call `vkDestroySurfaceKHR` to destroy the<br/>
+        /// surface.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  For<br/>
+        /// synchronization details of Vulkan objects, see the Vulkan specification.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int CreateWindowSurface(void* instance, GLFWwindowPtr window, in nint allocator, ref nint surface)
         {
             fixed (nint* pallocator = &allocator)
             {
-                fixed (VkSurfaceKHR* psurface = &surface)
+                fixed (nint* psurface = &surface)
                 {
-                    int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)window, (void**)pallocator, (VkSurfaceKHR*)psurface);
+                    int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)window, (void**)pallocator, (void**)psurface);
                     return ret;
                 }
             }
@@ -3396,15 +4010,126 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(VkInstance instance, ref GLFWwindow window, in nint allocator, ref VkSurfaceKHR surface)
+        public static int CreateWindowSurface(nint instance, GLFWwindowPtr window, in nint allocator, ref nint surface)
+        {
+            fixed (nint* pallocator = &allocator)
+            {
+                fixed (nint* psurface = &surface)
+                {
+                    int ret = CreateWindowSurfaceNative((void*)instance, (GLFWwindow*)window, (void**)pallocator, (void**)psurface);
+                    return ret;
+                }
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function creates a Vulkan surface for the specified window.<br/>
+        /// If the Vulkan loader or at least one minimally functional ICD were not found,<br/>
+        /// this function returns `VK_ERROR_INITIALIZATION_FAILED` and generates a <br/>
+        /// error.  Call <br/>
+        /// to check whether<br/>
+        /// Vulkan is at least minimally available.<br/>
+        /// If the required window surface creation instance extensions are not<br/>
+        /// available or if the specified instance was not created with these extensions<br/>
+        /// enabled, this function returns `VK_ERROR_EXTENSION_NOT_PRESENT` and<br/>
+        /// generates a <br/>
+        /// error.  Call <br/>
+        /// to check what instance extensions are<br/>
+        /// required.<br/>
+        /// The window surface cannot be shared with another API so the window must<br/>
+        /// have been created with the [client api hint](<br/>
+        /// set to `GLFW_NO_API` otherwise it generates a <br/>
+        /// error<br/>
+        /// and returns `VK_ERROR_NATIVE_WINDOW_IN_USE_KHR`.<br/>
+        /// The window surface must be destroyed before the specified Vulkan instance.<br/>
+        /// It is the responsibility of the caller to destroy the window surface.  GLFW<br/>
+        /// does not destroy it for you.  Call `vkDestroySurfaceKHR` to destroy the<br/>
+        /// surface.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  For<br/>
+        /// synchronization details of Vulkan objects, see the Vulkan specification.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int CreateWindowSurface(void* instance, ref GLFWwindow window, in nint allocator, ref nint surface)
         {
             fixed (GLFWwindow* pwindow = &window)
             {
                 fixed (nint* pallocator = &allocator)
                 {
-                    fixed (VkSurfaceKHR* psurface = &surface)
+                    fixed (nint* psurface = &surface)
                     {
-                        int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)pwindow, (void**)pallocator, (VkSurfaceKHR*)psurface);
+                        int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)pwindow, (void**)pallocator, (void**)psurface);
+                        return ret;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function creates a Vulkan surface for the specified window.<br/>
+        /// If the Vulkan loader or at least one minimally functional ICD were not found,<br/>
+        /// this function returns `VK_ERROR_INITIALIZATION_FAILED` and generates a <br/>
+        /// error.  Call <br/>
+        /// to check whether<br/>
+        /// Vulkan is at least minimally available.<br/>
+        /// If the required window surface creation instance extensions are not<br/>
+        /// available or if the specified instance was not created with these extensions<br/>
+        /// enabled, this function returns `VK_ERROR_EXTENSION_NOT_PRESENT` and<br/>
+        /// generates a <br/>
+        /// error.  Call <br/>
+        /// to check what instance extensions are<br/>
+        /// required.<br/>
+        /// The window surface cannot be shared with another API so the window must<br/>
+        /// have been created with the [client api hint](<br/>
+        /// set to `GLFW_NO_API` otherwise it generates a <br/>
+        /// error<br/>
+        /// and returns `VK_ERROR_NATIVE_WINDOW_IN_USE_KHR`.<br/>
+        /// The window surface must be destroyed before the specified Vulkan instance.<br/>
+        /// It is the responsibility of the caller to destroy the window surface.  GLFW<br/>
+        /// does not destroy it for you.  Call `vkDestroySurfaceKHR` to destroy the<br/>
+        /// surface.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  For<br/>
+        /// synchronization details of Vulkan objects, see the Vulkan specification.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int CreateWindowSurface(nint instance, ref GLFWwindow window, in nint allocator, ref nint surface)
+        {
+            fixed (GLFWwindow* pwindow = &window)
+            {
+                fixed (nint* pallocator = &allocator)
+                {
+                    fixed (nint* psurface = &surface)
+                    {
+                        int ret = CreateWindowSurfaceNative((void*)instance, (GLFWwindow*)pwindow, (void**)pallocator, (void**)psurface);
                         return ret;
                     }
                 }
@@ -4319,720 +5044,6 @@ namespace Hexa.NET.GLFW
             if (pStrSize0 >= Utils.MaxStackallocSize)
             {
                 Utils.Free(pStr0);
-            }
-        }
-
-        /// <summary>
-        /// <br/>
-        /// If the selection is empty or if its contents cannot be converted, `NULL`<br/>
-        /// is returned and a <br/>
-        /// error is generated.<br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// <br/>
-        /// and <br/>
-        /// <br/>
-        /// _lifetime The returned string is allocated and freed by GLFW. You<br/>
-        /// should not free it yourself. It is valid until the next call to <br/>
-        /// or <br/>
-        /// or until the<br/>
-        /// library is terminated.<br/>
-        /// <br/>
-        /// _safety This function must only be called from the main thread.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        [LibraryImport(LibName, EntryPoint = "glfwGetX11SelectionString")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial byte* GetX11SelectionStringNative();
-        /// <summary>
-        /// <br/>
-        /// If the selection is empty or if its contents cannot be converted, `NULL`<br/>
-        /// is returned and a <br/>
-        /// error is generated.<br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// <br/>
-        /// and <br/>
-        /// <br/>
-        /// _lifetime The returned string is allocated and freed by GLFW. You<br/>
-        /// should not free it yourself. It is valid until the next call to <br/>
-        /// or <br/>
-        /// or until the<br/>
-        /// library is terminated.<br/>
-        /// <br/>
-        /// _safety This function must only be called from the main thread.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static byte* GetX11SelectionString()
-        {
-            byte* ret = GetX11SelectionStringNative();
-            return ret;
-        }
-
-        /// <summary>
-        /// <br/>
-        /// If the selection is empty or if its contents cannot be converted, `NULL`<br/>
-        /// is returned and a <br/>
-        /// error is generated.<br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// <br/>
-        /// and <br/>
-        /// <br/>
-        /// _lifetime The returned string is allocated and freed by GLFW. You<br/>
-        /// should not free it yourself. It is valid until the next call to <br/>
-        /// or <br/>
-        /// or until the<br/>
-        /// library is terminated.<br/>
-        /// <br/>
-        /// _safety This function must only be called from the main thread.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static string GetX11SelectionStringS()
-        {
-            string ret = Utils.DecodeStringUTF8(GetX11SelectionStringNative());
-            return ret;
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        [LibraryImport(LibName, EntryPoint = "glfwGetGLXContext")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        [SuppressGCTransition]
-        internal static partial void* GetGLXContextNative(GLFWwindow* window);
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static void* GetGLXContext(GLFWwindowPtr window)
-        {
-            void* ret = GetGLXContextNative((GLFWwindow*)window);
-            return ret;
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static void* GetGLXContext(ref GLFWwindow window)
-        {
-            fixed (GLFWwindow* pwindow = &window)
-            {
-                void* ret = GetGLXContextNative((GLFWwindow*)pwindow);
-                return ret;
-            }
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        [LibraryImport(LibName, EntryPoint = "glfwGetGLXWindow")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        [SuppressGCTransition]
-        internal static partial void* GetGLXWindowNative(GLFWwindow* window);
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static void* GetGLXWindow(GLFWwindowPtr window)
-        {
-            void* ret = GetGLXWindowNative((GLFWwindow*)window);
-            return ret;
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static void* GetGLXWindow(ref GLFWwindow window)
-        {
-            fixed (GLFWwindow* pwindow = &window)
-            {
-                void* ret = GetGLXWindowNative((GLFWwindow*)pwindow);
-                return ret;
-            }
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        [LibraryImport(LibName, EntryPoint = "glfwGetWaylandDisplay")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        [SuppressGCTransition]
-        internal static partial WlDisplay* GetWaylandDisplayNative();
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static WlDisplayPtr GetWaylandDisplay()
-        {
-            WlDisplayPtr ret = GetWaylandDisplayNative();
-            return ret;
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        [LibraryImport(LibName, EntryPoint = "glfwGetWaylandMonitor")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        [SuppressGCTransition]
-        internal static partial WlOutput* GetWaylandMonitorNative(GLFWmonitor* monitor);
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static WlOutputPtr GetWaylandMonitor(GLFWmonitorPtr monitor)
-        {
-            WlOutputPtr ret = GetWaylandMonitorNative((GLFWmonitor*)monitor);
-            return ret;
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static WlOutputPtr GetWaylandMonitor(ref GLFWmonitor monitor)
-        {
-            fixed (GLFWmonitor* pmonitor = &monitor)
-            {
-                WlOutputPtr ret = GetWaylandMonitorNative((GLFWmonitor*)pmonitor);
-                return ret;
-            }
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        [LibraryImport(LibName, EntryPoint = "glfwGetWaylandWindow")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        [SuppressGCTransition]
-        internal static partial WlSurface* GetWaylandWindowNative(GLFWwindow* window);
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static WlSurfacePtr GetWaylandWindow(GLFWwindowPtr window)
-        {
-            WlSurfacePtr ret = GetWaylandWindowNative((GLFWwindow*)window);
-            return ret;
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static WlSurfacePtr GetWaylandWindow(ref GLFWwindow window)
-        {
-            fixed (GLFWwindow* pwindow = &window)
-            {
-                WlSurfacePtr ret = GetWaylandWindowNative((GLFWwindow*)pwindow);
-                return ret;
-            }
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        [LibraryImport(LibName, EntryPoint = "glfwGetEGLDisplay")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        [SuppressGCTransition]
-        internal static partial void* GetEGLDisplayNative();
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static void* GetEGLDisplay()
-        {
-            void* ret = GetEGLDisplayNative();
-            return ret;
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        [LibraryImport(LibName, EntryPoint = "glfwGetEGLContext")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        [SuppressGCTransition]
-        internal static partial void* GetEGLContextNative(GLFWwindow* window);
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static void* GetEGLContext(GLFWwindowPtr window)
-        {
-            void* ret = GetEGLContextNative((GLFWwindow*)window);
-            return ret;
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static void* GetEGLContext(ref GLFWwindow window)
-        {
-            fixed (GLFWwindow* pwindow = &window)
-            {
-                void* ret = GetEGLContextNative((GLFWwindow*)pwindow);
-                return ret;
-            }
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        [LibraryImport(LibName, EntryPoint = "glfwGetEGLSurface")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        [SuppressGCTransition]
-        internal static partial void* GetEGLSurfaceNative(GLFWwindow* window);
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static void* GetEGLSurface(GLFWwindowPtr window)
-        {
-            void* ret = GetEGLSurfaceNative((GLFWwindow*)window);
-            return ret;
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static void* GetEGLSurface(ref GLFWwindow window)
-        {
-            fixed (GLFWwindow* pwindow = &window)
-            {
-                void* ret = GetEGLSurfaceNative((GLFWwindow*)pwindow);
-                return ret;
-            }
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        [LibraryImport(LibName, EntryPoint = "glfwGetOSMesaColorBuffer")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial int GetOSMesaColorBufferNative(GLFWwindow* window, int* width, int* height, int* format, void** buffer);
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, int* width, int* height, int* format, void** buffer)
-        {
-            int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, width, height, format, buffer);
-            return ret;
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, int* width, int* height, int* format, void** buffer)
-        {
-            fixed (GLFWwindow* pwindow = &window)
-            {
-                int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, width, height, format, buffer);
-                return ret;
-            }
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, ref int width, int* height, int* format, void** buffer)
-        {
-            fixed (int* pwidth = &width)
-            {
-                int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, (int*)pwidth, height, format, buffer);
-                return ret;
-            }
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, ref int width, int* height, int* format, void** buffer)
-        {
-            fixed (GLFWwindow* pwindow = &window)
-            {
-                fixed (int* pwidth = &width)
-                {
-                    int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, (int*)pwidth, height, format, buffer);
-                    return ret;
-                }
-            }
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, int* width, ref int height, int* format, void** buffer)
-        {
-            fixed (int* pheight = &height)
-            {
-                int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, width, (int*)pheight, format, buffer);
-                return ret;
-            }
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, int* width, ref int height, int* format, void** buffer)
-        {
-            fixed (GLFWwindow* pwindow = &window)
-            {
-                fixed (int* pheight = &height)
-                {
-                    int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, width, (int*)pheight, format, buffer);
-                    return ret;
-                }
-            }
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, ref int width, ref int height, int* format, void** buffer)
-        {
-            fixed (int* pwidth = &width)
-            {
-                fixed (int* pheight = &height)
-                {
-                    int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, (int*)pwidth, (int*)pheight, format, buffer);
-                    return ret;
-                }
-            }
-        }
-
-        /// <summary>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// and <br/>
-        /// <br/>
-        /// _safety This function may be called from any thread.  Access is not<br/>
-        /// synchronized.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, ref int width, ref int height, int* format, void** buffer)
-        {
-            fixed (GLFWwindow* pwindow = &window)
-            {
-                fixed (int* pwidth = &width)
-                {
-                    fixed (int* pheight = &height)
-                    {
-                        int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, (int*)pwidth, (int*)pheight, format, buffer);
-                        return ret;
-                    }
-                }
             }
         }
     }

@@ -43,6 +43,78 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
+        public static void SetWindowMonitor(ref GLFWwindow window, GLFWmonitorPtr monitor, int xpos, int ypos, int width, int height, int refreshRate)
+        {
+            fixed (GLFWwindow* pwindow = &window)
+            {
+                SetWindowMonitorNative((GLFWwindow*)pwindow, (GLFWmonitor*)monitor, xpos, ypos, width, height, refreshRate);
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function sets the monitor that the window uses for full screen mode or,<br/>
+        /// if the monitor is `NULL`, makes it windowed mode.<br/>
+        /// When setting a monitor, this function updates the width, height and refresh<br/>
+        /// rate of the desired video mode and switches to the video mode closest to it.<br/>
+        /// The window position is ignored when setting a monitor.<br/>
+        /// When the monitor is `NULL`, the position, width and height are used to<br/>
+        /// place the window content area.  The refresh rate is ignored when no monitor<br/>
+        /// is specified.<br/>
+        /// If you only wish to update the resolution of a full screen window or the<br/>
+        /// size of a windowed mode window, see <br/>
+        /// When a window transitions from full screen to windowed mode, this function<br/>
+        /// restores any previous window settings such as whether it is decorated,<br/>
+        /// floating, resizable, has size or aspect ratio limits, etc.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// _safety This function must only be called from the main thread.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static void SetWindowMonitor(GLFWwindowPtr window, ref GLFWmonitor monitor, int xpos, int ypos, int width, int height, int refreshRate)
+        {
+            fixed (GLFWmonitor* pmonitor = &monitor)
+            {
+                SetWindowMonitorNative((GLFWwindow*)window, (GLFWmonitor*)pmonitor, xpos, ypos, width, height, refreshRate);
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// This function sets the monitor that the window uses for full screen mode or,<br/>
+        /// if the monitor is `NULL`, makes it windowed mode.<br/>
+        /// When setting a monitor, this function updates the width, height and refresh<br/>
+        /// rate of the desired video mode and switches to the video mode closest to it.<br/>
+        /// The window position is ignored when setting a monitor.<br/>
+        /// When the monitor is `NULL`, the position, width and height are used to<br/>
+        /// place the window content area.  The refresh rate is ignored when no monitor<br/>
+        /// is specified.<br/>
+        /// If you only wish to update the resolution of a full screen window or the<br/>
+        /// size of a windowed mode window, see <br/>
+        /// When a window transitions from full screen to windowed mode, this function<br/>
+        /// restores any previous window settings such as whether it is decorated,<br/>
+        /// floating, resizable, has size or aspect ratio limits, etc.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// _safety This function must only be called from the main thread.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
         public static void SetWindowMonitor(ref GLFWwindow window, ref GLFWmonitor monitor, int xpos, int ypos, int width, int height, int refreshRate)
         {
             fixed (GLFWwindow* pwindow = &window)
@@ -4985,41 +5057,6 @@ namespace Hexa.NET.GLFW
         public static byte* GetJoystickButtons(int jid, int* count)
         {
             byte* ret = GetJoystickButtonsNative(jid, count);
-            return ret;
-        }
-
-        /// <summary>
-        /// <br/>
-        /// This function returns the state of all buttons of the specified joystick.<br/>
-        /// Each element in the array is either `GLFW_PRESS` or `GLFW_RELEASE`.<br/>
-        /// For backward compatibility with earlier versions that did not have <br/>
-        /// the button array also includes all hats, each<br/>
-        /// represented as four buttons.  The hats are in the same order as returned by<br/>
-        /// __glfwGetJoystickHats__ and are in the order _up_, _right_, _down_ and<br/>
-        /// _left_.  To disable these extra buttons, set the <br/>
-        /// init hint before initialization.<br/>
-        /// If the specified joystick is not present this function will return `NULL`<br/>
-        /// but will not generate an error.  This can be used instead of first calling<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// Possible errors include <br/>
-        /// <br/>
-        /// and <br/>
-        /// <br/>
-        /// _lifetime The returned array is allocated and freed by GLFW.  You<br/>
-        /// should not free it yourself.  It is valid until the specified joystick is<br/>
-        /// disconnected or the library is terminated.<br/>
-        /// <br/>
-        /// _safety This function must only be called from the main thread.<br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// <br/>
-        /// </summary>
-        public static string GetJoystickButtonsS(int jid, int* count)
-        {
-            string ret = Utils.DecodeStringUTF8(GetJoystickButtonsNative(jid, count));
             return ret;
         }
     }

@@ -17,6 +17,720 @@ namespace Hexa.NET.GLFW
     {
         /// <summary>
         /// <br/>
+        /// If the selection is empty or if its contents cannot be converted, `NULL`<br/>
+        /// is returned and a <br/>
+        /// error is generated.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// _lifetime The returned string is allocated and freed by GLFW. You<br/>
+        /// should not free it yourself. It is valid until the next call to <br/>
+        /// or <br/>
+        /// or until the<br/>
+        /// library is terminated.<br/>
+        /// <br/>
+        /// _safety This function must only be called from the main thread.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        [LibraryImport(LibName, EntryPoint = "glfwGetX11SelectionString")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        internal static partial byte* GetX11SelectionStringNative();
+        /// <summary>
+        /// <br/>
+        /// If the selection is empty or if its contents cannot be converted, `NULL`<br/>
+        /// is returned and a <br/>
+        /// error is generated.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// _lifetime The returned string is allocated and freed by GLFW. You<br/>
+        /// should not free it yourself. It is valid until the next call to <br/>
+        /// or <br/>
+        /// or until the<br/>
+        /// library is terminated.<br/>
+        /// <br/>
+        /// _safety This function must only be called from the main thread.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static byte* GetX11SelectionString()
+        {
+            byte* ret = GetX11SelectionStringNative();
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// If the selection is empty or if its contents cannot be converted, `NULL`<br/>
+        /// is returned and a <br/>
+        /// error is generated.<br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// _lifetime The returned string is allocated and freed by GLFW. You<br/>
+        /// should not free it yourself. It is valid until the next call to <br/>
+        /// or <br/>
+        /// or until the<br/>
+        /// library is terminated.<br/>
+        /// <br/>
+        /// _safety This function must only be called from the main thread.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static string GetX11SelectionStringS()
+        {
+            string ret = Utils.DecodeStringUTF8(GetX11SelectionStringNative());
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        [LibraryImport(LibName, EntryPoint = "glfwGetGLXContext")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        [SuppressGCTransition]
+        internal static partial void* GetGLXContextNative(GLFWwindow* window);
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static void* GetGLXContext(GLFWwindowPtr window)
+        {
+            void* ret = GetGLXContextNative((GLFWwindow*)window);
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static void* GetGLXContext(ref GLFWwindow window)
+        {
+            fixed (GLFWwindow* pwindow = &window)
+            {
+                void* ret = GetGLXContextNative((GLFWwindow*)pwindow);
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        [LibraryImport(LibName, EntryPoint = "glfwGetGLXWindow")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        [SuppressGCTransition]
+        internal static partial void* GetGLXWindowNative(GLFWwindow* window);
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static void* GetGLXWindow(GLFWwindowPtr window)
+        {
+            void* ret = GetGLXWindowNative((GLFWwindow*)window);
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static void* GetGLXWindow(ref GLFWwindow window)
+        {
+            fixed (GLFWwindow* pwindow = &window)
+            {
+                void* ret = GetGLXWindowNative((GLFWwindow*)pwindow);
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        [LibraryImport(LibName, EntryPoint = "glfwGetWaylandDisplay")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        [SuppressGCTransition]
+        internal static partial WlDisplay* GetWaylandDisplayNative();
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static WlDisplayPtr GetWaylandDisplay()
+        {
+            WlDisplayPtr ret = GetWaylandDisplayNative();
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        [LibraryImport(LibName, EntryPoint = "glfwGetWaylandMonitor")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        [SuppressGCTransition]
+        internal static partial WlOutput* GetWaylandMonitorNative(GLFWmonitor* monitor);
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static WlOutputPtr GetWaylandMonitor(GLFWmonitorPtr monitor)
+        {
+            WlOutputPtr ret = GetWaylandMonitorNative((GLFWmonitor*)monitor);
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static WlOutputPtr GetWaylandMonitor(ref GLFWmonitor monitor)
+        {
+            fixed (GLFWmonitor* pmonitor = &monitor)
+            {
+                WlOutputPtr ret = GetWaylandMonitorNative((GLFWmonitor*)pmonitor);
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        [LibraryImport(LibName, EntryPoint = "glfwGetWaylandWindow")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        [SuppressGCTransition]
+        internal static partial WlSurface* GetWaylandWindowNative(GLFWwindow* window);
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static WlSurfacePtr GetWaylandWindow(GLFWwindowPtr window)
+        {
+            WlSurfacePtr ret = GetWaylandWindowNative((GLFWwindow*)window);
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static WlSurfacePtr GetWaylandWindow(ref GLFWwindow window)
+        {
+            fixed (GLFWwindow* pwindow = &window)
+            {
+                WlSurfacePtr ret = GetWaylandWindowNative((GLFWwindow*)pwindow);
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        [LibraryImport(LibName, EntryPoint = "glfwGetEGLDisplay")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        [SuppressGCTransition]
+        internal static partial void* GetEGLDisplayNative();
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static void* GetEGLDisplay()
+        {
+            void* ret = GetEGLDisplayNative();
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        [LibraryImport(LibName, EntryPoint = "glfwGetEGLContext")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        [SuppressGCTransition]
+        internal static partial void* GetEGLContextNative(GLFWwindow* window);
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static void* GetEGLContext(GLFWwindowPtr window)
+        {
+            void* ret = GetEGLContextNative((GLFWwindow*)window);
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static void* GetEGLContext(ref GLFWwindow window)
+        {
+            fixed (GLFWwindow* pwindow = &window)
+            {
+                void* ret = GetEGLContextNative((GLFWwindow*)pwindow);
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        [LibraryImport(LibName, EntryPoint = "glfwGetEGLSurface")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        [SuppressGCTransition]
+        internal static partial void* GetEGLSurfaceNative(GLFWwindow* window);
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static void* GetEGLSurface(GLFWwindowPtr window)
+        {
+            void* ret = GetEGLSurfaceNative((GLFWwindow*)window);
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static void* GetEGLSurface(ref GLFWwindow window)
+        {
+            fixed (GLFWwindow* pwindow = &window)
+            {
+                void* ret = GetEGLSurfaceNative((GLFWwindow*)pwindow);
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        [LibraryImport(LibName, EntryPoint = "glfwGetOSMesaColorBuffer")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        internal static partial int GetOSMesaColorBufferNative(GLFWwindow* window, int* width, int* height, int* format, void** buffer);
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, int* width, int* height, int* format, void** buffer)
+        {
+            int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, width, height, format, buffer);
+            return ret;
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int GetOSMesaColorBuffer(ref GLFWwindow window, int* width, int* height, int* format, void** buffer)
+        {
+            fixed (GLFWwindow* pwindow = &window)
+            {
+                int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, width, height, format, buffer);
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, ref int width, int* height, int* format, void** buffer)
+        {
+            fixed (int* pwidth = &width)
+            {
+                int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, (int*)pwidth, height, format, buffer);
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int GetOSMesaColorBuffer(ref GLFWwindow window, ref int width, int* height, int* format, void** buffer)
+        {
+            fixed (GLFWwindow* pwindow = &window)
+            {
+                fixed (int* pwidth = &width)
+                {
+                    int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, (int*)pwidth, height, format, buffer);
+                    return ret;
+                }
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, int* width, ref int height, int* format, void** buffer)
+        {
+            fixed (int* pheight = &height)
+            {
+                int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, width, (int*)pheight, format, buffer);
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int GetOSMesaColorBuffer(ref GLFWwindow window, int* width, ref int height, int* format, void** buffer)
+        {
+            fixed (GLFWwindow* pwindow = &window)
+            {
+                fixed (int* pheight = &height)
+                {
+                    int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, width, (int*)pheight, format, buffer);
+                    return ret;
+                }
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, ref int width, ref int height, int* format, void** buffer)
+        {
+            fixed (int* pwidth = &width)
+            {
+                fixed (int* pheight = &height)
+                {
+                    int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, (int*)pwidth, (int*)pheight, format, buffer);
+                    return ret;
+                }
+            }
+        }
+
+        /// <summary>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// Possible errors include <br/>
+        /// and <br/>
+        /// <br/>
+        /// _safety This function may be called from any thread.  Access is not<br/>
+        /// synchronized.<br/>
+        /// <br/>
+        /// <br/>
+        /// <br/>
+        /// </summary>
+        public static int GetOSMesaColorBuffer(ref GLFWwindow window, ref int width, ref int height, int* format, void** buffer)
+        {
+            fixed (GLFWwindow* pwindow = &window)
+            {
+                fixed (int* pwidth = &width)
+                {
+                    fixed (int* pheight = &height)
+                    {
+                        int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, (int*)pwidth, (int*)pheight, format, buffer);
+                        return ret;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// <br/>
         /// <br/>
         /// <br/>
         /// Possible errors include <br/>

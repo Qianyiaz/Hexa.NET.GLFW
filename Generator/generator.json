@@ -5,13 +5,27 @@
   "GeneratePlaceholderComments": false,
   "WrapPointersAsHandle": true,
   "ImportType": "LibraryImport",
+  "GenerateExtensions": false,
+  "IgnoredTypedefs": [
+    "RRCrtc",
+    "RROutput",
+    "Id",
+    "Hglfc",
+    "VkInstance",
+    "VkPhysicalDevice",
+    "VkAllocationCallbacks",
+    "VkSurfaceKHR",
+    "PFN_vkGetInstanceProcAddr",
+    "PFN_vkVoidFunction",
+    "OSMesaContext",
+    "EGLContext",
+    "EGLDisplay",
+    "EGLSurface",
+    "GLXContext",
+    "GLXWindow"
+  ],
   "TypeMappings": {
     "Window": "X11Window",
-    "Display": "X11Display",
-    "VkInstance": "VkInstance",
-    "VkPhysicalDevice": "VkPhysicalDevice",
-    "VkSurfaceKHR": "VkSurfaceKHR",
-    "PFN_vkGetInstanceProcAddr": "PFNVkGetInstanceProcAddr",
-    "PFN_vkVoidFunction": "PFNVkVoidFunction"
+    "Display": "X11Display"
   }
 }
