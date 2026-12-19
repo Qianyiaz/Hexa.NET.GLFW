@@ -11,16 +11,12 @@ jobs:
           - os: ubuntu-latest
             arch: x86_64
             cmake-arch: x64
-          - os: linux
+          - os: ubuntu-24.04-arm
             arch: arm64
             cmake-arch: aarch64
-            runner-label: self-hosted
           - os: windows-latest
             arch: x86_64
             cmake-arch: x64
-          - os: windows-latest
-            arch: x86
-            cmake-arch: win32
           - os: windows-latest
             arch: arm64
             cmake-arch: arm64
@@ -31,20 +27,22 @@ jobs:
             arch: arm64
             cmake-arch: arm64
     steps:
-    - uses: actions/checkout@v4.1.7
+    - uses: actions/checkout@main
       with:
         repository: 'glfw/glfw'
         path: 'glfw'
+        ref: '3.5.1'
+        fetch-depth: 0
         submodules: true
 
     - name: Install dependencies on Ubuntu
-      if: matrix.os == 'ubuntu-latest' || matrix.os == 'linux'
+      if: matrix.os == 'ubuntu-latest' || matrix.os == 'ubuntu-24.04-arm'
       run: |
         sudo apt-get update
         sudo apt-get install -y build-essential cmake libwayland-dev libxkbcommon-dev xorg-dev
 
     - name: Configure GLFW with CMake for Linux
-      if: matrix.os == 'linux' || matrix.os == 'ubuntu-latest'
+      if: matrix.os == 'ubuntu-24.04-arm' || matrix.os == 'ubuntu-latest'
       run: cmake -S glfw -B glfw/build -DBUILD_SHARED_LIBS=ON -DGLFW_BUILD_EXAMPLES=OFF -DGLFW_BUILD_TESTS=OFF -DGLFW_BUILD_DOCS=OFF -DGLFW_INSTALL=OFF
 
     - name: Configure GLFW with CMake for macOS
@@ -64,7 +62,7 @@ jobs:
         mv glfw/build/src/Release/*.dll glfw/build/src/
 
     - name: Upload Artifacts
-      uses: actions/upload-artifact@v4.3.4
+      uses: actions/upload-artifact@main
       with:
         name: glfw-${{ matrix.os }}-${{ matrix.arch }}-artifacts 
         path: |
