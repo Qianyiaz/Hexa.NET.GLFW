@@ -1,35 +1,33 @@
 ﻿using Hexa.NET.GLFW;
 
-GLFW.Init();
+Glfw.Init();
 
-GLFW.WindowHint(GLFW.GLFW_FOCUSED, 1);    // Make window focused on start
-GLFW.WindowHint(GLFW.GLFW_RESIZABLE, 1);  // Make window resizable
+Glfw.WindowHint(GlfwWindowHintBool.GlfwFocused, true);    // Make window focused on start
+Glfw.WindowHint(GlfwWindowHintBool.GlfwResizable, true);  // Make window resizable
 
-var window = GLFW.CreateWindow(800, 600, "GLFW Example", null, null);
+var window = Glfw.CreateWindow(800, 600, "GLFW Example", null, null);
 if (window.IsNull)
 {
     Console.WriteLine("Failed to create GLFW window.");
-    GLFW.Terminate();
+    Glfw.Terminate();
     return;
 }
 
-GLFW.MakeContextCurrent(window);
+window.MakeContextCurrent();
 
 // Main loop
-while (GLFW.WindowShouldClose(window) == 0)
+while (!window.ShouldClose())
 {
     // Poll for and process events
-    GLFW.PollEvents();
+    Glfw.PollEvents();
 
-    if (GLFW.GetKey(window, (int)GlfwKey.Escape) == GLFW.GLFW_PRESS)
-    {
-        GLFW.SetWindowShouldClose(window, 1); // Request to close the window
-    }
+    if (window.GetKey(GlfwKey.Escape) == GlfwInputAction.GlfwPress)
+        window.SetShouldClose(true); // Request to close the window
 
     // Swap front and back buffers (double buffering)
-    GLFW.SwapBuffers(window);
+    window.SwapBuffers();
 }
 
 // Clean up and terminate GLFW
-GLFW.DestroyWindow(window);
-GLFW.Terminate();
+window.Destroy();
+Glfw.Terminate();

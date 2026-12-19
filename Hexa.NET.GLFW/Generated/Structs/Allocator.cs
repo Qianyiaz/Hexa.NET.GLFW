@@ -26,7 +26,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[StructLayout(LayoutKind.Sequential)]
-	public partial struct GLFWallocator
+	public partial struct Allocator
 	{
 		/// <summary>
 		/// The memory allocation function.  See <br/>
@@ -53,7 +53,7 @@ namespace Hexa.NET.GLFW
 		public unsafe void* User;
 
 
-		public unsafe GLFWallocator(delegate*<nuint, void*, void*> allocate = default, delegate*<void*, nuint, void*, void*> reallocate = default, delegate*<void*, void*, void> deallocate = default, void* user = default)
+		public unsafe Allocator(delegate*<nuint, void*, void*> allocate = default, delegate*<void*, nuint, void*, void*> reallocate = default, delegate*<void*, void*, void> deallocate = default, void* user = default)
 		{
 			Allocate = (delegate*<nuint, void*, void*>)allocate;
 			Reallocate = (delegate*<void*, nuint, void*, void*>)reallocate;
@@ -77,40 +77,40 @@ namespace Hexa.NET.GLFW
 	#if NET5_0_OR_GREATER
 	[DebuggerDisplay("{DebuggerDisplay,nq}")]
 	#endif
-	public unsafe struct GLFWallocatorPtr : IEquatable<GLFWallocatorPtr>
+	public unsafe struct AllocatorPtr : IEquatable<AllocatorPtr>
 	{
-		public GLFWallocatorPtr(GLFWallocator* handle) { Handle = handle; }
+		public AllocatorPtr(Allocator* handle) { Handle = handle; }
 
-		public GLFWallocator* Handle;
+		public Allocator* Handle;
 
 		public bool IsNull => Handle == null;
 
-		public static GLFWallocatorPtr Null => new GLFWallocatorPtr(null);
+		public static AllocatorPtr Null => new AllocatorPtr(null);
 
-		public GLFWallocator this[int index] { get => Handle[index]; set => Handle[index] = value; }
+		public Allocator this[int index] { get => Handle[index]; set => Handle[index] = value; }
 
-		public static implicit operator GLFWallocatorPtr(GLFWallocator* handle) => new GLFWallocatorPtr(handle);
+		public static implicit operator AllocatorPtr(Allocator* handle) => new AllocatorPtr(handle);
 
-		public static implicit operator GLFWallocator*(GLFWallocatorPtr handle) => handle.Handle;
+		public static implicit operator Allocator*(AllocatorPtr handle) => handle.Handle;
 
-		public static bool operator ==(GLFWallocatorPtr left, GLFWallocatorPtr right) => left.Handle == right.Handle;
+		public static bool operator ==(AllocatorPtr left, AllocatorPtr right) => left.Handle == right.Handle;
 
-		public static bool operator !=(GLFWallocatorPtr left, GLFWallocatorPtr right) => left.Handle != right.Handle;
+		public static bool operator !=(AllocatorPtr left, AllocatorPtr right) => left.Handle != right.Handle;
 
-		public static bool operator ==(GLFWallocatorPtr left, GLFWallocator* right) => left.Handle == right;
+		public static bool operator ==(AllocatorPtr left, Allocator* right) => left.Handle == right;
 
-		public static bool operator !=(GLFWallocatorPtr left, GLFWallocator* right) => left.Handle != right;
+		public static bool operator !=(AllocatorPtr left, Allocator* right) => left.Handle != right;
 
-		public bool Equals(GLFWallocatorPtr other) => Handle == other.Handle;
+		public bool Equals(AllocatorPtr other) => Handle == other.Handle;
 
 		/// <inheritdoc/>
-		public override bool Equals(object obj) => obj is GLFWallocatorPtr handle && Equals(handle);
+		public override bool Equals(object obj) => obj is AllocatorPtr handle && Equals(handle);
 
 		/// <inheritdoc/>
 		public override int GetHashCode() => ((nuint)Handle).GetHashCode();
 
 		#if NET5_0_OR_GREATER
-		private string DebuggerDisplay => string.Format("GLFWallocatorPtr [0x{0}]", ((nuint)Handle).ToString("X"));
+		private string DebuggerDisplay => string.Format("AllocatorPtr [0x{0}]", ((nuint)Handle).ToString("X"));
 		#endif
 		/// <summary>
 		/// The memory allocation function.  See <br/>

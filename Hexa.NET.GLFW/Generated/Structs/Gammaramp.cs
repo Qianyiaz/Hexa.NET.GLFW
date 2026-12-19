@@ -24,7 +24,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[StructLayout(LayoutKind.Sequential)]
-	public partial struct GLFWgammaramp
+	public partial struct Gammaramp
 	{
 		/// <summary>
 		/// An array of value describing the response of the red channel.<br/>
@@ -47,7 +47,7 @@ namespace Hexa.NET.GLFW
 		public uint Size;
 
 
-		public unsafe GLFWgammaramp(ushort* red = default, ushort* green = default, ushort* blue = default, uint size = default)
+		public unsafe Gammaramp(ushort* red = default, ushort* green = default, ushort* blue = default, uint size = default)
 		{
 			Red = red;
 			Green = green;
@@ -69,40 +69,40 @@ namespace Hexa.NET.GLFW
 	#if NET5_0_OR_GREATER
 	[DebuggerDisplay("{DebuggerDisplay,nq}")]
 	#endif
-	public unsafe struct GLFWgammarampPtr : IEquatable<GLFWgammarampPtr>
+	public unsafe struct GammarampPtr : IEquatable<GammarampPtr>
 	{
-		public GLFWgammarampPtr(GLFWgammaramp* handle) { Handle = handle; }
+		public GammarampPtr(Gammaramp* handle) { Handle = handle; }
 
-		public GLFWgammaramp* Handle;
+		public Gammaramp* Handle;
 
 		public bool IsNull => Handle == null;
 
-		public static GLFWgammarampPtr Null => new GLFWgammarampPtr(null);
+		public static GammarampPtr Null => new GammarampPtr(null);
 
-		public GLFWgammaramp this[int index] { get => Handle[index]; set => Handle[index] = value; }
+		public Gammaramp this[int index] { get => Handle[index]; set => Handle[index] = value; }
 
-		public static implicit operator GLFWgammarampPtr(GLFWgammaramp* handle) => new GLFWgammarampPtr(handle);
+		public static implicit operator GammarampPtr(Gammaramp* handle) => new GammarampPtr(handle);
 
-		public static implicit operator GLFWgammaramp*(GLFWgammarampPtr handle) => handle.Handle;
+		public static implicit operator Gammaramp*(GammarampPtr handle) => handle.Handle;
 
-		public static bool operator ==(GLFWgammarampPtr left, GLFWgammarampPtr right) => left.Handle == right.Handle;
+		public static bool operator ==(GammarampPtr left, GammarampPtr right) => left.Handle == right.Handle;
 
-		public static bool operator !=(GLFWgammarampPtr left, GLFWgammarampPtr right) => left.Handle != right.Handle;
+		public static bool operator !=(GammarampPtr left, GammarampPtr right) => left.Handle != right.Handle;
 
-		public static bool operator ==(GLFWgammarampPtr left, GLFWgammaramp* right) => left.Handle == right;
+		public static bool operator ==(GammarampPtr left, Gammaramp* right) => left.Handle == right;
 
-		public static bool operator !=(GLFWgammarampPtr left, GLFWgammaramp* right) => left.Handle != right;
+		public static bool operator !=(GammarampPtr left, Gammaramp* right) => left.Handle != right;
 
-		public bool Equals(GLFWgammarampPtr other) => Handle == other.Handle;
+		public bool Equals(GammarampPtr other) => Handle == other.Handle;
 
 		/// <inheritdoc/>
-		public override bool Equals(object obj) => obj is GLFWgammarampPtr handle && Equals(handle);
+		public override bool Equals(object obj) => obj is GammarampPtr handle && Equals(handle);
 
 		/// <inheritdoc/>
 		public override int GetHashCode() => ((nuint)Handle).GetHashCode();
 
 		#if NET5_0_OR_GREATER
-		private string DebuggerDisplay => string.Format("GLFWgammarampPtr [0x{0}]", ((nuint)Handle).ToString("X"));
+		private string DebuggerDisplay => string.Format("GammarampPtr [0x{0}]", ((nuint)Handle).ToString("X"));
 		#endif
 		/// <summary>
 		/// An array of value describing the response of the red channel.<br/>

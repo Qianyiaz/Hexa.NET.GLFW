@@ -13,7 +13,7 @@ using HexaGen.Runtime;
 
 namespace Hexa.NET.GLFW
 {
-    public unsafe partial class GLFW
+    public unsafe partial class Glfw
     {
         /// <summary>
         /// <br/>
@@ -1137,7 +1137,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetGamepadState")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial int GetGamepadStateNative(int jid, GLFWgamepadstate* state);
+        internal static partial int GetGamepadStateNative(int jid, Gamepadstate* state);
         /// <summary>
         /// <br/>
         /// This function retrieves the state of the specified joystick remapped to<br/>
@@ -1163,9 +1163,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetGamepadState(int jid, GLFWgamepadstatePtr state)
+        public static int GetGamepadState(int jid, GamepadstatePtr state)
         {
-            int ret = GetGamepadStateNative(jid, (GLFWgamepadstate*)state);
+            int ret = GetGamepadStateNative(jid, (Gamepadstate*)state);
             return ret;
         }
 
@@ -1194,11 +1194,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetGamepadState(int jid, ref GLFWgamepadstate state)
+        public static int GetGamepadState(int jid, ref Gamepadstate state)
         {
-            fixed (GLFWgamepadstate* pstate = &state)
+            fixed (Gamepadstate* pstate = &state)
             {
-                int ret = GetGamepadStateNative(jid, (GLFWgamepadstate*)pstate);
+                int ret = GetGamepadStateNative(jid, (Gamepadstate*)pstate);
                 return ret;
             }
         }
@@ -1224,7 +1224,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetClipboardString")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial void SetClipboardStringNative(GLFWwindow* window, byte* str);
+        internal static partial void SetClipboardStringNative(Window* window, byte* str);
         /// <summary>
         /// <br/>
         /// This function sets the system clipboard to the specified, UTF-8 encoded<br/>
@@ -1244,9 +1244,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetClipboardString(GLFWwindowPtr window, byte* str)
+        public static void SetClipboardString(WindowPtr window, byte* str)
         {
-            SetClipboardStringNative((GLFWwindow*)window, str);
+            SetClipboardStringNative((Window*)window, str);
         }
 
         /// <summary>
@@ -1268,11 +1268,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetClipboardString(ref GLFWwindow window, byte* str)
+        public static void SetClipboardString(ref Window window, byte* str)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SetClipboardStringNative((GLFWwindow*)pwindow, str);
+                SetClipboardStringNative((Window*)pwindow, str);
             }
         }
 
@@ -1295,11 +1295,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetClipboardString(GLFWwindowPtr window, in byte str)
+        public static void SetClipboardString(WindowPtr window, in byte str)
         {
             fixed (byte* pstr = &str)
             {
-                SetClipboardStringNative((GLFWwindow*)window, (byte*)pstr);
+                SetClipboardStringNative((Window*)window, (byte*)pstr);
             }
         }
 
@@ -1322,11 +1322,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetClipboardString(GLFWwindowPtr window, ReadOnlySpan<byte> str)
+        public static void SetClipboardString(WindowPtr window, ReadOnlySpan<byte> str)
         {
             fixed (byte* pstr = str)
             {
-                SetClipboardStringNative((GLFWwindow*)window, (byte*)pstr);
+                SetClipboardStringNative((Window*)window, (byte*)pstr);
             }
         }
 
@@ -1349,7 +1349,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetClipboardString(GLFWwindowPtr window, string str)
+        public static void SetClipboardString(WindowPtr window, string str)
         {
             byte* pStr0 = null;
             int pStrSize0 = 0;
@@ -1370,7 +1370,7 @@ namespace Hexa.NET.GLFW
                 pStr0[pStrOffset0] = 0;
             }
 
-            SetClipboardStringNative((GLFWwindow*)window, pStr0);
+            SetClipboardStringNative((Window*)window, pStr0);
             if (pStrSize0 >= Utils.MaxStackallocSize)
             {
                 Utils.Free(pStr0);
@@ -1396,13 +1396,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetClipboardString(ref GLFWwindow window, in byte str)
+        public static void SetClipboardString(ref Window window, in byte str)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (byte* pstr = &str)
                 {
-                    SetClipboardStringNative((GLFWwindow*)pwindow, (byte*)pstr);
+                    SetClipboardStringNative((Window*)pwindow, (byte*)pstr);
                 }
             }
         }
@@ -1426,13 +1426,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetClipboardString(ref GLFWwindow window, ReadOnlySpan<byte> str)
+        public static void SetClipboardString(ref Window window, ReadOnlySpan<byte> str)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (byte* pstr = str)
                 {
-                    SetClipboardStringNative((GLFWwindow*)pwindow, (byte*)pstr);
+                    SetClipboardStringNative((Window*)pwindow, (byte*)pstr);
                 }
             }
         }
@@ -1456,9 +1456,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetClipboardString(ref GLFWwindow window, string str)
+        public static void SetClipboardString(ref Window window, string str)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 byte* pStr0 = null;
                 int pStrSize0 = 0;
@@ -1479,7 +1479,7 @@ namespace Hexa.NET.GLFW
                     pStr0[pStrOffset0] = 0;
                 }
 
-                SetClipboardStringNative((GLFWwindow*)pwindow, pStr0);
+                SetClipboardStringNative((Window*)pwindow, pStr0);
                 if (pStrSize0 >= Utils.MaxStackallocSize)
                 {
                     Utils.Free(pStr0);
@@ -1514,7 +1514,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwGetClipboardString")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial byte* GetClipboardStringNative(GLFWwindow* window);
+        internal static partial byte* GetClipboardStringNative(Window* window);
         /// <summary>
         /// <br/>
         /// This function returns the contents of the system clipboard, if it contains<br/>
@@ -1540,9 +1540,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static byte* GetClipboardString(GLFWwindowPtr window)
+        public static byte* GetClipboardString(WindowPtr window)
         {
-            byte* ret = GetClipboardStringNative((GLFWwindow*)window);
+            byte* ret = GetClipboardStringNative((Window*)window);
             return ret;
         }
 
@@ -1571,9 +1571,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static string GetClipboardStringS(GLFWwindowPtr window)
+        public static string GetClipboardStringS(WindowPtr window)
         {
-            string ret = Utils.DecodeStringUTF8(GetClipboardStringNative((GLFWwindow*)window));
+            string ret = Utils.DecodeStringUTF8(GetClipboardStringNative((Window*)window));
             return ret;
         }
 
@@ -1602,11 +1602,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static byte* GetClipboardString(ref GLFWwindow window)
+        public static byte* GetClipboardString(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                byte* ret = GetClipboardStringNative((GLFWwindow*)pwindow);
+                byte* ret = GetClipboardStringNative((Window*)pwindow);
                 return ret;
             }
         }
@@ -1636,11 +1636,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static string GetClipboardStringS(ref GLFWwindow window)
+        public static string GetClipboardStringS(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                string ret = Utils.DecodeStringUTF8(GetClipboardStringNative((GLFWwindow*)pwindow));
+                string ret = Utils.DecodeStringUTF8(GetClipboardStringNative((Window*)pwindow));
                 return ret;
             }
         }
@@ -1871,7 +1871,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwMakeContextCurrent")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial void MakeContextCurrentNative(GLFWwindow* window);
+        internal static partial void MakeContextCurrentNative(Window* window);
         /// <summary>
         /// <br/>
         /// This function makes the OpenGL or OpenGL ES context of the specified window<br/>
@@ -1903,9 +1903,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void MakeContextCurrent(GLFWwindowPtr window)
+        public static void MakeContextCurrent(WindowPtr window)
         {
-            MakeContextCurrentNative((GLFWwindow*)window);
+            MakeContextCurrentNative((Window*)window);
         }
 
         /// <summary>
@@ -1939,11 +1939,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void MakeContextCurrent(ref GLFWwindow window)
+        public static void MakeContextCurrent(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                MakeContextCurrentNative((GLFWwindow*)pwindow);
+                MakeContextCurrentNative((Window*)pwindow);
             }
         }
 
@@ -1964,7 +1964,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetCurrentContext")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial GLFWwindow* GetCurrentContextNative();
+        internal static partial Window* GetCurrentContextNative();
         /// <summary>
         /// <br/>
         /// This function returns the window whose OpenGL or OpenGL ES context is<br/>
@@ -1979,9 +1979,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr GetCurrentContext()
+        public static WindowPtr GetCurrentContext()
         {
-            GLFWwindowPtr ret = GetCurrentContextNative();
+            WindowPtr ret = GetCurrentContextNative();
             return ret;
         }
 
@@ -2011,7 +2011,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSwapBuffers")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial void SwapBuffersNative(GLFWwindow* window);
+        internal static partial void SwapBuffersNative(Window* window);
         /// <summary>
         /// <br/>
         /// This function swaps the front and back buffers of the specified window when<br/>
@@ -2036,9 +2036,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SwapBuffers(GLFWwindowPtr window)
+        public static void SwapBuffers(WindowPtr window)
         {
-            SwapBuffersNative((GLFWwindow*)window);
+            SwapBuffersNative((Window*)window);
         }
 
         /// <summary>
@@ -2065,11 +2065,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SwapBuffers(ref GLFWwindow window)
+        public static void SwapBuffers(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SwapBuffersNative((GLFWwindow*)pwindow);
+                SwapBuffersNative((Window*)pwindow);
             }
         }
 
@@ -3295,7 +3295,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwCreateWindowSurface")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial int CreateWindowSurfaceNative(void* instance, GLFWwindow* window, void** allocator, void** surface);
+        internal static partial int CreateWindowSurfaceNative(void* instance, Window* window, void** allocator, void** surface);
         /// <summary>
         /// <br/>
         /// This function creates a Vulkan surface for the specified window.<br/>
@@ -3338,9 +3338,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(void* instance, GLFWwindowPtr window, void** allocator, void** surface)
+        public static int CreateWindowSurface(void* instance, WindowPtr window, void** allocator, void** surface)
         {
-            int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)window, allocator, surface);
+            int ret = CreateWindowSurfaceNative(instance, (Window*)window, allocator, surface);
             return ret;
         }
 
@@ -3386,9 +3386,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(nint instance, GLFWwindowPtr window, void** allocator, void** surface)
+        public static int CreateWindowSurface(nint instance, WindowPtr window, void** allocator, void** surface)
         {
-            int ret = CreateWindowSurfaceNative((void*)instance, (GLFWwindow*)window, allocator, surface);
+            int ret = CreateWindowSurfaceNative((void*)instance, (Window*)window, allocator, surface);
             return ret;
         }
 
@@ -3434,11 +3434,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(void* instance, ref GLFWwindow window, void** allocator, void** surface)
+        public static int CreateWindowSurface(void* instance, ref Window window, void** allocator, void** surface)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)pwindow, allocator, surface);
+                int ret = CreateWindowSurfaceNative(instance, (Window*)pwindow, allocator, surface);
                 return ret;
             }
         }
@@ -3485,11 +3485,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(nint instance, ref GLFWwindow window, void** allocator, void** surface)
+        public static int CreateWindowSurface(nint instance, ref Window window, void** allocator, void** surface)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                int ret = CreateWindowSurfaceNative((void*)instance, (GLFWwindow*)pwindow, allocator, surface);
+                int ret = CreateWindowSurfaceNative((void*)instance, (Window*)pwindow, allocator, surface);
                 return ret;
             }
         }
@@ -3536,11 +3536,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(void* instance, GLFWwindowPtr window, in nint allocator, void** surface)
+        public static int CreateWindowSurface(void* instance, WindowPtr window, in nint allocator, void** surface)
         {
             fixed (nint* pallocator = &allocator)
             {
-                int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)window, (void**)pallocator, surface);
+                int ret = CreateWindowSurfaceNative(instance, (Window*)window, (void**)pallocator, surface);
                 return ret;
             }
         }
@@ -3587,11 +3587,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(nint instance, GLFWwindowPtr window, in nint allocator, void** surface)
+        public static int CreateWindowSurface(nint instance, WindowPtr window, in nint allocator, void** surface)
         {
             fixed (nint* pallocator = &allocator)
             {
-                int ret = CreateWindowSurfaceNative((void*)instance, (GLFWwindow*)window, (void**)pallocator, surface);
+                int ret = CreateWindowSurfaceNative((void*)instance, (Window*)window, (void**)pallocator, surface);
                 return ret;
             }
         }
@@ -3638,13 +3638,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(void* instance, ref GLFWwindow window, in nint allocator, void** surface)
+        public static int CreateWindowSurface(void* instance, ref Window window, in nint allocator, void** surface)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (nint* pallocator = &allocator)
                 {
-                    int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)pwindow, (void**)pallocator, surface);
+                    int ret = CreateWindowSurfaceNative(instance, (Window*)pwindow, (void**)pallocator, surface);
                     return ret;
                 }
             }
@@ -3692,13 +3692,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(nint instance, ref GLFWwindow window, in nint allocator, void** surface)
+        public static int CreateWindowSurface(nint instance, ref Window window, in nint allocator, void** surface)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (nint* pallocator = &allocator)
                 {
-                    int ret = CreateWindowSurfaceNative((void*)instance, (GLFWwindow*)pwindow, (void**)pallocator, surface);
+                    int ret = CreateWindowSurfaceNative((void*)instance, (Window*)pwindow, (void**)pallocator, surface);
                     return ret;
                 }
             }
@@ -3746,11 +3746,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(void* instance, GLFWwindowPtr window, void** allocator, ref nint surface)
+        public static int CreateWindowSurface(void* instance, WindowPtr window, void** allocator, ref nint surface)
         {
             fixed (nint* psurface = &surface)
             {
-                int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)window, allocator, (void**)psurface);
+                int ret = CreateWindowSurfaceNative(instance, (Window*)window, allocator, (void**)psurface);
                 return ret;
             }
         }
@@ -3797,11 +3797,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(nint instance, GLFWwindowPtr window, void** allocator, ref nint surface)
+        public static int CreateWindowSurface(nint instance, WindowPtr window, void** allocator, ref nint surface)
         {
             fixed (nint* psurface = &surface)
             {
-                int ret = CreateWindowSurfaceNative((void*)instance, (GLFWwindow*)window, allocator, (void**)psurface);
+                int ret = CreateWindowSurfaceNative((void*)instance, (Window*)window, allocator, (void**)psurface);
                 return ret;
             }
         }
@@ -3848,13 +3848,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(void* instance, ref GLFWwindow window, void** allocator, ref nint surface)
+        public static int CreateWindowSurface(void* instance, ref Window window, void** allocator, ref nint surface)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (nint* psurface = &surface)
                 {
-                    int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)pwindow, allocator, (void**)psurface);
+                    int ret = CreateWindowSurfaceNative(instance, (Window*)pwindow, allocator, (void**)psurface);
                     return ret;
                 }
             }
@@ -3902,13 +3902,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(nint instance, ref GLFWwindow window, void** allocator, ref nint surface)
+        public static int CreateWindowSurface(nint instance, ref Window window, void** allocator, ref nint surface)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (nint* psurface = &surface)
                 {
-                    int ret = CreateWindowSurfaceNative((void*)instance, (GLFWwindow*)pwindow, allocator, (void**)psurface);
+                    int ret = CreateWindowSurfaceNative((void*)instance, (Window*)pwindow, allocator, (void**)psurface);
                     return ret;
                 }
             }
@@ -3956,13 +3956,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(void* instance, GLFWwindowPtr window, in nint allocator, ref nint surface)
+        public static int CreateWindowSurface(void* instance, WindowPtr window, in nint allocator, ref nint surface)
         {
             fixed (nint* pallocator = &allocator)
             {
                 fixed (nint* psurface = &surface)
                 {
-                    int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)window, (void**)pallocator, (void**)psurface);
+                    int ret = CreateWindowSurfaceNative(instance, (Window*)window, (void**)pallocator, (void**)psurface);
                     return ret;
                 }
             }
@@ -4010,13 +4010,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(nint instance, GLFWwindowPtr window, in nint allocator, ref nint surface)
+        public static int CreateWindowSurface(nint instance, WindowPtr window, in nint allocator, ref nint surface)
         {
             fixed (nint* pallocator = &allocator)
             {
                 fixed (nint* psurface = &surface)
                 {
-                    int ret = CreateWindowSurfaceNative((void*)instance, (GLFWwindow*)window, (void**)pallocator, (void**)psurface);
+                    int ret = CreateWindowSurfaceNative((void*)instance, (Window*)window, (void**)pallocator, (void**)psurface);
                     return ret;
                 }
             }
@@ -4064,15 +4064,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(void* instance, ref GLFWwindow window, in nint allocator, ref nint surface)
+        public static int CreateWindowSurface(void* instance, ref Window window, in nint allocator, ref nint surface)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (nint* pallocator = &allocator)
                 {
                     fixed (nint* psurface = &surface)
                     {
-                        int ret = CreateWindowSurfaceNative(instance, (GLFWwindow*)pwindow, (void**)pallocator, (void**)psurface);
+                        int ret = CreateWindowSurfaceNative(instance, (Window*)pwindow, (void**)pallocator, (void**)psurface);
                         return ret;
                     }
                 }
@@ -4121,15 +4121,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int CreateWindowSurface(nint instance, ref GLFWwindow window, in nint allocator, ref nint surface)
+        public static int CreateWindowSurface(nint instance, ref Window window, in nint allocator, ref nint surface)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (nint* pallocator = &allocator)
                 {
                     fixed (nint* psurface = &surface)
                     {
-                        int ret = CreateWindowSurfaceNative((void*)instance, (GLFWwindow*)pwindow, (void**)pallocator, (void**)psurface);
+                        int ret = CreateWindowSurfaceNative((void*)instance, (Window*)pwindow, (void**)pallocator, (void**)psurface);
                         return ret;
                     }
                 }
@@ -4152,7 +4152,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetWin32Adapter")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial byte* GetWin32AdapterNative(GLFWmonitor* monitor);
+        internal static partial byte* GetWin32AdapterNative(Monitor* monitor);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -4166,9 +4166,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static byte* GetWin32Adapter(GLFWmonitorPtr monitor)
+        public static byte* GetWin32Adapter(MonitorPtr monitor)
         {
-            byte* ret = GetWin32AdapterNative((GLFWmonitor*)monitor);
+            byte* ret = GetWin32AdapterNative((Monitor*)monitor);
             return ret;
         }
 
@@ -4185,9 +4185,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static string GetWin32AdapterS(GLFWmonitorPtr monitor)
+        public static string GetWin32AdapterS(MonitorPtr monitor)
         {
-            string ret = Utils.DecodeStringUTF8(GetWin32AdapterNative((GLFWmonitor*)monitor));
+            string ret = Utils.DecodeStringUTF8(GetWin32AdapterNative((Monitor*)monitor));
             return ret;
         }
 
@@ -4204,11 +4204,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static byte* GetWin32Adapter(ref GLFWmonitor monitor)
+        public static byte* GetWin32Adapter(ref Monitor monitor)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                byte* ret = GetWin32AdapterNative((GLFWmonitor*)pmonitor);
+                byte* ret = GetWin32AdapterNative((Monitor*)pmonitor);
                 return ret;
             }
         }
@@ -4226,11 +4226,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static string GetWin32AdapterS(ref GLFWmonitor monitor)
+        public static string GetWin32AdapterS(ref Monitor monitor)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                string ret = Utils.DecodeStringUTF8(GetWin32AdapterNative((GLFWmonitor*)pmonitor));
+                string ret = Utils.DecodeStringUTF8(GetWin32AdapterNative((Monitor*)pmonitor));
                 return ret;
             }
         }
@@ -4251,7 +4251,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetWin32Monitor")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial byte* GetWin32MonitorNative(GLFWmonitor* monitor);
+        internal static partial byte* GetWin32MonitorNative(Monitor* monitor);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -4265,9 +4265,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static byte* GetWin32Monitor(GLFWmonitorPtr monitor)
+        public static byte* GetWin32Monitor(MonitorPtr monitor)
         {
-            byte* ret = GetWin32MonitorNative((GLFWmonitor*)monitor);
+            byte* ret = GetWin32MonitorNative((Monitor*)monitor);
             return ret;
         }
 
@@ -4284,9 +4284,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static string GetWin32MonitorS(GLFWmonitorPtr monitor)
+        public static string GetWin32MonitorS(MonitorPtr monitor)
         {
-            string ret = Utils.DecodeStringUTF8(GetWin32MonitorNative((GLFWmonitor*)monitor));
+            string ret = Utils.DecodeStringUTF8(GetWin32MonitorNative((Monitor*)monitor));
             return ret;
         }
 
@@ -4303,11 +4303,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static byte* GetWin32Monitor(ref GLFWmonitor monitor)
+        public static byte* GetWin32Monitor(ref Monitor monitor)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                byte* ret = GetWin32MonitorNative((GLFWmonitor*)pmonitor);
+                byte* ret = GetWin32MonitorNative((Monitor*)pmonitor);
                 return ret;
             }
         }
@@ -4325,11 +4325,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static string GetWin32MonitorS(ref GLFWmonitor monitor)
+        public static string GetWin32MonitorS(ref Monitor monitor)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                string ret = Utils.DecodeStringUTF8(GetWin32MonitorNative((GLFWmonitor*)pmonitor));
+                string ret = Utils.DecodeStringUTF8(GetWin32MonitorNative((Monitor*)pmonitor));
                 return ret;
             }
         }
@@ -4352,7 +4352,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetWin32Window")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial nint GetWin32WindowNative(GLFWwindow* window);
+        internal static partial nint GetWin32WindowNative(Window* window);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -4368,9 +4368,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static nint GetWin32Window(GLFWwindowPtr window)
+        public static nint GetWin32Window(WindowPtr window)
         {
-            nint ret = GetWin32WindowNative((GLFWwindow*)window);
+            nint ret = GetWin32WindowNative((Window*)window);
             return ret;
         }
 
@@ -4389,11 +4389,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static nint GetWin32Window(ref GLFWwindow window)
+        public static nint GetWin32Window(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                nint ret = GetWin32WindowNative((GLFWwindow*)pwindow);
+                nint ret = GetWin32WindowNative((Window*)pwindow);
                 return ret;
             }
         }
@@ -4417,7 +4417,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetWGLContext")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void* GetWGLContextNative(GLFWwindow* window);
+        internal static partial void* GetWGLContextNative(Window* window);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -4434,9 +4434,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetWGLContext(GLFWwindowPtr window)
+        public static void* GetWGLContext(WindowPtr window)
         {
-            void* ret = GetWGLContextNative((GLFWwindow*)window);
+            void* ret = GetWGLContextNative((Window*)window);
             return ret;
         }
 
@@ -4456,11 +4456,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetWGLContext(ref GLFWwindow window)
+        public static void* GetWGLContext(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                void* ret = GetWGLContextNative((GLFWwindow*)pwindow);
+                void* ret = GetWGLContextNative((Window*)pwindow);
                 return ret;
             }
         }
@@ -4481,7 +4481,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetCocoaMonitor")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial uint GetCocoaMonitorNative(GLFWmonitor* monitor);
+        internal static partial uint GetCocoaMonitorNative(Monitor* monitor);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -4495,9 +4495,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static uint GetCocoaMonitor(GLFWmonitorPtr monitor)
+        public static uint GetCocoaMonitor(MonitorPtr monitor)
         {
-            uint ret = GetCocoaMonitorNative((GLFWmonitor*)monitor);
+            uint ret = GetCocoaMonitorNative((Monitor*)monitor);
             return ret;
         }
 
@@ -4514,11 +4514,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static uint GetCocoaMonitor(ref GLFWmonitor monitor)
+        public static uint GetCocoaMonitor(ref Monitor monitor)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                uint ret = GetCocoaMonitorNative((GLFWmonitor*)pmonitor);
+                uint ret = GetCocoaMonitorNative((Monitor*)pmonitor);
                 return ret;
             }
         }
@@ -4539,7 +4539,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetCocoaWindow")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void* GetCocoaWindowNative(GLFWwindow* window);
+        internal static partial void* GetCocoaWindowNative(Window* window);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -4553,9 +4553,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetCocoaWindow(GLFWwindowPtr window)
+        public static void* GetCocoaWindow(WindowPtr window)
         {
-            void* ret = GetCocoaWindowNative((GLFWwindow*)window);
+            void* ret = GetCocoaWindowNative((Window*)window);
             return ret;
         }
 
@@ -4572,11 +4572,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetCocoaWindow(ref GLFWwindow window)
+        public static void* GetCocoaWindow(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                void* ret = GetCocoaWindowNative((GLFWwindow*)pwindow);
+                void* ret = GetCocoaWindowNative((Window*)pwindow);
                 return ret;
             }
         }
@@ -4597,7 +4597,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetCocoaView")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void* GetCocoaViewNative(GLFWwindow* window);
+        internal static partial void* GetCocoaViewNative(Window* window);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -4611,9 +4611,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetCocoaView(GLFWwindowPtr window)
+        public static void* GetCocoaView(WindowPtr window)
         {
-            void* ret = GetCocoaViewNative((GLFWwindow*)window);
+            void* ret = GetCocoaViewNative((Window*)window);
             return ret;
         }
 
@@ -4630,11 +4630,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetCocoaView(ref GLFWwindow window)
+        public static void* GetCocoaView(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                void* ret = GetCocoaViewNative((GLFWwindow*)pwindow);
+                void* ret = GetCocoaViewNative((Window*)pwindow);
                 return ret;
             }
         }
@@ -4656,7 +4656,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetNSGLContext")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void* GetNSGLContextNative(GLFWwindow* window);
+        internal static partial void* GetNSGLContextNative(Window* window);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -4671,9 +4671,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetNSGLContext(GLFWwindowPtr window)
+        public static void* GetNSGLContext(WindowPtr window)
         {
-            void* ret = GetNSGLContextNative((GLFWwindow*)window);
+            void* ret = GetNSGLContextNative((Window*)window);
             return ret;
         }
 
@@ -4691,11 +4691,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetNSGLContext(ref GLFWwindow window)
+        public static void* GetNSGLContext(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                void* ret = GetNSGLContextNative((GLFWwindow*)pwindow);
+                void* ret = GetNSGLContextNative((Window*)pwindow);
                 return ret;
             }
         }
@@ -4716,7 +4716,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetX11Display")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial X11Display* GetX11DisplayNative();
+        internal static partial void** GetX11DisplayNative();
         /// <summary>
         /// <br/>
         /// <br/>
@@ -4730,9 +4730,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static X11Display* GetX11Display()
+        public static void** GetX11Display()
         {
-            X11Display* ret = GetX11DisplayNative();
+            void** ret = GetX11DisplayNative();
             return ret;
         }
 
@@ -4752,7 +4752,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetX11Adapter")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void* GetX11AdapterNative(GLFWmonitor* monitor);
+        internal static partial void* GetX11AdapterNative(Monitor* monitor);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -4766,9 +4766,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetX11Adapter(GLFWmonitorPtr monitor)
+        public static void* GetX11Adapter(MonitorPtr monitor)
         {
-            void* ret = GetX11AdapterNative((GLFWmonitor*)monitor);
+            void* ret = GetX11AdapterNative((Monitor*)monitor);
             return ret;
         }
 
@@ -4785,11 +4785,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetX11Adapter(ref GLFWmonitor monitor)
+        public static void* GetX11Adapter(ref Monitor monitor)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                void* ret = GetX11AdapterNative((GLFWmonitor*)pmonitor);
+                void* ret = GetX11AdapterNative((Monitor*)pmonitor);
                 return ret;
             }
         }
@@ -4810,7 +4810,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetX11Monitor")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void* GetX11MonitorNative(GLFWmonitor* monitor);
+        internal static partial void* GetX11MonitorNative(Monitor* monitor);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -4824,9 +4824,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetX11Monitor(GLFWmonitorPtr monitor)
+        public static void* GetX11Monitor(MonitorPtr monitor)
         {
-            void* ret = GetX11MonitorNative((GLFWmonitor*)monitor);
+            void* ret = GetX11MonitorNative((Monitor*)monitor);
             return ret;
         }
 
@@ -4843,11 +4843,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetX11Monitor(ref GLFWmonitor monitor)
+        public static void* GetX11Monitor(ref Monitor monitor)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                void* ret = GetX11MonitorNative((GLFWmonitor*)pmonitor);
+                void* ret = GetX11MonitorNative((Monitor*)pmonitor);
                 return ret;
             }
         }
@@ -4868,7 +4868,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetX11Window")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial X11Window GetX11WindowNative(GLFWwindow* window);
+        internal static partial void* GetX11WindowNative(Window* window);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -4882,9 +4882,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static X11Window GetX11Window(GLFWwindowPtr window)
+        public static void* GetX11Window(WindowPtr window)
         {
-            X11Window ret = GetX11WindowNative((GLFWwindow*)window);
+            void* ret = GetX11WindowNative((Window*)window);
             return ret;
         }
 
@@ -4901,11 +4901,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static X11Window GetX11Window(ref GLFWwindow window)
+        public static void* GetX11Window(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                X11Window ret = GetX11WindowNative((GLFWwindow*)pwindow);
+                void* ret = GetX11WindowNative((Window*)pwindow);
                 return ret;
             }
         }

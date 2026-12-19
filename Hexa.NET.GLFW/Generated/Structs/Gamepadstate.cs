@@ -24,7 +24,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[StructLayout(LayoutKind.Sequential)]
-	public partial struct GLFWgamepadstate
+	public partial struct Gamepadstate
 	{
 		/// <summary>
 		/// The states of each [gamepad button](<br/>
@@ -60,7 +60,7 @@ namespace Hexa.NET.GLFW
 		public float Axes_5;
 
 
-		public unsafe GLFWgamepadstate(byte* buttons = default, float* axes = default)
+		public unsafe Gamepadstate(byte* buttons = default, float* axes = default)
 		{
 			if (buttons != default(byte*))
 			{
@@ -91,7 +91,7 @@ namespace Hexa.NET.GLFW
 			}
 		}
 
-		public unsafe GLFWgamepadstate(Span<byte> buttons = default, Span<float> axes = default)
+		public unsafe Gamepadstate(Span<byte> buttons = default, Span<float> axes = default)
 		{
 			if (buttons != default(Span<byte>))
 			{
@@ -136,40 +136,40 @@ namespace Hexa.NET.GLFW
 	#if NET5_0_OR_GREATER
 	[DebuggerDisplay("{DebuggerDisplay,nq}")]
 	#endif
-	public unsafe struct GLFWgamepadstatePtr : IEquatable<GLFWgamepadstatePtr>
+	public unsafe struct GamepadstatePtr : IEquatable<GamepadstatePtr>
 	{
-		public GLFWgamepadstatePtr(GLFWgamepadstate* handle) { Handle = handle; }
+		public GamepadstatePtr(Gamepadstate* handle) { Handle = handle; }
 
-		public GLFWgamepadstate* Handle;
+		public Gamepadstate* Handle;
 
 		public bool IsNull => Handle == null;
 
-		public static GLFWgamepadstatePtr Null => new GLFWgamepadstatePtr(null);
+		public static GamepadstatePtr Null => new GamepadstatePtr(null);
 
-		public GLFWgamepadstate this[int index] { get => Handle[index]; set => Handle[index] = value; }
+		public Gamepadstate this[int index] { get => Handle[index]; set => Handle[index] = value; }
 
-		public static implicit operator GLFWgamepadstatePtr(GLFWgamepadstate* handle) => new GLFWgamepadstatePtr(handle);
+		public static implicit operator GamepadstatePtr(Gamepadstate* handle) => new GamepadstatePtr(handle);
 
-		public static implicit operator GLFWgamepadstate*(GLFWgamepadstatePtr handle) => handle.Handle;
+		public static implicit operator Gamepadstate*(GamepadstatePtr handle) => handle.Handle;
 
-		public static bool operator ==(GLFWgamepadstatePtr left, GLFWgamepadstatePtr right) => left.Handle == right.Handle;
+		public static bool operator ==(GamepadstatePtr left, GamepadstatePtr right) => left.Handle == right.Handle;
 
-		public static bool operator !=(GLFWgamepadstatePtr left, GLFWgamepadstatePtr right) => left.Handle != right.Handle;
+		public static bool operator !=(GamepadstatePtr left, GamepadstatePtr right) => left.Handle != right.Handle;
 
-		public static bool operator ==(GLFWgamepadstatePtr left, GLFWgamepadstate* right) => left.Handle == right;
+		public static bool operator ==(GamepadstatePtr left, Gamepadstate* right) => left.Handle == right;
 
-		public static bool operator !=(GLFWgamepadstatePtr left, GLFWgamepadstate* right) => left.Handle != right;
+		public static bool operator !=(GamepadstatePtr left, Gamepadstate* right) => left.Handle != right;
 
-		public bool Equals(GLFWgamepadstatePtr other) => Handle == other.Handle;
+		public bool Equals(GamepadstatePtr other) => Handle == other.Handle;
 
 		/// <inheritdoc/>
-		public override bool Equals(object obj) => obj is GLFWgamepadstatePtr handle && Equals(handle);
+		public override bool Equals(object obj) => obj is GamepadstatePtr handle && Equals(handle);
 
 		/// <inheritdoc/>
 		public override int GetHashCode() => ((nuint)Handle).GetHashCode();
 
 		#if NET5_0_OR_GREATER
-		private string DebuggerDisplay => string.Format("GLFWgamepadstatePtr [0x{0}]", ((nuint)Handle).ToString("X"));
+		private string DebuggerDisplay => string.Format("GamepadstatePtr [0x{0}]", ((nuint)Handle).ToString("X"));
 		#endif
 		/// <summary>
 		/// The states of each [gamepad button](<br/>

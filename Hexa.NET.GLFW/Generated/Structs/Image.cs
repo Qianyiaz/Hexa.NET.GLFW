@@ -25,7 +25,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[StructLayout(LayoutKind.Sequential)]
-	public partial struct GLFWimage
+	public partial struct Image
 	{
 		/// <summary>
 		/// The width, in pixels, of this image.<br/>
@@ -43,7 +43,7 @@ namespace Hexa.NET.GLFW
 		public unsafe byte* Pixels;
 
 
-		public unsafe GLFWimage(int width = default, int height = default, byte* pixels = default)
+		public unsafe Image(int width = default, int height = default, byte* pixels = default)
 		{
 			Width = width;
 			Height = height;
@@ -65,40 +65,40 @@ namespace Hexa.NET.GLFW
 	#if NET5_0_OR_GREATER
 	[DebuggerDisplay("{DebuggerDisplay,nq}")]
 	#endif
-	public unsafe struct GLFWimagePtr : IEquatable<GLFWimagePtr>
+	public unsafe struct ImagePtr : IEquatable<ImagePtr>
 	{
-		public GLFWimagePtr(GLFWimage* handle) { Handle = handle; }
+		public ImagePtr(Image* handle) { Handle = handle; }
 
-		public GLFWimage* Handle;
+		public Image* Handle;
 
 		public bool IsNull => Handle == null;
 
-		public static GLFWimagePtr Null => new GLFWimagePtr(null);
+		public static ImagePtr Null => new ImagePtr(null);
 
-		public GLFWimage this[int index] { get => Handle[index]; set => Handle[index] = value; }
+		public Image this[int index] { get => Handle[index]; set => Handle[index] = value; }
 
-		public static implicit operator GLFWimagePtr(GLFWimage* handle) => new GLFWimagePtr(handle);
+		public static implicit operator ImagePtr(Image* handle) => new ImagePtr(handle);
 
-		public static implicit operator GLFWimage*(GLFWimagePtr handle) => handle.Handle;
+		public static implicit operator Image*(ImagePtr handle) => handle.Handle;
 
-		public static bool operator ==(GLFWimagePtr left, GLFWimagePtr right) => left.Handle == right.Handle;
+		public static bool operator ==(ImagePtr left, ImagePtr right) => left.Handle == right.Handle;
 
-		public static bool operator !=(GLFWimagePtr left, GLFWimagePtr right) => left.Handle != right.Handle;
+		public static bool operator !=(ImagePtr left, ImagePtr right) => left.Handle != right.Handle;
 
-		public static bool operator ==(GLFWimagePtr left, GLFWimage* right) => left.Handle == right;
+		public static bool operator ==(ImagePtr left, Image* right) => left.Handle == right;
 
-		public static bool operator !=(GLFWimagePtr left, GLFWimage* right) => left.Handle != right;
+		public static bool operator !=(ImagePtr left, Image* right) => left.Handle != right;
 
-		public bool Equals(GLFWimagePtr other) => Handle == other.Handle;
+		public bool Equals(ImagePtr other) => Handle == other.Handle;
 
 		/// <inheritdoc/>
-		public override bool Equals(object obj) => obj is GLFWimagePtr handle && Equals(handle);
+		public override bool Equals(object obj) => obj is ImagePtr handle && Equals(handle);
 
 		/// <inheritdoc/>
 		public override int GetHashCode() => ((nuint)Handle).GetHashCode();
 
 		#if NET5_0_OR_GREATER
-		private string DebuggerDisplay => string.Format("GLFWimagePtr [0x{0}]", ((nuint)Handle).ToString("X"));
+		private string DebuggerDisplay => string.Format("ImagePtr [0x{0}]", ((nuint)Handle).ToString("X"));
 		#endif
 		/// <summary>
 		/// The width, in pixels, of this image.<br/>

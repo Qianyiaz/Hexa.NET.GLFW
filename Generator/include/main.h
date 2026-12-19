@@ -10,62 +10,49 @@ typedef void* PFN_vkVoidFunction;
 #endif
 
 #include "glfw3.h"
+#define GLFW_NATIVE_INCLUDE_NONE
 
-// Windows-specific types
-
-// Handle to a window
+/* ---- Windows ---- */
 typedef void* HWND;
-// Handle to an OpenGL rendering context
 typedef void* HGLRC;
 
-// macOS specific types
-
-// Display ID in CoreGraphics
+/* ---- macOS / Cocoa / NSGL ---- */
 typedef unsigned long CGDirectDisplayID;
-// Objective-C object type (generic pointer)
 typedef void* id;
 
-// X11 types
-
-// X11 display connection
+/* ---- X11 ---- */
 typedef void* Display;
-// X11 crtc (cathode ray tube) resource
-typedef void* RRCrtc;
-// X11 output resource
-typedef void* RROutput;
-// X11 window type
 typedef void* Window;
+typedef void* RRCrtc;
+typedef void* RROutput;
 
-// GLX types
-
-// GLX rendering context
+/* ---- GLX ---- */
 typedef void* GLXContext;
-// GLX window type
 typedef void* GLXWindow;
+typedef void* GLXFBConfig;
 
-// EGL types
-
- // EGL display connection
+/* ---- EGL ---- */
 typedef void* EGLDisplay;
-// EGL rendering context
 typedef void* EGLContext;
-// EGL surface type
 typedef void* EGLSurface;
+typedef void* EGLConfig;
 
-// OSMesa types
-
-// OSMesa rendering context
+/* ---- OSMesa ---- */
 typedef void* OSMesaContext;
 
-#define GLFW_EXPOSE_NATIVE_WIN32
-#define GLFW_EXPOSE_NATIVE_COCOA
-#define GLFW_EXPOSE_NATIVE_X11
-#define GLFW_EXPOSE_NATIVE_WAYLAND
+/* ---- Wayland ---- */
+struct wl_display;
+struct wl_output;
+struct wl_surface;
 
+#define GLFW_EXPOSE_NATIVE_WIN32
 #define GLFW_EXPOSE_NATIVE_WGL
+#define GLFW_EXPOSE_NATIVE_COCOA
 #define GLFW_EXPOSE_NATIVE_NSGL
+#define GLFW_EXPOSE_NATIVE_X11
 #define GLFW_EXPOSE_NATIVE_GLX
 #define GLFW_EXPOSE_NATIVE_EGL
 #define GLFW_EXPOSE_NATIVE_OSMESA
-#define GLFW_NATIVE_INCLUDE_NONE
+#define GLFW_EXPOSE_NATIVE_WAYLAND
+
 #include "glfw3native.h"

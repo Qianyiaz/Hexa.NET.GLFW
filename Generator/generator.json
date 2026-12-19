@@ -1,6 +1,6 @@
 {
   "Namespace": "Hexa.NET.GLFW",
-  "ApiName": "GLFW",
+  "ApiName": "Glfw",
   "LibName": "glfw3",
   "GeneratePlaceholderComments": false,
   "WrapPointersAsHandle": true,
@@ -9,8 +9,8 @@
   "IgnoredTypedefs": [
     "RRCrtc",
     "RROutput",
-    "Id",
-    "Hglfc",
+    "id",
+    "HGLRC",
     "VkInstance",
     "VkPhysicalDevice",
     "VkAllocationCallbacks",
@@ -22,10 +22,10 @@
     "EGLDisplay",
     "EGLSurface",
     "GLXContext",
-    "GLXWindow"
-  ],
-  "TypeMappings": {
-    "Window": "X11Window",
-    "Display": "X11Display"
-  }
+    "GLXWindow",
+    "GLXFBConfig",
+    "EGLConfig",
+    "Window",
+    "Display"
+  ]
 }

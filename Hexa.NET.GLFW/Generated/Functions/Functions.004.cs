@@ -13,7 +13,7 @@ using HexaGen.Runtime;
 
 namespace Hexa.NET.GLFW
 {
-    public unsafe partial class GLFW
+    public unsafe partial class Glfw
     {
         /// <summary>
         /// <br/>
@@ -116,7 +116,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetGLXContext")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void* GetGLXContextNative(GLFWwindow* window);
+        internal static partial void* GetGLXContextNative(Window* window);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -131,9 +131,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetGLXContext(GLFWwindowPtr window)
+        public static void* GetGLXContext(WindowPtr window)
         {
-            void* ret = GetGLXContextNative((GLFWwindow*)window);
+            void* ret = GetGLXContextNative((Window*)window);
             return ret;
         }
 
@@ -151,11 +151,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetGLXContext(ref GLFWwindow window)
+        public static void* GetGLXContext(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                void* ret = GetGLXContextNative((GLFWwindow*)pwindow);
+                void* ret = GetGLXContextNative((Window*)pwindow);
                 return ret;
             }
         }
@@ -177,7 +177,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetGLXWindow")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void* GetGLXWindowNative(GLFWwindow* window);
+        internal static partial void* GetGLXWindowNative(Window* window);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -192,9 +192,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetGLXWindow(GLFWwindowPtr window)
+        public static void* GetGLXWindow(WindowPtr window)
         {
-            void* ret = GetGLXWindowNative((GLFWwindow*)window);
+            void* ret = GetGLXWindowNative((Window*)window);
             return ret;
         }
 
@@ -212,11 +212,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetGLXWindow(ref GLFWwindow window)
+        public static void* GetGLXWindow(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                void* ret = GetGLXWindowNative((GLFWwindow*)pwindow);
+                void* ret = GetGLXWindowNative((Window*)pwindow);
                 return ret;
             }
         }
@@ -273,7 +273,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetWaylandMonitor")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial WlOutput* GetWaylandMonitorNative(GLFWmonitor* monitor);
+        internal static partial WlOutput* GetWaylandMonitorNative(Monitor* monitor);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -287,9 +287,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static WlOutputPtr GetWaylandMonitor(GLFWmonitorPtr monitor)
+        public static WlOutputPtr GetWaylandMonitor(MonitorPtr monitor)
         {
-            WlOutputPtr ret = GetWaylandMonitorNative((GLFWmonitor*)monitor);
+            WlOutputPtr ret = GetWaylandMonitorNative((Monitor*)monitor);
             return ret;
         }
 
@@ -306,11 +306,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static WlOutputPtr GetWaylandMonitor(ref GLFWmonitor monitor)
+        public static WlOutputPtr GetWaylandMonitor(ref Monitor monitor)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                WlOutputPtr ret = GetWaylandMonitorNative((GLFWmonitor*)pmonitor);
+                WlOutputPtr ret = GetWaylandMonitorNative((Monitor*)pmonitor);
                 return ret;
             }
         }
@@ -331,7 +331,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetWaylandWindow")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial WlSurface* GetWaylandWindowNative(GLFWwindow* window);
+        internal static partial WlSurface* GetWaylandWindowNative(Window* window);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -345,9 +345,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static WlSurfacePtr GetWaylandWindow(GLFWwindowPtr window)
+        public static WlSurfacePtr GetWaylandWindow(WindowPtr window)
         {
-            WlSurfacePtr ret = GetWaylandWindowNative((GLFWwindow*)window);
+            WlSurfacePtr ret = GetWaylandWindowNative((Window*)window);
             return ret;
         }
 
@@ -364,11 +364,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static WlSurfacePtr GetWaylandWindow(ref GLFWwindow window)
+        public static WlSurfacePtr GetWaylandWindow(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                WlSurfacePtr ret = GetWaylandWindowNative((GLFWwindow*)pwindow);
+                WlSurfacePtr ret = GetWaylandWindowNative((Window*)pwindow);
                 return ret;
             }
         }
@@ -425,7 +425,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetEGLContext")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void* GetEGLContextNative(GLFWwindow* window);
+        internal static partial void* GetEGLContextNative(Window* window);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -439,9 +439,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetEGLContext(GLFWwindowPtr window)
+        public static void* GetEGLContext(WindowPtr window)
         {
-            void* ret = GetEGLContextNative((GLFWwindow*)window);
+            void* ret = GetEGLContextNative((Window*)window);
             return ret;
         }
 
@@ -458,11 +458,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetEGLContext(ref GLFWwindow window)
+        public static void* GetEGLContext(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                void* ret = GetEGLContextNative((GLFWwindow*)pwindow);
+                void* ret = GetEGLContextNative((Window*)pwindow);
                 return ret;
             }
         }
@@ -483,7 +483,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetEGLSurface")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void* GetEGLSurfaceNative(GLFWwindow* window);
+        internal static partial void* GetEGLSurfaceNative(Window* window);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -497,9 +497,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetEGLSurface(GLFWwindowPtr window)
+        public static void* GetEGLSurface(WindowPtr window)
         {
-            void* ret = GetEGLSurfaceNative((GLFWwindow*)window);
+            void* ret = GetEGLSurfaceNative((Window*)window);
             return ret;
         }
 
@@ -516,11 +516,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetEGLSurface(ref GLFWwindow window)
+        public static void* GetEGLSurface(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                void* ret = GetEGLSurfaceNative((GLFWwindow*)pwindow);
+                void* ret = GetEGLSurfaceNative((Window*)pwindow);
                 return ret;
             }
         }
@@ -540,7 +540,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwGetOSMesaColorBuffer")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial int GetOSMesaColorBufferNative(GLFWwindow* window, int* width, int* height, int* format, void** buffer);
+        internal static partial int GetOSMesaColorBufferNative(Window* window, int* width, int* height, int* format, void** buffer);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -554,9 +554,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, int* width, int* height, int* format, void** buffer)
+        public static int GetOSMesaColorBuffer(WindowPtr window, int* width, int* height, int* format, void** buffer)
         {
-            int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, width, height, format, buffer);
+            int ret = GetOSMesaColorBufferNative((Window*)window, width, height, format, buffer);
             return ret;
         }
 
@@ -573,11 +573,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, int* width, int* height, int* format, void** buffer)
+        public static int GetOSMesaColorBuffer(ref Window window, int* width, int* height, int* format, void** buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, width, height, format, buffer);
+                int ret = GetOSMesaColorBufferNative((Window*)pwindow, width, height, format, buffer);
                 return ret;
             }
         }
@@ -595,11 +595,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, ref int width, int* height, int* format, void** buffer)
+        public static int GetOSMesaColorBuffer(WindowPtr window, ref int width, int* height, int* format, void** buffer)
         {
             fixed (int* pwidth = &width)
             {
-                int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, (int*)pwidth, height, format, buffer);
+                int ret = GetOSMesaColorBufferNative((Window*)window, (int*)pwidth, height, format, buffer);
                 return ret;
             }
         }
@@ -617,13 +617,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, ref int width, int* height, int* format, void** buffer)
+        public static int GetOSMesaColorBuffer(ref Window window, ref int width, int* height, int* format, void** buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
-                    int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, (int*)pwidth, height, format, buffer);
+                    int ret = GetOSMesaColorBufferNative((Window*)pwindow, (int*)pwidth, height, format, buffer);
                     return ret;
                 }
             }
@@ -642,11 +642,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, int* width, ref int height, int* format, void** buffer)
+        public static int GetOSMesaColorBuffer(WindowPtr window, int* width, ref int height, int* format, void** buffer)
         {
             fixed (int* pheight = &height)
             {
-                int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, width, (int*)pheight, format, buffer);
+                int ret = GetOSMesaColorBufferNative((Window*)window, width, (int*)pheight, format, buffer);
                 return ret;
             }
         }
@@ -664,13 +664,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, int* width, ref int height, int* format, void** buffer)
+        public static int GetOSMesaColorBuffer(ref Window window, int* width, ref int height, int* format, void** buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pheight = &height)
                 {
-                    int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, width, (int*)pheight, format, buffer);
+                    int ret = GetOSMesaColorBufferNative((Window*)pwindow, width, (int*)pheight, format, buffer);
                     return ret;
                 }
             }
@@ -689,13 +689,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, ref int width, ref int height, int* format, void** buffer)
+        public static int GetOSMesaColorBuffer(WindowPtr window, ref int width, ref int height, int* format, void** buffer)
         {
             fixed (int* pwidth = &width)
             {
                 fixed (int* pheight = &height)
                 {
-                    int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, (int*)pwidth, (int*)pheight, format, buffer);
+                    int ret = GetOSMesaColorBufferNative((Window*)window, (int*)pwidth, (int*)pheight, format, buffer);
                     return ret;
                 }
             }
@@ -714,15 +714,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, ref int width, ref int height, int* format, void** buffer)
+        public static int GetOSMesaColorBuffer(ref Window window, ref int width, ref int height, int* format, void** buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
                     fixed (int* pheight = &height)
                     {
-                        int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, (int*)pwidth, (int*)pheight, format, buffer);
+                        int ret = GetOSMesaColorBufferNative((Window*)pwindow, (int*)pwidth, (int*)pheight, format, buffer);
                         return ret;
                     }
                 }
@@ -742,11 +742,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, int* width, int* height, ref int format, void** buffer)
+        public static int GetOSMesaColorBuffer(WindowPtr window, int* width, int* height, ref int format, void** buffer)
         {
             fixed (int* pformat = &format)
             {
-                int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, width, height, (int*)pformat, buffer);
+                int ret = GetOSMesaColorBufferNative((Window*)window, width, height, (int*)pformat, buffer);
                 return ret;
             }
         }
@@ -764,13 +764,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, int* width, int* height, ref int format, void** buffer)
+        public static int GetOSMesaColorBuffer(ref Window window, int* width, int* height, ref int format, void** buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pformat = &format)
                 {
-                    int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, width, height, (int*)pformat, buffer);
+                    int ret = GetOSMesaColorBufferNative((Window*)pwindow, width, height, (int*)pformat, buffer);
                     return ret;
                 }
             }
@@ -789,13 +789,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, ref int width, int* height, ref int format, void** buffer)
+        public static int GetOSMesaColorBuffer(WindowPtr window, ref int width, int* height, ref int format, void** buffer)
         {
             fixed (int* pwidth = &width)
             {
                 fixed (int* pformat = &format)
                 {
-                    int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, (int*)pwidth, height, (int*)pformat, buffer);
+                    int ret = GetOSMesaColorBufferNative((Window*)window, (int*)pwidth, height, (int*)pformat, buffer);
                     return ret;
                 }
             }
@@ -814,15 +814,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, ref int width, int* height, ref int format, void** buffer)
+        public static int GetOSMesaColorBuffer(ref Window window, ref int width, int* height, ref int format, void** buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
                     fixed (int* pformat = &format)
                     {
-                        int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, (int*)pwidth, height, (int*)pformat, buffer);
+                        int ret = GetOSMesaColorBufferNative((Window*)pwindow, (int*)pwidth, height, (int*)pformat, buffer);
                         return ret;
                     }
                 }
@@ -842,13 +842,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, int* width, ref int height, ref int format, void** buffer)
+        public static int GetOSMesaColorBuffer(WindowPtr window, int* width, ref int height, ref int format, void** buffer)
         {
             fixed (int* pheight = &height)
             {
                 fixed (int* pformat = &format)
                 {
-                    int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, width, (int*)pheight, (int*)pformat, buffer);
+                    int ret = GetOSMesaColorBufferNative((Window*)window, width, (int*)pheight, (int*)pformat, buffer);
                     return ret;
                 }
             }
@@ -867,15 +867,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, int* width, ref int height, ref int format, void** buffer)
+        public static int GetOSMesaColorBuffer(ref Window window, int* width, ref int height, ref int format, void** buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pheight = &height)
                 {
                     fixed (int* pformat = &format)
                     {
-                        int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, width, (int*)pheight, (int*)pformat, buffer);
+                        int ret = GetOSMesaColorBufferNative((Window*)pwindow, width, (int*)pheight, (int*)pformat, buffer);
                         return ret;
                     }
                 }
@@ -895,7 +895,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, ref int width, ref int height, ref int format, void** buffer)
+        public static int GetOSMesaColorBuffer(WindowPtr window, ref int width, ref int height, ref int format, void** buffer)
         {
             fixed (int* pwidth = &width)
             {
@@ -903,7 +903,7 @@ namespace Hexa.NET.GLFW
                 {
                     fixed (int* pformat = &format)
                     {
-                        int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, (int*)pwidth, (int*)pheight, (int*)pformat, buffer);
+                        int ret = GetOSMesaColorBufferNative((Window*)window, (int*)pwidth, (int*)pheight, (int*)pformat, buffer);
                         return ret;
                     }
                 }
@@ -923,9 +923,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, ref int width, ref int height, ref int format, void** buffer)
+        public static int GetOSMesaColorBuffer(ref Window window, ref int width, ref int height, ref int format, void** buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
@@ -933,7 +933,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (int* pformat = &format)
                         {
-                            int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, (int*)pwidth, (int*)pheight, (int*)pformat, buffer);
+                            int ret = GetOSMesaColorBufferNative((Window*)pwindow, (int*)pwidth, (int*)pheight, (int*)pformat, buffer);
                             return ret;
                         }
                     }
@@ -954,11 +954,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, int* width, int* height, int* format, ref nint buffer)
+        public static int GetOSMesaColorBuffer(WindowPtr window, int* width, int* height, int* format, ref nint buffer)
         {
             fixed (nint* pbuffer = &buffer)
             {
-                int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, width, height, format, (void**)pbuffer);
+                int ret = GetOSMesaColorBufferNative((Window*)window, width, height, format, (void**)pbuffer);
                 return ret;
             }
         }
@@ -976,13 +976,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, int* width, int* height, int* format, ref nint buffer)
+        public static int GetOSMesaColorBuffer(ref Window window, int* width, int* height, int* format, ref nint buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (nint* pbuffer = &buffer)
                 {
-                    int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, width, height, format, (void**)pbuffer);
+                    int ret = GetOSMesaColorBufferNative((Window*)pwindow, width, height, format, (void**)pbuffer);
                     return ret;
                 }
             }
@@ -1001,13 +1001,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, ref int width, int* height, int* format, ref nint buffer)
+        public static int GetOSMesaColorBuffer(WindowPtr window, ref int width, int* height, int* format, ref nint buffer)
         {
             fixed (int* pwidth = &width)
             {
                 fixed (nint* pbuffer = &buffer)
                 {
-                    int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, (int*)pwidth, height, format, (void**)pbuffer);
+                    int ret = GetOSMesaColorBufferNative((Window*)window, (int*)pwidth, height, format, (void**)pbuffer);
                     return ret;
                 }
             }
@@ -1026,15 +1026,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, ref int width, int* height, int* format, ref nint buffer)
+        public static int GetOSMesaColorBuffer(ref Window window, ref int width, int* height, int* format, ref nint buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
                     fixed (nint* pbuffer = &buffer)
                     {
-                        int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, (int*)pwidth, height, format, (void**)pbuffer);
+                        int ret = GetOSMesaColorBufferNative((Window*)pwindow, (int*)pwidth, height, format, (void**)pbuffer);
                         return ret;
                     }
                 }
@@ -1054,13 +1054,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, int* width, ref int height, int* format, ref nint buffer)
+        public static int GetOSMesaColorBuffer(WindowPtr window, int* width, ref int height, int* format, ref nint buffer)
         {
             fixed (int* pheight = &height)
             {
                 fixed (nint* pbuffer = &buffer)
                 {
-                    int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, width, (int*)pheight, format, (void**)pbuffer);
+                    int ret = GetOSMesaColorBufferNative((Window*)window, width, (int*)pheight, format, (void**)pbuffer);
                     return ret;
                 }
             }
@@ -1079,15 +1079,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, int* width, ref int height, int* format, ref nint buffer)
+        public static int GetOSMesaColorBuffer(ref Window window, int* width, ref int height, int* format, ref nint buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pheight = &height)
                 {
                     fixed (nint* pbuffer = &buffer)
                     {
-                        int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, width, (int*)pheight, format, (void**)pbuffer);
+                        int ret = GetOSMesaColorBufferNative((Window*)pwindow, width, (int*)pheight, format, (void**)pbuffer);
                         return ret;
                     }
                 }
@@ -1107,7 +1107,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, ref int width, ref int height, int* format, ref nint buffer)
+        public static int GetOSMesaColorBuffer(WindowPtr window, ref int width, ref int height, int* format, ref nint buffer)
         {
             fixed (int* pwidth = &width)
             {
@@ -1115,7 +1115,7 @@ namespace Hexa.NET.GLFW
                 {
                     fixed (nint* pbuffer = &buffer)
                     {
-                        int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, (int*)pwidth, (int*)pheight, format, (void**)pbuffer);
+                        int ret = GetOSMesaColorBufferNative((Window*)window, (int*)pwidth, (int*)pheight, format, (void**)pbuffer);
                         return ret;
                     }
                 }
@@ -1135,9 +1135,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, ref int width, ref int height, int* format, ref nint buffer)
+        public static int GetOSMesaColorBuffer(ref Window window, ref int width, ref int height, int* format, ref nint buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
@@ -1145,7 +1145,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (nint* pbuffer = &buffer)
                         {
-                            int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, (int*)pwidth, (int*)pheight, format, (void**)pbuffer);
+                            int ret = GetOSMesaColorBufferNative((Window*)pwindow, (int*)pwidth, (int*)pheight, format, (void**)pbuffer);
                             return ret;
                         }
                     }
@@ -1166,13 +1166,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, int* width, int* height, ref int format, ref nint buffer)
+        public static int GetOSMesaColorBuffer(WindowPtr window, int* width, int* height, ref int format, ref nint buffer)
         {
             fixed (int* pformat = &format)
             {
                 fixed (nint* pbuffer = &buffer)
                 {
-                    int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, width, height, (int*)pformat, (void**)pbuffer);
+                    int ret = GetOSMesaColorBufferNative((Window*)window, width, height, (int*)pformat, (void**)pbuffer);
                     return ret;
                 }
             }
@@ -1191,15 +1191,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, int* width, int* height, ref int format, ref nint buffer)
+        public static int GetOSMesaColorBuffer(ref Window window, int* width, int* height, ref int format, ref nint buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pformat = &format)
                 {
                     fixed (nint* pbuffer = &buffer)
                     {
-                        int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, width, height, (int*)pformat, (void**)pbuffer);
+                        int ret = GetOSMesaColorBufferNative((Window*)pwindow, width, height, (int*)pformat, (void**)pbuffer);
                         return ret;
                     }
                 }
@@ -1219,7 +1219,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, ref int width, int* height, ref int format, ref nint buffer)
+        public static int GetOSMesaColorBuffer(WindowPtr window, ref int width, int* height, ref int format, ref nint buffer)
         {
             fixed (int* pwidth = &width)
             {
@@ -1227,7 +1227,7 @@ namespace Hexa.NET.GLFW
                 {
                     fixed (nint* pbuffer = &buffer)
                     {
-                        int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, (int*)pwidth, height, (int*)pformat, (void**)pbuffer);
+                        int ret = GetOSMesaColorBufferNative((Window*)window, (int*)pwidth, height, (int*)pformat, (void**)pbuffer);
                         return ret;
                     }
                 }
@@ -1247,9 +1247,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, ref int width, int* height, ref int format, ref nint buffer)
+        public static int GetOSMesaColorBuffer(ref Window window, ref int width, int* height, ref int format, ref nint buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
@@ -1257,7 +1257,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (nint* pbuffer = &buffer)
                         {
-                            int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, (int*)pwidth, height, (int*)pformat, (void**)pbuffer);
+                            int ret = GetOSMesaColorBufferNative((Window*)pwindow, (int*)pwidth, height, (int*)pformat, (void**)pbuffer);
                             return ret;
                         }
                     }
@@ -1278,7 +1278,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, int* width, ref int height, ref int format, ref nint buffer)
+        public static int GetOSMesaColorBuffer(WindowPtr window, int* width, ref int height, ref int format, ref nint buffer)
         {
             fixed (int* pheight = &height)
             {
@@ -1286,7 +1286,7 @@ namespace Hexa.NET.GLFW
                 {
                     fixed (nint* pbuffer = &buffer)
                     {
-                        int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, width, (int*)pheight, (int*)pformat, (void**)pbuffer);
+                        int ret = GetOSMesaColorBufferNative((Window*)window, width, (int*)pheight, (int*)pformat, (void**)pbuffer);
                         return ret;
                     }
                 }
@@ -1306,9 +1306,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, int* width, ref int height, ref int format, ref nint buffer)
+        public static int GetOSMesaColorBuffer(ref Window window, int* width, ref int height, ref int format, ref nint buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pheight = &height)
                 {
@@ -1316,7 +1316,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (nint* pbuffer = &buffer)
                         {
-                            int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, width, (int*)pheight, (int*)pformat, (void**)pbuffer);
+                            int ret = GetOSMesaColorBufferNative((Window*)pwindow, width, (int*)pheight, (int*)pformat, (void**)pbuffer);
                             return ret;
                         }
                     }
@@ -1337,7 +1337,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(GLFWwindowPtr window, ref int width, ref int height, ref int format, ref nint buffer)
+        public static int GetOSMesaColorBuffer(WindowPtr window, ref int width, ref int height, ref int format, ref nint buffer)
         {
             fixed (int* pwidth = &width)
             {
@@ -1347,7 +1347,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (nint* pbuffer = &buffer)
                         {
-                            int ret = GetOSMesaColorBufferNative((GLFWwindow*)window, (int*)pwidth, (int*)pheight, (int*)pformat, (void**)pbuffer);
+                            int ret = GetOSMesaColorBufferNative((Window*)window, (int*)pwidth, (int*)pheight, (int*)pformat, (void**)pbuffer);
                             return ret;
                         }
                     }
@@ -1368,9 +1368,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaColorBuffer(ref GLFWwindow window, ref int width, ref int height, ref int format, ref nint buffer)
+        public static int GetOSMesaColorBuffer(ref Window window, ref int width, ref int height, ref int format, ref nint buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
@@ -1380,7 +1380,7 @@ namespace Hexa.NET.GLFW
                         {
                             fixed (nint* pbuffer = &buffer)
                             {
-                                int ret = GetOSMesaColorBufferNative((GLFWwindow*)pwindow, (int*)pwidth, (int*)pheight, (int*)pformat, (void**)pbuffer);
+                                int ret = GetOSMesaColorBufferNative((Window*)pwindow, (int*)pwidth, (int*)pheight, (int*)pformat, (void**)pbuffer);
                                 return ret;
                             }
                         }
@@ -1404,7 +1404,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwGetOSMesaDepthBuffer")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial int GetOSMesaDepthBufferNative(GLFWwindow* window, int* width, int* height, int* bytesPerValue, void** buffer);
+        internal static partial int GetOSMesaDepthBufferNative(Window* window, int* width, int* height, int* bytesPerValue, void** buffer);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -1418,9 +1418,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(GLFWwindowPtr window, int* width, int* height, int* bytesPerValue, void** buffer)
+        public static int GetOSMesaDepthBuffer(WindowPtr window, int* width, int* height, int* bytesPerValue, void** buffer)
         {
-            int ret = GetOSMesaDepthBufferNative((GLFWwindow*)window, width, height, bytesPerValue, buffer);
+            int ret = GetOSMesaDepthBufferNative((Window*)window, width, height, bytesPerValue, buffer);
             return ret;
         }
 
@@ -1437,11 +1437,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(ref GLFWwindow window, int* width, int* height, int* bytesPerValue, void** buffer)
+        public static int GetOSMesaDepthBuffer(ref Window window, int* width, int* height, int* bytesPerValue, void** buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                int ret = GetOSMesaDepthBufferNative((GLFWwindow*)pwindow, width, height, bytesPerValue, buffer);
+                int ret = GetOSMesaDepthBufferNative((Window*)pwindow, width, height, bytesPerValue, buffer);
                 return ret;
             }
         }
@@ -1459,11 +1459,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(GLFWwindowPtr window, ref int width, int* height, int* bytesPerValue, void** buffer)
+        public static int GetOSMesaDepthBuffer(WindowPtr window, ref int width, int* height, int* bytesPerValue, void** buffer)
         {
             fixed (int* pwidth = &width)
             {
-                int ret = GetOSMesaDepthBufferNative((GLFWwindow*)window, (int*)pwidth, height, bytesPerValue, buffer);
+                int ret = GetOSMesaDepthBufferNative((Window*)window, (int*)pwidth, height, bytesPerValue, buffer);
                 return ret;
             }
         }
@@ -1481,13 +1481,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(ref GLFWwindow window, ref int width, int* height, int* bytesPerValue, void** buffer)
+        public static int GetOSMesaDepthBuffer(ref Window window, ref int width, int* height, int* bytesPerValue, void** buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
-                    int ret = GetOSMesaDepthBufferNative((GLFWwindow*)pwindow, (int*)pwidth, height, bytesPerValue, buffer);
+                    int ret = GetOSMesaDepthBufferNative((Window*)pwindow, (int*)pwidth, height, bytesPerValue, buffer);
                     return ret;
                 }
             }
@@ -1506,11 +1506,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(GLFWwindowPtr window, int* width, ref int height, int* bytesPerValue, void** buffer)
+        public static int GetOSMesaDepthBuffer(WindowPtr window, int* width, ref int height, int* bytesPerValue, void** buffer)
         {
             fixed (int* pheight = &height)
             {
-                int ret = GetOSMesaDepthBufferNative((GLFWwindow*)window, width, (int*)pheight, bytesPerValue, buffer);
+                int ret = GetOSMesaDepthBufferNative((Window*)window, width, (int*)pheight, bytesPerValue, buffer);
                 return ret;
             }
         }
@@ -1528,13 +1528,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(ref GLFWwindow window, int* width, ref int height, int* bytesPerValue, void** buffer)
+        public static int GetOSMesaDepthBuffer(ref Window window, int* width, ref int height, int* bytesPerValue, void** buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pheight = &height)
                 {
-                    int ret = GetOSMesaDepthBufferNative((GLFWwindow*)pwindow, width, (int*)pheight, bytesPerValue, buffer);
+                    int ret = GetOSMesaDepthBufferNative((Window*)pwindow, width, (int*)pheight, bytesPerValue, buffer);
                     return ret;
                 }
             }
@@ -1553,13 +1553,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(GLFWwindowPtr window, ref int width, ref int height, int* bytesPerValue, void** buffer)
+        public static int GetOSMesaDepthBuffer(WindowPtr window, ref int width, ref int height, int* bytesPerValue, void** buffer)
         {
             fixed (int* pwidth = &width)
             {
                 fixed (int* pheight = &height)
                 {
-                    int ret = GetOSMesaDepthBufferNative((GLFWwindow*)window, (int*)pwidth, (int*)pheight, bytesPerValue, buffer);
+                    int ret = GetOSMesaDepthBufferNative((Window*)window, (int*)pwidth, (int*)pheight, bytesPerValue, buffer);
                     return ret;
                 }
             }
@@ -1578,15 +1578,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(ref GLFWwindow window, ref int width, ref int height, int* bytesPerValue, void** buffer)
+        public static int GetOSMesaDepthBuffer(ref Window window, ref int width, ref int height, int* bytesPerValue, void** buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
                     fixed (int* pheight = &height)
                     {
-                        int ret = GetOSMesaDepthBufferNative((GLFWwindow*)pwindow, (int*)pwidth, (int*)pheight, bytesPerValue, buffer);
+                        int ret = GetOSMesaDepthBufferNative((Window*)pwindow, (int*)pwidth, (int*)pheight, bytesPerValue, buffer);
                         return ret;
                     }
                 }
@@ -1606,11 +1606,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(GLFWwindowPtr window, int* width, int* height, ref int bytesPerValue, void** buffer)
+        public static int GetOSMesaDepthBuffer(WindowPtr window, int* width, int* height, ref int bytesPerValue, void** buffer)
         {
             fixed (int* pbytesPerValue = &bytesPerValue)
             {
-                int ret = GetOSMesaDepthBufferNative((GLFWwindow*)window, width, height, (int*)pbytesPerValue, buffer);
+                int ret = GetOSMesaDepthBufferNative((Window*)window, width, height, (int*)pbytesPerValue, buffer);
                 return ret;
             }
         }
@@ -1628,13 +1628,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(ref GLFWwindow window, int* width, int* height, ref int bytesPerValue, void** buffer)
+        public static int GetOSMesaDepthBuffer(ref Window window, int* width, int* height, ref int bytesPerValue, void** buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pbytesPerValue = &bytesPerValue)
                 {
-                    int ret = GetOSMesaDepthBufferNative((GLFWwindow*)pwindow, width, height, (int*)pbytesPerValue, buffer);
+                    int ret = GetOSMesaDepthBufferNative((Window*)pwindow, width, height, (int*)pbytesPerValue, buffer);
                     return ret;
                 }
             }
@@ -1653,13 +1653,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(GLFWwindowPtr window, ref int width, int* height, ref int bytesPerValue, void** buffer)
+        public static int GetOSMesaDepthBuffer(WindowPtr window, ref int width, int* height, ref int bytesPerValue, void** buffer)
         {
             fixed (int* pwidth = &width)
             {
                 fixed (int* pbytesPerValue = &bytesPerValue)
                 {
-                    int ret = GetOSMesaDepthBufferNative((GLFWwindow*)window, (int*)pwidth, height, (int*)pbytesPerValue, buffer);
+                    int ret = GetOSMesaDepthBufferNative((Window*)window, (int*)pwidth, height, (int*)pbytesPerValue, buffer);
                     return ret;
                 }
             }
@@ -1678,15 +1678,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(ref GLFWwindow window, ref int width, int* height, ref int bytesPerValue, void** buffer)
+        public static int GetOSMesaDepthBuffer(ref Window window, ref int width, int* height, ref int bytesPerValue, void** buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
                     fixed (int* pbytesPerValue = &bytesPerValue)
                     {
-                        int ret = GetOSMesaDepthBufferNative((GLFWwindow*)pwindow, (int*)pwidth, height, (int*)pbytesPerValue, buffer);
+                        int ret = GetOSMesaDepthBufferNative((Window*)pwindow, (int*)pwidth, height, (int*)pbytesPerValue, buffer);
                         return ret;
                     }
                 }
@@ -1706,13 +1706,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(GLFWwindowPtr window, int* width, ref int height, ref int bytesPerValue, void** buffer)
+        public static int GetOSMesaDepthBuffer(WindowPtr window, int* width, ref int height, ref int bytesPerValue, void** buffer)
         {
             fixed (int* pheight = &height)
             {
                 fixed (int* pbytesPerValue = &bytesPerValue)
                 {
-                    int ret = GetOSMesaDepthBufferNative((GLFWwindow*)window, width, (int*)pheight, (int*)pbytesPerValue, buffer);
+                    int ret = GetOSMesaDepthBufferNative((Window*)window, width, (int*)pheight, (int*)pbytesPerValue, buffer);
                     return ret;
                 }
             }
@@ -1731,15 +1731,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(ref GLFWwindow window, int* width, ref int height, ref int bytesPerValue, void** buffer)
+        public static int GetOSMesaDepthBuffer(ref Window window, int* width, ref int height, ref int bytesPerValue, void** buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pheight = &height)
                 {
                     fixed (int* pbytesPerValue = &bytesPerValue)
                     {
-                        int ret = GetOSMesaDepthBufferNative((GLFWwindow*)pwindow, width, (int*)pheight, (int*)pbytesPerValue, buffer);
+                        int ret = GetOSMesaDepthBufferNative((Window*)pwindow, width, (int*)pheight, (int*)pbytesPerValue, buffer);
                         return ret;
                     }
                 }
@@ -1759,7 +1759,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(GLFWwindowPtr window, ref int width, ref int height, ref int bytesPerValue, void** buffer)
+        public static int GetOSMesaDepthBuffer(WindowPtr window, ref int width, ref int height, ref int bytesPerValue, void** buffer)
         {
             fixed (int* pwidth = &width)
             {
@@ -1767,7 +1767,7 @@ namespace Hexa.NET.GLFW
                 {
                     fixed (int* pbytesPerValue = &bytesPerValue)
                     {
-                        int ret = GetOSMesaDepthBufferNative((GLFWwindow*)window, (int*)pwidth, (int*)pheight, (int*)pbytesPerValue, buffer);
+                        int ret = GetOSMesaDepthBufferNative((Window*)window, (int*)pwidth, (int*)pheight, (int*)pbytesPerValue, buffer);
                         return ret;
                     }
                 }
@@ -1787,9 +1787,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(ref GLFWwindow window, ref int width, ref int height, ref int bytesPerValue, void** buffer)
+        public static int GetOSMesaDepthBuffer(ref Window window, ref int width, ref int height, ref int bytesPerValue, void** buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
@@ -1797,7 +1797,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (int* pbytesPerValue = &bytesPerValue)
                         {
-                            int ret = GetOSMesaDepthBufferNative((GLFWwindow*)pwindow, (int*)pwidth, (int*)pheight, (int*)pbytesPerValue, buffer);
+                            int ret = GetOSMesaDepthBufferNative((Window*)pwindow, (int*)pwidth, (int*)pheight, (int*)pbytesPerValue, buffer);
                             return ret;
                         }
                     }
@@ -1818,11 +1818,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(GLFWwindowPtr window, int* width, int* height, int* bytesPerValue, ref nint buffer)
+        public static int GetOSMesaDepthBuffer(WindowPtr window, int* width, int* height, int* bytesPerValue, ref nint buffer)
         {
             fixed (nint* pbuffer = &buffer)
             {
-                int ret = GetOSMesaDepthBufferNative((GLFWwindow*)window, width, height, bytesPerValue, (void**)pbuffer);
+                int ret = GetOSMesaDepthBufferNative((Window*)window, width, height, bytesPerValue, (void**)pbuffer);
                 return ret;
             }
         }
@@ -1840,13 +1840,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(ref GLFWwindow window, int* width, int* height, int* bytesPerValue, ref nint buffer)
+        public static int GetOSMesaDepthBuffer(ref Window window, int* width, int* height, int* bytesPerValue, ref nint buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (nint* pbuffer = &buffer)
                 {
-                    int ret = GetOSMesaDepthBufferNative((GLFWwindow*)pwindow, width, height, bytesPerValue, (void**)pbuffer);
+                    int ret = GetOSMesaDepthBufferNative((Window*)pwindow, width, height, bytesPerValue, (void**)pbuffer);
                     return ret;
                 }
             }
@@ -1865,13 +1865,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(GLFWwindowPtr window, ref int width, int* height, int* bytesPerValue, ref nint buffer)
+        public static int GetOSMesaDepthBuffer(WindowPtr window, ref int width, int* height, int* bytesPerValue, ref nint buffer)
         {
             fixed (int* pwidth = &width)
             {
                 fixed (nint* pbuffer = &buffer)
                 {
-                    int ret = GetOSMesaDepthBufferNative((GLFWwindow*)window, (int*)pwidth, height, bytesPerValue, (void**)pbuffer);
+                    int ret = GetOSMesaDepthBufferNative((Window*)window, (int*)pwidth, height, bytesPerValue, (void**)pbuffer);
                     return ret;
                 }
             }
@@ -1890,15 +1890,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(ref GLFWwindow window, ref int width, int* height, int* bytesPerValue, ref nint buffer)
+        public static int GetOSMesaDepthBuffer(ref Window window, ref int width, int* height, int* bytesPerValue, ref nint buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
                     fixed (nint* pbuffer = &buffer)
                     {
-                        int ret = GetOSMesaDepthBufferNative((GLFWwindow*)pwindow, (int*)pwidth, height, bytesPerValue, (void**)pbuffer);
+                        int ret = GetOSMesaDepthBufferNative((Window*)pwindow, (int*)pwidth, height, bytesPerValue, (void**)pbuffer);
                         return ret;
                     }
                 }
@@ -1918,13 +1918,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(GLFWwindowPtr window, int* width, ref int height, int* bytesPerValue, ref nint buffer)
+        public static int GetOSMesaDepthBuffer(WindowPtr window, int* width, ref int height, int* bytesPerValue, ref nint buffer)
         {
             fixed (int* pheight = &height)
             {
                 fixed (nint* pbuffer = &buffer)
                 {
-                    int ret = GetOSMesaDepthBufferNative((GLFWwindow*)window, width, (int*)pheight, bytesPerValue, (void**)pbuffer);
+                    int ret = GetOSMesaDepthBufferNative((Window*)window, width, (int*)pheight, bytesPerValue, (void**)pbuffer);
                     return ret;
                 }
             }
@@ -1943,15 +1943,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(ref GLFWwindow window, int* width, ref int height, int* bytesPerValue, ref nint buffer)
+        public static int GetOSMesaDepthBuffer(ref Window window, int* width, ref int height, int* bytesPerValue, ref nint buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pheight = &height)
                 {
                     fixed (nint* pbuffer = &buffer)
                     {
-                        int ret = GetOSMesaDepthBufferNative((GLFWwindow*)pwindow, width, (int*)pheight, bytesPerValue, (void**)pbuffer);
+                        int ret = GetOSMesaDepthBufferNative((Window*)pwindow, width, (int*)pheight, bytesPerValue, (void**)pbuffer);
                         return ret;
                     }
                 }
@@ -1971,7 +1971,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(GLFWwindowPtr window, ref int width, ref int height, int* bytesPerValue, ref nint buffer)
+        public static int GetOSMesaDepthBuffer(WindowPtr window, ref int width, ref int height, int* bytesPerValue, ref nint buffer)
         {
             fixed (int* pwidth = &width)
             {
@@ -1979,7 +1979,7 @@ namespace Hexa.NET.GLFW
                 {
                     fixed (nint* pbuffer = &buffer)
                     {
-                        int ret = GetOSMesaDepthBufferNative((GLFWwindow*)window, (int*)pwidth, (int*)pheight, bytesPerValue, (void**)pbuffer);
+                        int ret = GetOSMesaDepthBufferNative((Window*)window, (int*)pwidth, (int*)pheight, bytesPerValue, (void**)pbuffer);
                         return ret;
                     }
                 }
@@ -1999,9 +1999,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(ref GLFWwindow window, ref int width, ref int height, int* bytesPerValue, ref nint buffer)
+        public static int GetOSMesaDepthBuffer(ref Window window, ref int width, ref int height, int* bytesPerValue, ref nint buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
@@ -2009,7 +2009,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (nint* pbuffer = &buffer)
                         {
-                            int ret = GetOSMesaDepthBufferNative((GLFWwindow*)pwindow, (int*)pwidth, (int*)pheight, bytesPerValue, (void**)pbuffer);
+                            int ret = GetOSMesaDepthBufferNative((Window*)pwindow, (int*)pwidth, (int*)pheight, bytesPerValue, (void**)pbuffer);
                             return ret;
                         }
                     }
@@ -2030,13 +2030,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(GLFWwindowPtr window, int* width, int* height, ref int bytesPerValue, ref nint buffer)
+        public static int GetOSMesaDepthBuffer(WindowPtr window, int* width, int* height, ref int bytesPerValue, ref nint buffer)
         {
             fixed (int* pbytesPerValue = &bytesPerValue)
             {
                 fixed (nint* pbuffer = &buffer)
                 {
-                    int ret = GetOSMesaDepthBufferNative((GLFWwindow*)window, width, height, (int*)pbytesPerValue, (void**)pbuffer);
+                    int ret = GetOSMesaDepthBufferNative((Window*)window, width, height, (int*)pbytesPerValue, (void**)pbuffer);
                     return ret;
                 }
             }
@@ -2055,15 +2055,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(ref GLFWwindow window, int* width, int* height, ref int bytesPerValue, ref nint buffer)
+        public static int GetOSMesaDepthBuffer(ref Window window, int* width, int* height, ref int bytesPerValue, ref nint buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pbytesPerValue = &bytesPerValue)
                 {
                     fixed (nint* pbuffer = &buffer)
                     {
-                        int ret = GetOSMesaDepthBufferNative((GLFWwindow*)pwindow, width, height, (int*)pbytesPerValue, (void**)pbuffer);
+                        int ret = GetOSMesaDepthBufferNative((Window*)pwindow, width, height, (int*)pbytesPerValue, (void**)pbuffer);
                         return ret;
                     }
                 }
@@ -2083,7 +2083,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(GLFWwindowPtr window, ref int width, int* height, ref int bytesPerValue, ref nint buffer)
+        public static int GetOSMesaDepthBuffer(WindowPtr window, ref int width, int* height, ref int bytesPerValue, ref nint buffer)
         {
             fixed (int* pwidth = &width)
             {
@@ -2091,7 +2091,7 @@ namespace Hexa.NET.GLFW
                 {
                     fixed (nint* pbuffer = &buffer)
                     {
-                        int ret = GetOSMesaDepthBufferNative((GLFWwindow*)window, (int*)pwidth, height, (int*)pbytesPerValue, (void**)pbuffer);
+                        int ret = GetOSMesaDepthBufferNative((Window*)window, (int*)pwidth, height, (int*)pbytesPerValue, (void**)pbuffer);
                         return ret;
                     }
                 }
@@ -2111,9 +2111,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(ref GLFWwindow window, ref int width, int* height, ref int bytesPerValue, ref nint buffer)
+        public static int GetOSMesaDepthBuffer(ref Window window, ref int width, int* height, ref int bytesPerValue, ref nint buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
@@ -2121,7 +2121,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (nint* pbuffer = &buffer)
                         {
-                            int ret = GetOSMesaDepthBufferNative((GLFWwindow*)pwindow, (int*)pwidth, height, (int*)pbytesPerValue, (void**)pbuffer);
+                            int ret = GetOSMesaDepthBufferNative((Window*)pwindow, (int*)pwidth, height, (int*)pbytesPerValue, (void**)pbuffer);
                             return ret;
                         }
                     }
@@ -2142,7 +2142,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(GLFWwindowPtr window, int* width, ref int height, ref int bytesPerValue, ref nint buffer)
+        public static int GetOSMesaDepthBuffer(WindowPtr window, int* width, ref int height, ref int bytesPerValue, ref nint buffer)
         {
             fixed (int* pheight = &height)
             {
@@ -2150,7 +2150,7 @@ namespace Hexa.NET.GLFW
                 {
                     fixed (nint* pbuffer = &buffer)
                     {
-                        int ret = GetOSMesaDepthBufferNative((GLFWwindow*)window, width, (int*)pheight, (int*)pbytesPerValue, (void**)pbuffer);
+                        int ret = GetOSMesaDepthBufferNative((Window*)window, width, (int*)pheight, (int*)pbytesPerValue, (void**)pbuffer);
                         return ret;
                     }
                 }
@@ -2170,9 +2170,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(ref GLFWwindow window, int* width, ref int height, ref int bytesPerValue, ref nint buffer)
+        public static int GetOSMesaDepthBuffer(ref Window window, int* width, ref int height, ref int bytesPerValue, ref nint buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pheight = &height)
                 {
@@ -2180,7 +2180,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (nint* pbuffer = &buffer)
                         {
-                            int ret = GetOSMesaDepthBufferNative((GLFWwindow*)pwindow, width, (int*)pheight, (int*)pbytesPerValue, (void**)pbuffer);
+                            int ret = GetOSMesaDepthBufferNative((Window*)pwindow, width, (int*)pheight, (int*)pbytesPerValue, (void**)pbuffer);
                             return ret;
                         }
                     }
@@ -2201,7 +2201,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(GLFWwindowPtr window, ref int width, ref int height, ref int bytesPerValue, ref nint buffer)
+        public static int GetOSMesaDepthBuffer(WindowPtr window, ref int width, ref int height, ref int bytesPerValue, ref nint buffer)
         {
             fixed (int* pwidth = &width)
             {
@@ -2211,7 +2211,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (nint* pbuffer = &buffer)
                         {
-                            int ret = GetOSMesaDepthBufferNative((GLFWwindow*)window, (int*)pwidth, (int*)pheight, (int*)pbytesPerValue, (void**)pbuffer);
+                            int ret = GetOSMesaDepthBufferNative((Window*)window, (int*)pwidth, (int*)pheight, (int*)pbytesPerValue, (void**)pbuffer);
                             return ret;
                         }
                     }
@@ -2232,9 +2232,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetOSMesaDepthBuffer(ref GLFWwindow window, ref int width, ref int height, ref int bytesPerValue, ref nint buffer)
+        public static int GetOSMesaDepthBuffer(ref Window window, ref int width, ref int height, ref int bytesPerValue, ref nint buffer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
@@ -2244,7 +2244,7 @@ namespace Hexa.NET.GLFW
                         {
                             fixed (nint* pbuffer = &buffer)
                             {
-                                int ret = GetOSMesaDepthBufferNative((GLFWwindow*)pwindow, (int*)pwidth, (int*)pheight, (int*)pbytesPerValue, (void**)pbuffer);
+                                int ret = GetOSMesaDepthBufferNative((Window*)pwindow, (int*)pwidth, (int*)pheight, (int*)pbytesPerValue, (void**)pbuffer);
                                 return ret;
                             }
                         }
@@ -2269,7 +2269,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetOSMesaContext")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void* GetOSMesaContextNative(GLFWwindow* window);
+        internal static partial void* GetOSMesaContextNative(Window* window);
         /// <summary>
         /// <br/>
         /// <br/>
@@ -2283,9 +2283,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetOSMesaContext(GLFWwindowPtr window)
+        public static void* GetOSMesaContext(WindowPtr window)
         {
-            void* ret = GetOSMesaContextNative((GLFWwindow*)window);
+            void* ret = GetOSMesaContextNative((Window*)window);
             return ret;
         }
 
@@ -2302,11 +2302,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetOSMesaContext(ref GLFWwindow window)
+        public static void* GetOSMesaContext(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                void* ret = GetOSMesaContextNative((GLFWwindow*)pwindow);
+                void* ret = GetOSMesaContextNative((Window*)pwindow);
                 return ret;
             }
         }

@@ -13,7 +13,7 @@ using HexaGen.Runtime;
 
 namespace Hexa.NET.GLFW
 {
-    public unsafe partial class GLFW
+    public unsafe partial class Glfw
     {
         /// <summary>
         /// <br/>
@@ -43,11 +43,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowMonitor(ref GLFWwindow window, GLFWmonitorPtr monitor, int xpos, int ypos, int width, int height, int refreshRate)
+        public static void SetWindowMonitor(ref Window window, MonitorPtr monitor, int xpos, int ypos, int width, int height, int refreshRate)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SetWindowMonitorNative((GLFWwindow*)pwindow, (GLFWmonitor*)monitor, xpos, ypos, width, height, refreshRate);
+                SetWindowMonitorNative((Window*)pwindow, (Monitor*)monitor, xpos, ypos, width, height, refreshRate);
             }
         }
 
@@ -79,11 +79,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowMonitor(GLFWwindowPtr window, ref GLFWmonitor monitor, int xpos, int ypos, int width, int height, int refreshRate)
+        public static void SetWindowMonitor(WindowPtr window, ref Monitor monitor, int xpos, int ypos, int width, int height, int refreshRate)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                SetWindowMonitorNative((GLFWwindow*)window, (GLFWmonitor*)pmonitor, xpos, ypos, width, height, refreshRate);
+                SetWindowMonitorNative((Window*)window, (Monitor*)pmonitor, xpos, ypos, width, height, refreshRate);
             }
         }
 
@@ -115,13 +115,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowMonitor(ref GLFWwindow window, ref GLFWmonitor monitor, int xpos, int ypos, int width, int height, int refreshRate)
+        public static void SetWindowMonitor(ref Window window, ref Monitor monitor, int xpos, int ypos, int width, int height, int refreshRate)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                fixed (GLFWmonitor* pmonitor = &monitor)
+                fixed (Monitor* pmonitor = &monitor)
                 {
-                    SetWindowMonitorNative((GLFWwindow*)pwindow, (GLFWmonitor*)pmonitor, xpos, ypos, width, height, refreshRate);
+                    SetWindowMonitorNative((Window*)pwindow, (Monitor*)pmonitor, xpos, ypos, width, height, refreshRate);
                 }
             }
         }
@@ -148,7 +148,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetWindowAttrib")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial int GetWindowAttribNative(GLFWwindow* window, int attrib);
+        internal static partial int GetWindowAttribNative(Window* window, int attrib);
         /// <summary>
         /// <br/>
         /// This function returns the value of an attribute of the specified window or<br/>
@@ -168,9 +168,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetWindowAttrib(GLFWwindowPtr window, int attrib)
+        public static int GetWindowAttrib(WindowPtr window, int attrib)
         {
-            int ret = GetWindowAttribNative((GLFWwindow*)window, attrib);
+            int ret = GetWindowAttribNative((Window*)window, attrib);
             return ret;
         }
 
@@ -193,11 +193,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetWindowAttrib(ref GLFWwindow window, int attrib)
+        public static int GetWindowAttrib(ref Window window, int attrib)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                int ret = GetWindowAttribNative((GLFWwindow*)pwindow, attrib);
+                int ret = GetWindowAttribNative((Window*)pwindow, attrib);
                 return ret;
             }
         }
@@ -236,7 +236,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowAttrib")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void SetWindowAttribNative(GLFWwindow* window, int attrib, int value);
+        internal static partial void SetWindowAttribNative(Window* window, int attrib, int value);
         /// <summary>
         /// <br/>
         /// This function sets the value of an attribute of the specified window.<br/>
@@ -268,9 +268,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowAttrib(GLFWwindowPtr window, int attrib, int value)
+        public static void SetWindowAttrib(WindowPtr window, int attrib, int value)
         {
-            SetWindowAttribNative((GLFWwindow*)window, attrib, value);
+            SetWindowAttribNative((Window*)window, attrib, value);
         }
 
         /// <summary>
@@ -304,11 +304,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowAttrib(ref GLFWwindow window, int attrib, int value)
+        public static void SetWindowAttrib(ref Window window, int attrib, int value)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SetWindowAttribNative((GLFWwindow*)pwindow, attrib, value);
+                SetWindowAttribNative((Window*)pwindow, attrib, value);
             }
         }
 
@@ -331,7 +331,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowUserPointer")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void SetWindowUserPointerNative(GLFWwindow* window, void* pointer);
+        internal static partial void SetWindowUserPointerNative(Window* window, void* pointer);
         /// <summary>
         /// <br/>
         /// This function sets the user-defined pointer of the specified window.  The<br/>
@@ -348,9 +348,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowUserPointer(GLFWwindowPtr window, void* pointer)
+        public static void SetWindowUserPointer(WindowPtr window, void* pointer)
         {
-            SetWindowUserPointerNative((GLFWwindow*)window, pointer);
+            SetWindowUserPointerNative((Window*)window, pointer);
         }
 
         /// <summary>
@@ -369,11 +369,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowUserPointer(ref GLFWwindow window, void* pointer)
+        public static void SetWindowUserPointer(ref Window window, void* pointer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SetWindowUserPointerNative((GLFWwindow*)pwindow, pointer);
+                SetWindowUserPointerNative((Window*)pwindow, pointer);
             }
         }
 
@@ -393,9 +393,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowUserPointer(GLFWwindowPtr window, nint pointer)
+        public static void SetWindowUserPointer(WindowPtr window, nint pointer)
         {
-            SetWindowUserPointerNative((GLFWwindow*)window, (void*)pointer);
+            SetWindowUserPointerNative((Window*)window, (void*)pointer);
         }
 
         /// <summary>
@@ -414,11 +414,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowUserPointer(ref GLFWwindow window, nint pointer)
+        public static void SetWindowUserPointer(ref Window window, nint pointer)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SetWindowUserPointerNative((GLFWwindow*)pwindow, (void*)pointer);
+                SetWindowUserPointerNative((Window*)pwindow, (void*)pointer);
             }
         }
 
@@ -440,7 +440,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetWindowUserPointer")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void* GetWindowUserPointerNative(GLFWwindow* window);
+        internal static partial void* GetWindowUserPointerNative(Window* window);
         /// <summary>
         /// <br/>
         /// This function returns the current value of the user-defined pointer of the<br/>
@@ -456,9 +456,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetWindowUserPointer(GLFWwindowPtr window)
+        public static void* GetWindowUserPointer(WindowPtr window)
         {
-            void* ret = GetWindowUserPointerNative((GLFWwindow*)window);
+            void* ret = GetWindowUserPointerNative((Window*)window);
             return ret;
         }
 
@@ -477,11 +477,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetWindowUserPointer(ref GLFWwindow window)
+        public static void* GetWindowUserPointer(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                void* ret = GetWindowUserPointerNative((GLFWwindow*)pwindow);
+                void* ret = GetWindowUserPointerNative((Window*)pwindow);
                 return ret;
             }
         }
@@ -509,7 +509,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowPosCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, int, int, void> SetWindowPosCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, int, int, void> callback);
+        internal static partial delegate*<Window*, int, int, void> SetWindowPosCallbackNative(Window* window, delegate*<Window*, int, int, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the position callback of the specified window, which is<br/>
@@ -531,9 +531,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, void> SetWindowPosCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, int, int, void> callback)
+        public static delegate*<Window*, int, int, void> SetWindowPosCallback(WindowPtr window, delegate*<Window*, int, int, void> callback)
         {
-            delegate*<GLFWwindow*, int, int, void> ret = SetWindowPosCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, int, int, void> ret = SetWindowPosCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -558,11 +558,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, void> SetWindowPosCallback(ref GLFWwindow window, delegate*<GLFWwindow*, int, int, void> callback)
+        public static delegate*<Window*, int, int, void> SetWindowPosCallback(ref Window window, delegate*<Window*, int, int, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, int, void> ret = SetWindowPosCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, int, int, void> ret = SetWindowPosCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -588,9 +588,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, void> SetWindowPosCallback(GLFWwindowPtr window, GLFWwindowposfun callback)
+        public static delegate*<Window*, int, int, void> SetWindowPosCallback(WindowPtr window, GLFWwindowposfun callback)
         {
-            delegate*<GLFWwindow*, int, int, void> ret = SetWindowPosCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, int, int, void> ret = SetWindowPosCallbackNative((Window*)window, (delegate*<Window*, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -615,11 +615,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, void> SetWindowPosCallback(ref GLFWwindow window, GLFWwindowposfun callback)
+        public static delegate*<Window*, int, int, void> SetWindowPosCallback(ref Window window, GLFWwindowposfun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, int, void> ret = SetWindowPosCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, int, int, void> ret = SetWindowPosCallbackNative((Window*)pwindow, (delegate*<Window*, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }
@@ -645,7 +645,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowSizeCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, int, int, void> SetWindowSizeCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, int, int, void> callback);
+        internal static partial delegate*<Window*, int, int, void> SetWindowSizeCallbackNative(Window* window, delegate*<Window*, int, int, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the size callback of the specified window, which is<br/>
@@ -665,9 +665,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, void> SetWindowSizeCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, int, int, void> callback)
+        public static delegate*<Window*, int, int, void> SetWindowSizeCallback(WindowPtr window, delegate*<Window*, int, int, void> callback)
         {
-            delegate*<GLFWwindow*, int, int, void> ret = SetWindowSizeCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, int, int, void> ret = SetWindowSizeCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -690,11 +690,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, void> SetWindowSizeCallback(ref GLFWwindow window, delegate*<GLFWwindow*, int, int, void> callback)
+        public static delegate*<Window*, int, int, void> SetWindowSizeCallback(ref Window window, delegate*<Window*, int, int, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, int, void> ret = SetWindowSizeCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, int, int, void> ret = SetWindowSizeCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -718,9 +718,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, void> SetWindowSizeCallback(GLFWwindowPtr window, GLFWwindowsizefun callback)
+        public static delegate*<Window*, int, int, void> SetWindowSizeCallback(WindowPtr window, GLFWwindowsizefun callback)
         {
-            delegate*<GLFWwindow*, int, int, void> ret = SetWindowSizeCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, int, int, void> ret = SetWindowSizeCallbackNative((Window*)window, (delegate*<Window*, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -743,11 +743,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, void> SetWindowSizeCallback(ref GLFWwindow window, GLFWwindowsizefun callback)
+        public static delegate*<Window*, int, int, void> SetWindowSizeCallback(ref Window window, GLFWwindowsizefun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, int, void> ret = SetWindowSizeCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, int, int, void> ret = SetWindowSizeCallbackNative((Window*)pwindow, (delegate*<Window*, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }
@@ -777,7 +777,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowCloseCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, void> SetWindowCloseCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, void> callback);
+        internal static partial delegate*<Window*, void> SetWindowCloseCallbackNative(Window* window, delegate*<Window*, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the close callback of the specified window, which is<br/>
@@ -801,9 +801,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, void> SetWindowCloseCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, void> callback)
+        public static delegate*<Window*, void> SetWindowCloseCallback(WindowPtr window, delegate*<Window*, void> callback)
         {
-            delegate*<GLFWwindow*, void> ret = SetWindowCloseCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, void> ret = SetWindowCloseCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -830,11 +830,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, void> SetWindowCloseCallback(ref GLFWwindow window, delegate*<GLFWwindow*, void> callback)
+        public static delegate*<Window*, void> SetWindowCloseCallback(ref Window window, delegate*<Window*, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, void> ret = SetWindowCloseCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, void> ret = SetWindowCloseCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -862,9 +862,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, void> SetWindowCloseCallback(GLFWwindowPtr window, GLFWwindowclosefun callback)
+        public static delegate*<Window*, void> SetWindowCloseCallback(WindowPtr window, GLFWwindowclosefun callback)
         {
-            delegate*<GLFWwindow*, void> ret = SetWindowCloseCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, void> ret = SetWindowCloseCallbackNative((Window*)window, (delegate*<Window*, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -891,11 +891,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, void> SetWindowCloseCallback(ref GLFWwindow window, GLFWwindowclosefun callback)
+        public static delegate*<Window*, void> SetWindowCloseCallback(ref Window window, GLFWwindowclosefun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, void> ret = SetWindowCloseCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, void> ret = SetWindowCloseCallbackNative((Window*)pwindow, (delegate*<Window*, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }
@@ -924,7 +924,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowRefreshCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, void> SetWindowRefreshCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, void> callback);
+        internal static partial delegate*<Window*, void> SetWindowRefreshCallbackNative(Window* window, delegate*<Window*, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the refresh callback of the specified window, which is<br/>
@@ -947,9 +947,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, void> SetWindowRefreshCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, void> callback)
+        public static delegate*<Window*, void> SetWindowRefreshCallback(WindowPtr window, delegate*<Window*, void> callback)
         {
-            delegate*<GLFWwindow*, void> ret = SetWindowRefreshCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, void> ret = SetWindowRefreshCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -975,11 +975,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, void> SetWindowRefreshCallback(ref GLFWwindow window, delegate*<GLFWwindow*, void> callback)
+        public static delegate*<Window*, void> SetWindowRefreshCallback(ref Window window, delegate*<Window*, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, void> ret = SetWindowRefreshCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, void> ret = SetWindowRefreshCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -1006,9 +1006,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, void> SetWindowRefreshCallback(GLFWwindowPtr window, GLFWwindowrefreshfun callback)
+        public static delegate*<Window*, void> SetWindowRefreshCallback(WindowPtr window, GLFWwindowrefreshfun callback)
         {
-            delegate*<GLFWwindow*, void> ret = SetWindowRefreshCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, void> ret = SetWindowRefreshCallbackNative((Window*)window, (delegate*<Window*, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -1034,11 +1034,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, void> SetWindowRefreshCallback(ref GLFWwindow window, GLFWwindowrefreshfun callback)
+        public static delegate*<Window*, void> SetWindowRefreshCallback(ref Window window, GLFWwindowrefreshfun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, void> ret = SetWindowRefreshCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, void> ret = SetWindowRefreshCallbackNative((Window*)pwindow, (delegate*<Window*, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }
@@ -1067,7 +1067,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowFocusCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, int, void> SetWindowFocusCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, int, void> callback);
+        internal static partial delegate*<Window*, int, void> SetWindowFocusCallbackNative(Window* window, delegate*<Window*, int, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the focus callback of the specified window, which is<br/>
@@ -1090,9 +1090,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, void> SetWindowFocusCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, int, void> callback)
+        public static delegate*<Window*, int, void> SetWindowFocusCallback(WindowPtr window, delegate*<Window*, int, void> callback)
         {
-            delegate*<GLFWwindow*, int, void> ret = SetWindowFocusCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, int, void> ret = SetWindowFocusCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -1118,11 +1118,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, void> SetWindowFocusCallback(ref GLFWwindow window, delegate*<GLFWwindow*, int, void> callback)
+        public static delegate*<Window*, int, void> SetWindowFocusCallback(ref Window window, delegate*<Window*, int, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, void> ret = SetWindowFocusCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, int, void> ret = SetWindowFocusCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -1149,9 +1149,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, void> SetWindowFocusCallback(GLFWwindowPtr window, GLFWwindowfocusfun callback)
+        public static delegate*<Window*, int, void> SetWindowFocusCallback(WindowPtr window, GLFWwindowfocusfun callback)
         {
-            delegate*<GLFWwindow*, int, void> ret = SetWindowFocusCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, int, void> ret = SetWindowFocusCallbackNative((Window*)window, (delegate*<Window*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -1177,11 +1177,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, void> SetWindowFocusCallback(ref GLFWwindow window, GLFWwindowfocusfun callback)
+        public static delegate*<Window*, int, void> SetWindowFocusCallback(ref Window window, GLFWwindowfocusfun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, void> ret = SetWindowFocusCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, int, void> ret = SetWindowFocusCallbackNative((Window*)pwindow, (delegate*<Window*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }
@@ -1206,7 +1206,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowIconifyCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, int, void> SetWindowIconifyCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, int, void> callback);
+        internal static partial delegate*<Window*, int, void> SetWindowIconifyCallbackNative(Window* window, delegate*<Window*, int, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the iconification callback of the specified window, which<br/>
@@ -1225,9 +1225,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, void> SetWindowIconifyCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, int, void> callback)
+        public static delegate*<Window*, int, void> SetWindowIconifyCallback(WindowPtr window, delegate*<Window*, int, void> callback)
         {
-            delegate*<GLFWwindow*, int, void> ret = SetWindowIconifyCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, int, void> ret = SetWindowIconifyCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -1249,11 +1249,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, void> SetWindowIconifyCallback(ref GLFWwindow window, delegate*<GLFWwindow*, int, void> callback)
+        public static delegate*<Window*, int, void> SetWindowIconifyCallback(ref Window window, delegate*<Window*, int, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, void> ret = SetWindowIconifyCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, int, void> ret = SetWindowIconifyCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -1276,9 +1276,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, void> SetWindowIconifyCallback(GLFWwindowPtr window, GLFWwindowiconifyfun callback)
+        public static delegate*<Window*, int, void> SetWindowIconifyCallback(WindowPtr window, GLFWwindowiconifyfun callback)
         {
-            delegate*<GLFWwindow*, int, void> ret = SetWindowIconifyCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, int, void> ret = SetWindowIconifyCallbackNative((Window*)window, (delegate*<Window*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -1300,11 +1300,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, void> SetWindowIconifyCallback(ref GLFWwindow window, GLFWwindowiconifyfun callback)
+        public static delegate*<Window*, int, void> SetWindowIconifyCallback(ref Window window, GLFWwindowiconifyfun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, void> ret = SetWindowIconifyCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, int, void> ret = SetWindowIconifyCallbackNative((Window*)pwindow, (delegate*<Window*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }
@@ -1329,7 +1329,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowMaximizeCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, int, void> SetWindowMaximizeCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, int, void> callback);
+        internal static partial delegate*<Window*, int, void> SetWindowMaximizeCallbackNative(Window* window, delegate*<Window*, int, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the maximization callback of the specified window, which<br/>
@@ -1348,9 +1348,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, void> SetWindowMaximizeCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, int, void> callback)
+        public static delegate*<Window*, int, void> SetWindowMaximizeCallback(WindowPtr window, delegate*<Window*, int, void> callback)
         {
-            delegate*<GLFWwindow*, int, void> ret = SetWindowMaximizeCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, int, void> ret = SetWindowMaximizeCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -1372,11 +1372,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, void> SetWindowMaximizeCallback(ref GLFWwindow window, delegate*<GLFWwindow*, int, void> callback)
+        public static delegate*<Window*, int, void> SetWindowMaximizeCallback(ref Window window, delegate*<Window*, int, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, void> ret = SetWindowMaximizeCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, int, void> ret = SetWindowMaximizeCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -1399,9 +1399,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, void> SetWindowMaximizeCallback(GLFWwindowPtr window, GLFWwindowmaximizefun callback)
+        public static delegate*<Window*, int, void> SetWindowMaximizeCallback(WindowPtr window, GLFWwindowmaximizefun callback)
         {
-            delegate*<GLFWwindow*, int, void> ret = SetWindowMaximizeCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, int, void> ret = SetWindowMaximizeCallbackNative((Window*)window, (delegate*<Window*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -1423,11 +1423,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, void> SetWindowMaximizeCallback(ref GLFWwindow window, GLFWwindowmaximizefun callback)
+        public static delegate*<Window*, int, void> SetWindowMaximizeCallback(ref Window window, GLFWwindowmaximizefun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, void> ret = SetWindowMaximizeCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, int, void> ret = SetWindowMaximizeCallbackNative((Window*)pwindow, (delegate*<Window*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }
@@ -1452,7 +1452,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetFramebufferSizeCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, int, int, void> SetFramebufferSizeCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, int, int, void> callback);
+        internal static partial delegate*<Window*, int, int, void> SetFramebufferSizeCallbackNative(Window* window, delegate*<Window*, int, int, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the framebuffer resize callback of the specified window,<br/>
@@ -1471,9 +1471,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, void> SetFramebufferSizeCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, int, int, void> callback)
+        public static delegate*<Window*, int, int, void> SetFramebufferSizeCallback(WindowPtr window, delegate*<Window*, int, int, void> callback)
         {
-            delegate*<GLFWwindow*, int, int, void> ret = SetFramebufferSizeCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, int, int, void> ret = SetFramebufferSizeCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -1495,11 +1495,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, void> SetFramebufferSizeCallback(ref GLFWwindow window, delegate*<GLFWwindow*, int, int, void> callback)
+        public static delegate*<Window*, int, int, void> SetFramebufferSizeCallback(ref Window window, delegate*<Window*, int, int, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, int, void> ret = SetFramebufferSizeCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, int, int, void> ret = SetFramebufferSizeCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -1522,9 +1522,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, void> SetFramebufferSizeCallback(GLFWwindowPtr window, GLFWframebuffersizefun callback)
+        public static delegate*<Window*, int, int, void> SetFramebufferSizeCallback(WindowPtr window, GLFWframebuffersizefun callback)
         {
-            delegate*<GLFWwindow*, int, int, void> ret = SetFramebufferSizeCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, int, int, void> ret = SetFramebufferSizeCallbackNative((Window*)window, (delegate*<Window*, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -1546,11 +1546,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, void> SetFramebufferSizeCallback(ref GLFWwindow window, GLFWframebuffersizefun callback)
+        public static delegate*<Window*, int, int, void> SetFramebufferSizeCallback(ref Window window, GLFWframebuffersizefun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, int, void> ret = SetFramebufferSizeCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, int, int, void> ret = SetFramebufferSizeCallbackNative((Window*)pwindow, (delegate*<Window*, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }
@@ -1575,7 +1575,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowContentScaleCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, float, float, void> SetWindowContentScaleCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, float, float, void> callback);
+        internal static partial delegate*<Window*, float, float, void> SetWindowContentScaleCallbackNative(Window* window, delegate*<Window*, float, float, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the window content scale callback of the specified window,<br/>
@@ -1594,9 +1594,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, float, float, void> SetWindowContentScaleCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, float, float, void> callback)
+        public static delegate*<Window*, float, float, void> SetWindowContentScaleCallback(WindowPtr window, delegate*<Window*, float, float, void> callback)
         {
-            delegate*<GLFWwindow*, float, float, void> ret = SetWindowContentScaleCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, float, float, void> ret = SetWindowContentScaleCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -1618,11 +1618,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, float, float, void> SetWindowContentScaleCallback(ref GLFWwindow window, delegate*<GLFWwindow*, float, float, void> callback)
+        public static delegate*<Window*, float, float, void> SetWindowContentScaleCallback(ref Window window, delegate*<Window*, float, float, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, float, float, void> ret = SetWindowContentScaleCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, float, float, void> ret = SetWindowContentScaleCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -1645,9 +1645,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, float, float, void> SetWindowContentScaleCallback(GLFWwindowPtr window, GLFWwindowcontentscalefun callback)
+        public static delegate*<Window*, float, float, void> SetWindowContentScaleCallback(WindowPtr window, GLFWwindowcontentscalefun callback)
         {
-            delegate*<GLFWwindow*, float, float, void> ret = SetWindowContentScaleCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, float, float, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, float, float, void> ret = SetWindowContentScaleCallbackNative((Window*)window, (delegate*<Window*, float, float, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -1669,11 +1669,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, float, float, void> SetWindowContentScaleCallback(ref GLFWwindow window, GLFWwindowcontentscalefun callback)
+        public static delegate*<Window*, float, float, void> SetWindowContentScaleCallback(ref Window window, GLFWwindowcontentscalefun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, float, float, void> ret = SetWindowContentScaleCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, float, float, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, float, float, void> ret = SetWindowContentScaleCallbackNative((Window*)pwindow, (delegate*<Window*, float, float, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }
@@ -1978,7 +1978,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetInputMode")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial int GetInputModeNative(GLFWwindow* window, int mode);
+        internal static partial int GetInputModeNative(Window* window, int mode);
         /// <summary>
         /// <br/>
         /// This function returns the value of an input option for the specified window.<br/>
@@ -1999,9 +1999,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetInputMode(GLFWwindowPtr window, int mode)
+        public static int GetInputMode(WindowPtr window, int mode)
         {
-            int ret = GetInputModeNative((GLFWwindow*)window, mode);
+            int ret = GetInputModeNative((Window*)window, mode);
             return ret;
         }
 
@@ -2025,11 +2025,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetInputMode(ref GLFWwindow window, int mode)
+        public static int GetInputMode(ref Window window, int mode)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                int ret = GetInputModeNative((GLFWwindow*)pwindow, mode);
+                int ret = GetInputModeNative((Window*)pwindow, mode);
                 return ret;
             }
         }
@@ -2101,7 +2101,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwSetInputMode")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void SetInputModeNative(GLFWwindow* window, int mode, int value);
+        internal static partial void SetInputModeNative(Window* window, int mode, int value);
         /// <summary>
         /// <br/>
         /// This function sets an input mode option for the specified window.  The mode<br/>
@@ -2166,9 +2166,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetInputMode(GLFWwindowPtr window, int mode, int value)
+        public static void SetInputMode(WindowPtr window, int mode, int value)
         {
-            SetInputModeNative((GLFWwindow*)window, mode, value);
+            SetInputModeNative((Window*)window, mode, value);
         }
 
         /// <summary>
@@ -2235,11 +2235,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetInputMode(ref GLFWwindow window, int mode, int value)
+        public static void SetInputMode(ref Window window, int mode, int value)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SetInputModeNative((GLFWwindow*)pwindow, mode, value);
+                SetInputModeNative((Window*)pwindow, mode, value);
             }
         }
 
@@ -2567,7 +2567,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetKey")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial int GetKeyNative(GLFWwindow* window, int key);
+        internal static partial int GetKeyNative(Window* window, int key);
         /// <summary>
         /// <br/>
         /// This function returns the last state reported for the specified key to the<br/>
@@ -2595,9 +2595,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetKey(GLFWwindowPtr window, int key)
+        public static int GetKey(WindowPtr window, int key)
         {
-            int ret = GetKeyNative((GLFWwindow*)window, key);
+            int ret = GetKeyNative((Window*)window, key);
             return ret;
         }
 
@@ -2628,11 +2628,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetKey(ref GLFWwindow window, int key)
+        public static int GetKey(ref Window window, int key)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                int ret = GetKeyNative((GLFWwindow*)pwindow, key);
+                int ret = GetKeyNative((Window*)pwindow, key);
                 return ret;
             }
         }
@@ -2663,7 +2663,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetMouseButton")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial int GetMouseButtonNative(GLFWwindow* window, int button);
+        internal static partial int GetMouseButtonNative(Window* window, int button);
         /// <summary>
         /// <br/>
         /// This function returns the last state reported for the specified mouse button<br/>
@@ -2687,9 +2687,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetMouseButton(GLFWwindowPtr window, int button)
+        public static int GetMouseButton(WindowPtr window, int button)
         {
-            int ret = GetMouseButtonNative((GLFWwindow*)window, button);
+            int ret = GetMouseButtonNative((Window*)window, button);
             return ret;
         }
 
@@ -2716,11 +2716,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int GetMouseButton(ref GLFWwindow window, int button)
+        public static int GetMouseButton(ref Window window, int button)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                int ret = GetMouseButtonNative((GLFWwindow*)pwindow, button);
+                int ret = GetMouseButtonNative((Window*)pwindow, button);
                 return ret;
             }
         }
@@ -2752,7 +2752,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetCursorPos")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void GetCursorPosNative(GLFWwindow* window, double* xpos, double* ypos);
+        internal static partial void GetCursorPosNative(Window* window, double* xpos, double* ypos);
         /// <summary>
         /// <br/>
         /// This function returns the position of the cursor, in screen coordinates,<br/>
@@ -2777,9 +2777,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetCursorPos(GLFWwindowPtr window, double* xpos, double* ypos)
+        public static void GetCursorPos(WindowPtr window, double* xpos, double* ypos)
         {
-            GetCursorPosNative((GLFWwindow*)window, xpos, ypos);
+            GetCursorPosNative((Window*)window, xpos, ypos);
         }
 
         /// <summary>
@@ -2806,11 +2806,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetCursorPos(ref GLFWwindow window, double* xpos, double* ypos)
+        public static void GetCursorPos(ref Window window, double* xpos, double* ypos)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                GetCursorPosNative((GLFWwindow*)pwindow, xpos, ypos);
+                GetCursorPosNative((Window*)pwindow, xpos, ypos);
             }
         }
 
@@ -2838,11 +2838,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetCursorPos(GLFWwindowPtr window, ref double xpos, double* ypos)
+        public static void GetCursorPos(WindowPtr window, ref double xpos, double* ypos)
         {
             fixed (double* pxpos = &xpos)
             {
-                GetCursorPosNative((GLFWwindow*)window, (double*)pxpos, ypos);
+                GetCursorPosNative((Window*)window, (double*)pxpos, ypos);
             }
         }
 
@@ -2870,13 +2870,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetCursorPos(ref GLFWwindow window, ref double xpos, double* ypos)
+        public static void GetCursorPos(ref Window window, ref double xpos, double* ypos)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (double* pxpos = &xpos)
                 {
-                    GetCursorPosNative((GLFWwindow*)pwindow, (double*)pxpos, ypos);
+                    GetCursorPosNative((Window*)pwindow, (double*)pxpos, ypos);
                 }
             }
         }
@@ -2905,11 +2905,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetCursorPos(GLFWwindowPtr window, double* xpos, ref double ypos)
+        public static void GetCursorPos(WindowPtr window, double* xpos, ref double ypos)
         {
             fixed (double* pypos = &ypos)
             {
-                GetCursorPosNative((GLFWwindow*)window, xpos, (double*)pypos);
+                GetCursorPosNative((Window*)window, xpos, (double*)pypos);
             }
         }
 
@@ -2937,13 +2937,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetCursorPos(ref GLFWwindow window, double* xpos, ref double ypos)
+        public static void GetCursorPos(ref Window window, double* xpos, ref double ypos)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (double* pypos = &ypos)
                 {
-                    GetCursorPosNative((GLFWwindow*)pwindow, xpos, (double*)pypos);
+                    GetCursorPosNative((Window*)pwindow, xpos, (double*)pypos);
                 }
             }
         }
@@ -2972,13 +2972,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetCursorPos(GLFWwindowPtr window, ref double xpos, ref double ypos)
+        public static void GetCursorPos(WindowPtr window, ref double xpos, ref double ypos)
         {
             fixed (double* pxpos = &xpos)
             {
                 fixed (double* pypos = &ypos)
                 {
-                    GetCursorPosNative((GLFWwindow*)window, (double*)pxpos, (double*)pypos);
+                    GetCursorPosNative((Window*)window, (double*)pxpos, (double*)pypos);
                 }
             }
         }
@@ -3007,15 +3007,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetCursorPos(ref GLFWwindow window, ref double xpos, ref double ypos)
+        public static void GetCursorPos(ref Window window, ref double xpos, ref double ypos)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (double* pxpos = &xpos)
                 {
                     fixed (double* pypos = &ypos)
                     {
-                        GetCursorPosNative((GLFWwindow*)pwindow, (double*)pxpos, (double*)pypos);
+                        GetCursorPosNative((Window*)pwindow, (double*)pxpos, (double*)pypos);
                     }
                 }
             }
@@ -3052,7 +3052,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwSetCursorPos")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void SetCursorPosNative(GLFWwindow* window, double xpos, double ypos);
+        internal static partial void SetCursorPosNative(Window* window, double xpos, double ypos);
         /// <summary>
         /// <br/>
         /// This function sets the position, in screen coordinates, of the cursor<br/>
@@ -3081,9 +3081,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetCursorPos(GLFWwindowPtr window, double xpos, double ypos)
+        public static void SetCursorPos(WindowPtr window, double xpos, double ypos)
         {
-            SetCursorPosNative((GLFWwindow*)window, xpos, ypos);
+            SetCursorPosNative((Window*)window, xpos, ypos);
         }
 
         /// <summary>
@@ -3114,11 +3114,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetCursorPos(ref GLFWwindow window, double xpos, double ypos)
+        public static void SetCursorPos(ref Window window, double xpos, double ypos)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SetCursorPosNative((GLFWwindow*)pwindow, xpos, ypos);
+                SetCursorPosNative((Window*)pwindow, xpos, ypos);
             }
         }
 
@@ -3151,7 +3151,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwCreateCursor")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial GLFWcursor* CreateCursorNative(GLFWimage* image, int xhot, int yhot);
+        internal static partial Cursor* CreateCursorNative(Image* image, int xhot, int yhot);
         /// <summary>
         /// <br/>
         /// Creates a new custom cursor image that can be set for a window with <br/>
@@ -3178,9 +3178,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWcursorPtr CreateCursor(GLFWimagePtr image, int xhot, int yhot)
+        public static CursorPtr CreateCursor(ImagePtr image, int xhot, int yhot)
         {
-            GLFWcursorPtr ret = CreateCursorNative((GLFWimage*)image, xhot, yhot);
+            CursorPtr ret = CreateCursorNative((Image*)image, xhot, yhot);
             return ret;
         }
 
@@ -3210,11 +3210,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWcursorPtr CreateCursor(in GLFWimage image, int xhot, int yhot)
+        public static CursorPtr CreateCursor(in Image image, int xhot, int yhot)
         {
-            fixed (GLFWimage* pimage = &image)
+            fixed (Image* pimage = &image)
             {
-                GLFWcursorPtr ret = CreateCursorNative((GLFWimage*)pimage, xhot, yhot);
+                CursorPtr ret = CreateCursorNative((Image*)pimage, xhot, yhot);
                 return ret;
             }
         }
@@ -3282,7 +3282,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwCreateStandardCursor")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial GLFWcursor* CreateStandardCursorNative(int shape);
+        internal static partial Cursor* CreateStandardCursorNative(int shape);
         /// <summary>
         /// <br/>
         /// Returns a cursor with a standard shape, that can be set for a window with<br/>
@@ -3343,9 +3343,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWcursorPtr CreateStandardCursor(int shape)
+        public static CursorPtr CreateStandardCursor(int shape)
         {
-            GLFWcursorPtr ret = CreateStandardCursorNative(shape);
+            CursorPtr ret = CreateStandardCursorNative(shape);
             return ret;
         }
 
@@ -3371,7 +3371,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwDestroyCursor")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void DestroyCursorNative(GLFWcursor* cursor);
+        internal static partial void DestroyCursorNative(Cursor* cursor);
         /// <summary>
         /// <br/>
         /// This function destroys a cursor previously created with <br/>
@@ -3391,9 +3391,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void DestroyCursor(GLFWcursorPtr cursor)
+        public static void DestroyCursor(CursorPtr cursor)
         {
-            DestroyCursorNative((GLFWcursor*)cursor);
+            DestroyCursorNative((Cursor*)cursor);
         }
 
         /// <summary>
@@ -3415,11 +3415,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void DestroyCursor(ref GLFWcursor cursor)
+        public static void DestroyCursor(ref Cursor cursor)
         {
-            fixed (GLFWcursor* pcursor = &cursor)
+            fixed (Cursor* pcursor = &cursor)
             {
-                DestroyCursorNative((GLFWcursor*)pcursor);
+                DestroyCursorNative((Cursor*)pcursor);
             }
         }
 
@@ -3446,7 +3446,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwSetCursor")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void SetCursorNative(GLFWwindow* window, GLFWcursor* cursor);
+        internal static partial void SetCursorNative(Window* window, Cursor* cursor);
         /// <summary>
         /// <br/>
         /// This function sets the cursor image to be used when the cursor is over the<br/>
@@ -3467,9 +3467,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetCursor(GLFWwindowPtr window, GLFWcursorPtr cursor)
+        public static void SetCursor(WindowPtr window, CursorPtr cursor)
         {
-            SetCursorNative((GLFWwindow*)window, (GLFWcursor*)cursor);
+            SetCursorNative((Window*)window, (Cursor*)cursor);
         }
 
         /// <summary>
@@ -3492,11 +3492,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetCursor(ref GLFWwindow window, GLFWcursorPtr cursor)
+        public static void SetCursor(ref Window window, CursorPtr cursor)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SetCursorNative((GLFWwindow*)pwindow, (GLFWcursor*)cursor);
+                SetCursorNative((Window*)pwindow, (Cursor*)cursor);
             }
         }
 
@@ -3520,11 +3520,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetCursor(GLFWwindowPtr window, ref GLFWcursor cursor)
+        public static void SetCursor(WindowPtr window, ref Cursor cursor)
         {
-            fixed (GLFWcursor* pcursor = &cursor)
+            fixed (Cursor* pcursor = &cursor)
             {
-                SetCursorNative((GLFWwindow*)window, (GLFWcursor*)pcursor);
+                SetCursorNative((Window*)window, (Cursor*)pcursor);
             }
         }
 
@@ -3548,13 +3548,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetCursor(ref GLFWwindow window, ref GLFWcursor cursor)
+        public static void SetCursor(ref Window window, ref Cursor cursor)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                fixed (GLFWcursor* pcursor = &cursor)
+                fixed (Cursor* pcursor = &cursor)
                 {
-                    SetCursorNative((GLFWwindow*)pwindow, (GLFWcursor*)pcursor);
+                    SetCursorNative((Window*)pwindow, (Cursor*)pcursor);
                 }
             }
         }
@@ -3597,7 +3597,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetKeyCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, int, int, int, int, void> SetKeyCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, int, int, int, int, void> callback);
+        internal static partial delegate*<Window*, int, int, int, int, void> SetKeyCallbackNative(Window* window, delegate*<Window*, int, int, int, int, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the key callback of the specified window, which is called<br/>
@@ -3634,9 +3634,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, int, int, void> SetKeyCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, int, int, int, int, void> callback)
+        public static delegate*<Window*, int, int, int, int, void> SetKeyCallback(WindowPtr window, delegate*<Window*, int, int, int, int, void> callback)
         {
-            delegate*<GLFWwindow*, int, int, int, int, void> ret = SetKeyCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, int, int, int, int, void> ret = SetKeyCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -3676,11 +3676,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, int, int, void> SetKeyCallback(ref GLFWwindow window, delegate*<GLFWwindow*, int, int, int, int, void> callback)
+        public static delegate*<Window*, int, int, int, int, void> SetKeyCallback(ref Window window, delegate*<Window*, int, int, int, int, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, int, int, int, void> ret = SetKeyCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, int, int, int, int, void> ret = SetKeyCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -3721,9 +3721,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, int, int, void> SetKeyCallback(GLFWwindowPtr window, GLFWkeyfun callback)
+        public static delegate*<Window*, int, int, int, int, void> SetKeyCallback(WindowPtr window, GLFWkeyfun callback)
         {
-            delegate*<GLFWwindow*, int, int, int, int, void> ret = SetKeyCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, int, int, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, int, int, int, int, void> ret = SetKeyCallbackNative((Window*)window, (delegate*<Window*, int, int, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -3763,11 +3763,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, int, int, void> SetKeyCallback(ref GLFWwindow window, GLFWkeyfun callback)
+        public static delegate*<Window*, int, int, int, int, void> SetKeyCallback(ref Window window, GLFWkeyfun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, int, int, int, void> ret = SetKeyCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, int, int, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, int, int, int, int, void> ret = SetKeyCallbackNative((Window*)pwindow, (delegate*<Window*, int, int, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }
@@ -3803,7 +3803,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetCharCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, uint, void> SetCharCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, uint, void> callback);
+        internal static partial delegate*<Window*, uint, void> SetCharCallbackNative(Window* window, delegate*<Window*, uint, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the character callback of the specified window, which is<br/>
@@ -3833,9 +3833,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, uint, void> SetCharCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, uint, void> callback)
+        public static delegate*<Window*, uint, void> SetCharCallback(WindowPtr window, delegate*<Window*, uint, void> callback)
         {
-            delegate*<GLFWwindow*, uint, void> ret = SetCharCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, uint, void> ret = SetCharCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -3868,11 +3868,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, uint, void> SetCharCallback(ref GLFWwindow window, delegate*<GLFWwindow*, uint, void> callback)
+        public static delegate*<Window*, uint, void> SetCharCallback(ref Window window, delegate*<Window*, uint, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, uint, void> ret = SetCharCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, uint, void> ret = SetCharCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -3906,9 +3906,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, uint, void> SetCharCallback(GLFWwindowPtr window, GLFWcharfun callback)
+        public static delegate*<Window*, uint, void> SetCharCallback(WindowPtr window, GLFWcharfun callback)
         {
-            delegate*<GLFWwindow*, uint, void> ret = SetCharCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, uint, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, uint, void> ret = SetCharCallbackNative((Window*)window, (delegate*<Window*, uint, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -3941,11 +3941,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, uint, void> SetCharCallback(ref GLFWwindow window, GLFWcharfun callback)
+        public static delegate*<Window*, uint, void> SetCharCallback(ref Window window, GLFWcharfun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, uint, void> ret = SetCharCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, uint, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, uint, void> ret = SetCharCallbackNative((Window*)pwindow, (delegate*<Window*, uint, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }
@@ -3982,7 +3982,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetCharModsCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, uint, int, void> SetCharModsCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, uint, int, void> callback);
+        internal static partial delegate*<Window*, uint, int, void> SetCharModsCallbackNative(Window* window, delegate*<Window*, uint, int, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the character with modifiers callback of the specified<br/>
@@ -4013,9 +4013,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, uint, int, void> SetCharModsCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, uint, int, void> callback)
+        public static delegate*<Window*, uint, int, void> SetCharModsCallback(WindowPtr window, delegate*<Window*, uint, int, void> callback)
         {
-            delegate*<GLFWwindow*, uint, int, void> ret = SetCharModsCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, uint, int, void> ret = SetCharModsCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -4049,11 +4049,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, uint, int, void> SetCharModsCallback(ref GLFWwindow window, delegate*<GLFWwindow*, uint, int, void> callback)
+        public static delegate*<Window*, uint, int, void> SetCharModsCallback(ref Window window, delegate*<Window*, uint, int, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, uint, int, void> ret = SetCharModsCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, uint, int, void> ret = SetCharModsCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -4088,9 +4088,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, uint, int, void> SetCharModsCallback(GLFWwindowPtr window, GLFWcharmodsfun callback)
+        public static delegate*<Window*, uint, int, void> SetCharModsCallback(WindowPtr window, GLFWcharmodsfun callback)
         {
-            delegate*<GLFWwindow*, uint, int, void> ret = SetCharModsCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, uint, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, uint, int, void> ret = SetCharModsCallbackNative((Window*)window, (delegate*<Window*, uint, int, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -4124,11 +4124,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, uint, int, void> SetCharModsCallback(ref GLFWwindow window, GLFWcharmodsfun callback)
+        public static delegate*<Window*, uint, int, void> SetCharModsCallback(ref Window window, GLFWcharmodsfun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, uint, int, void> ret = SetCharModsCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, uint, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, uint, int, void> ret = SetCharModsCallbackNative((Window*)pwindow, (delegate*<Window*, uint, int, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }
@@ -4165,7 +4165,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetMouseButtonCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, int, int, int, void> SetMouseButtonCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, int, int, int, void> callback);
+        internal static partial delegate*<Window*, int, int, int, void> SetMouseButtonCallbackNative(Window* window, delegate*<Window*, int, int, int, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the mouse button callback of the specified window, which<br/>
@@ -4196,9 +4196,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, int, void> SetMouseButtonCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, int, int, int, void> callback)
+        public static delegate*<Window*, int, int, int, void> SetMouseButtonCallback(WindowPtr window, delegate*<Window*, int, int, int, void> callback)
         {
-            delegate*<GLFWwindow*, int, int, int, void> ret = SetMouseButtonCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, int, int, int, void> ret = SetMouseButtonCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -4232,11 +4232,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, int, void> SetMouseButtonCallback(ref GLFWwindow window, delegate*<GLFWwindow*, int, int, int, void> callback)
+        public static delegate*<Window*, int, int, int, void> SetMouseButtonCallback(ref Window window, delegate*<Window*, int, int, int, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, int, int, void> ret = SetMouseButtonCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, int, int, int, void> ret = SetMouseButtonCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -4271,9 +4271,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, int, void> SetMouseButtonCallback(GLFWwindowPtr window, GLFWmousebuttonfun callback)
+        public static delegate*<Window*, int, int, int, void> SetMouseButtonCallback(WindowPtr window, GLFWmousebuttonfun callback)
         {
-            delegate*<GLFWwindow*, int, int, int, void> ret = SetMouseButtonCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, int, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, int, int, int, void> ret = SetMouseButtonCallbackNative((Window*)window, (delegate*<Window*, int, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -4307,11 +4307,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, int, int, void> SetMouseButtonCallback(ref GLFWwindow window, GLFWmousebuttonfun callback)
+        public static delegate*<Window*, int, int, int, void> SetMouseButtonCallback(ref Window window, GLFWmousebuttonfun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, int, int, void> ret = SetMouseButtonCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, int, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, int, int, int, void> ret = SetMouseButtonCallbackNative((Window*)pwindow, (delegate*<Window*, int, int, int, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }
@@ -4338,7 +4338,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetCursorPosCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, double, double, void> SetCursorPosCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, double, double, void> callback);
+        internal static partial delegate*<Window*, double, double, void> SetCursorPosCallbackNative(Window* window, delegate*<Window*, double, double, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the cursor position callback of the specified window,<br/>
@@ -4359,9 +4359,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, double, double, void> SetCursorPosCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, double, double, void> callback)
+        public static delegate*<Window*, double, double, void> SetCursorPosCallback(WindowPtr window, delegate*<Window*, double, double, void> callback)
         {
-            delegate*<GLFWwindow*, double, double, void> ret = SetCursorPosCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, double, double, void> ret = SetCursorPosCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -4385,11 +4385,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, double, double, void> SetCursorPosCallback(ref GLFWwindow window, delegate*<GLFWwindow*, double, double, void> callback)
+        public static delegate*<Window*, double, double, void> SetCursorPosCallback(ref Window window, delegate*<Window*, double, double, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, double, double, void> ret = SetCursorPosCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, double, double, void> ret = SetCursorPosCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -4414,9 +4414,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, double, double, void> SetCursorPosCallback(GLFWwindowPtr window, GLFWcursorposfun callback)
+        public static delegate*<Window*, double, double, void> SetCursorPosCallback(WindowPtr window, GLFWcursorposfun callback)
         {
-            delegate*<GLFWwindow*, double, double, void> ret = SetCursorPosCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, double, double, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, double, double, void> ret = SetCursorPosCallbackNative((Window*)window, (delegate*<Window*, double, double, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -4440,11 +4440,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, double, double, void> SetCursorPosCallback(ref GLFWwindow window, GLFWcursorposfun callback)
+        public static delegate*<Window*, double, double, void> SetCursorPosCallback(ref Window window, GLFWcursorposfun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, double, double, void> ret = SetCursorPosCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, double, double, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, double, double, void> ret = SetCursorPosCallbackNative((Window*)pwindow, (delegate*<Window*, double, double, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }
@@ -4470,7 +4470,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetCursorEnterCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, int, void> SetCursorEnterCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, int, void> callback);
+        internal static partial delegate*<Window*, int, void> SetCursorEnterCallbackNative(Window* window, delegate*<Window*, int, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the cursor boundary crossing callback of the specified<br/>
@@ -4490,9 +4490,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, void> SetCursorEnterCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, int, void> callback)
+        public static delegate*<Window*, int, void> SetCursorEnterCallback(WindowPtr window, delegate*<Window*, int, void> callback)
         {
-            delegate*<GLFWwindow*, int, void> ret = SetCursorEnterCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, int, void> ret = SetCursorEnterCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -4515,11 +4515,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, void> SetCursorEnterCallback(ref GLFWwindow window, delegate*<GLFWwindow*, int, void> callback)
+        public static delegate*<Window*, int, void> SetCursorEnterCallback(ref Window window, delegate*<Window*, int, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, void> ret = SetCursorEnterCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, int, void> ret = SetCursorEnterCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -4543,9 +4543,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, void> SetCursorEnterCallback(GLFWwindowPtr window, GLFWcursorenterfun callback)
+        public static delegate*<Window*, int, void> SetCursorEnterCallback(WindowPtr window, GLFWcursorenterfun callback)
         {
-            delegate*<GLFWwindow*, int, void> ret = SetCursorEnterCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, int, void> ret = SetCursorEnterCallbackNative((Window*)window, (delegate*<Window*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -4568,11 +4568,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, void> SetCursorEnterCallback(ref GLFWwindow window, GLFWcursorenterfun callback)
+        public static delegate*<Window*, int, void> SetCursorEnterCallback(ref Window window, GLFWcursorenterfun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, void> ret = SetCursorEnterCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, int, void> ret = SetCursorEnterCallbackNative((Window*)pwindow, (delegate*<Window*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }
@@ -4600,7 +4600,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetScrollCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, double, double, void> SetScrollCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, double, double, void> callback);
+        internal static partial delegate*<Window*, double, double, void> SetScrollCallbackNative(Window* window, delegate*<Window*, double, double, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the scroll callback of the specified window, which is<br/>
@@ -4622,9 +4622,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, double, double, void> SetScrollCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, double, double, void> callback)
+        public static delegate*<Window*, double, double, void> SetScrollCallback(WindowPtr window, delegate*<Window*, double, double, void> callback)
         {
-            delegate*<GLFWwindow*, double, double, void> ret = SetScrollCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, double, double, void> ret = SetScrollCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -4649,11 +4649,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, double, double, void> SetScrollCallback(ref GLFWwindow window, delegate*<GLFWwindow*, double, double, void> callback)
+        public static delegate*<Window*, double, double, void> SetScrollCallback(ref Window window, delegate*<Window*, double, double, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, double, double, void> ret = SetScrollCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, double, double, void> ret = SetScrollCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -4679,9 +4679,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, double, double, void> SetScrollCallback(GLFWwindowPtr window, GLFWscrollfun callback)
+        public static delegate*<Window*, double, double, void> SetScrollCallback(WindowPtr window, GLFWscrollfun callback)
         {
-            delegate*<GLFWwindow*, double, double, void> ret = SetScrollCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, double, double, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, double, double, void> ret = SetScrollCallbackNative((Window*)window, (delegate*<Window*, double, double, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -4706,11 +4706,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, double, double, void> SetScrollCallback(ref GLFWwindow window, GLFWscrollfun callback)
+        public static delegate*<Window*, double, double, void> SetScrollCallback(ref Window window, GLFWscrollfun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, double, double, void> ret = SetScrollCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, double, double, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, double, double, void> ret = SetScrollCallbackNative((Window*)pwindow, (delegate*<Window*, double, double, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }
@@ -4739,7 +4739,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetDropCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWwindow*, int, byte**, void> SetDropCallbackNative(GLFWwindow* window, delegate*<GLFWwindow*, int, byte**, void> callback);
+        internal static partial delegate*<Window*, int, byte**, void> SetDropCallbackNative(Window* window, delegate*<Window*, int, byte**, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the path drop callback of the specified window, which is<br/>
@@ -4762,9 +4762,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, byte**, void> SetDropCallback(GLFWwindowPtr window, delegate*<GLFWwindow*, int, byte**, void> callback)
+        public static delegate*<Window*, int, byte**, void> SetDropCallback(WindowPtr window, delegate*<Window*, int, byte**, void> callback)
         {
-            delegate*<GLFWwindow*, int, byte**, void> ret = SetDropCallbackNative((GLFWwindow*)window, callback);
+            delegate*<Window*, int, byte**, void> ret = SetDropCallbackNative((Window*)window, callback);
             return ret;
         }
 
@@ -4790,11 +4790,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, byte**, void> SetDropCallback(ref GLFWwindow window, delegate*<GLFWwindow*, int, byte**, void> callback)
+        public static delegate*<Window*, int, byte**, void> SetDropCallback(ref Window window, delegate*<Window*, int, byte**, void> callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, byte**, void> ret = SetDropCallbackNative((GLFWwindow*)pwindow, callback);
+                delegate*<Window*, int, byte**, void> ret = SetDropCallbackNative((Window*)pwindow, callback);
                 return ret;
             }
         }
@@ -4821,9 +4821,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, byte**, void> SetDropCallback(GLFWwindowPtr window, GLFWdropfun callback)
+        public static delegate*<Window*, int, byte**, void> SetDropCallback(WindowPtr window, GLFWdropfun callback)
         {
-            delegate*<GLFWwindow*, int, byte**, void> ret = SetDropCallbackNative((GLFWwindow*)window, (delegate*<GLFWwindow*, int, byte**, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Window*, int, byte**, void> ret = SetDropCallbackNative((Window*)window, (delegate*<Window*, int, byte**, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -4849,11 +4849,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWwindow*, int, byte**, void> SetDropCallback(ref GLFWwindow window, GLFWdropfun callback)
+        public static delegate*<Window*, int, byte**, void> SetDropCallback(ref Window window, GLFWdropfun callback)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                delegate*<GLFWwindow*, int, byte**, void> ret = SetDropCallbackNative((GLFWwindow*)pwindow, (delegate*<GLFWwindow*, int, byte**, void> )Utils.GetFunctionPointerForDelegate(callback));
+                delegate*<Window*, int, byte**, void> ret = SetDropCallbackNative((Window*)pwindow, (delegate*<Window*, int, byte**, void> )Utils.GetFunctionPointerForDelegate(callback));
                 return ret;
             }
         }

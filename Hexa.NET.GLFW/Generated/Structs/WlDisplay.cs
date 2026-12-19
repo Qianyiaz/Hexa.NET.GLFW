@@ -15,6 +15,9 @@ using HexaGen.Runtime;
 
 namespace Hexa.NET.GLFW
 {
+	/// <summary>
+	/// ---- Wayland ---- <br/>
+	/// </summary>
 	[StructLayout(LayoutKind.Sequential)]
 	public partial struct WlDisplay
 	{
@@ -22,6 +25,9 @@ namespace Hexa.NET.GLFW
 
 	}
 
+	/// <summary>
+	/// ---- Wayland ---- <br/>
+	/// </summary>
 	#if NET5_0_OR_GREATER
 	[DebuggerDisplay("{DebuggerDisplay,nq}")]
 	#endif

@@ -13,7 +13,7 @@ using HexaGen.Runtime;
 
 namespace Hexa.NET.GLFW
 {
-    public unsafe partial class GLFW
+    public unsafe partial class Glfw
     {
         internal const string LibName = "glfw3";
         /// <summary>
@@ -225,7 +225,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwInitAllocator")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial void InitAllocatorNative(GLFWallocator* allocator);
+        internal static partial void InitAllocatorNative(Allocator* allocator);
         /// <summary>
         /// <br/>
         /// To use the default allocator, call this function with a `NULL` argument.<br/>
@@ -250,9 +250,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void InitAllocator(GLFWallocatorPtr allocator)
+        public static void InitAllocator(AllocatorPtr allocator)
         {
-            InitAllocatorNative((GLFWallocator*)allocator);
+            InitAllocatorNative((Allocator*)allocator);
         }
 
         /// <summary>
@@ -279,11 +279,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void InitAllocator(in GLFWallocator allocator)
+        public static void InitAllocator(in Allocator allocator)
         {
-            fixed (GLFWallocator* pallocator = &allocator)
+            fixed (Allocator* pallocator = &allocator)
             {
-                InitAllocatorNative((GLFWallocator*)pallocator);
+                InitAllocatorNative((Allocator*)pallocator);
             }
         }
 
@@ -1017,7 +1017,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetMonitors")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial GLFWmonitor** GetMonitorsNative(int* count);
+        internal static partial Monitor** GetMonitorsNative(int* count);
         /// <summary>
         /// <br/>
         /// This function returns an array of handles for all currently connected<br/>
@@ -1037,9 +1037,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWmonitorPtrPtr GetMonitors(int* count)
+        public static MonitorPtrPtr GetMonitors(int* count)
         {
-            GLFWmonitorPtrPtr ret = GetMonitorsNative(count);
+            MonitorPtrPtr ret = GetMonitorsNative(count);
             return ret;
         }
 
@@ -1062,11 +1062,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWmonitorPtrPtr GetMonitors(ref int count)
+        public static MonitorPtrPtr GetMonitors(ref int count)
         {
             fixed (int* pcount = &count)
             {
-                GLFWmonitorPtrPtr ret = GetMonitorsNative((int*)pcount);
+                MonitorPtrPtr ret = GetMonitorsNative((int*)pcount);
                 return ret;
             }
         }
@@ -1089,7 +1089,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetPrimaryMonitor")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial GLFWmonitor* GetPrimaryMonitorNative();
+        internal static partial Monitor* GetPrimaryMonitorNative();
         /// <summary>
         /// <br/>
         /// This function returns the primary monitor.  This is usually the monitor<br/>
@@ -1105,9 +1105,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWmonitorPtr GetPrimaryMonitor()
+        public static MonitorPtr GetPrimaryMonitor()
         {
-            GLFWmonitorPtr ret = GetPrimaryMonitorNative();
+            MonitorPtr ret = GetPrimaryMonitorNative();
             return ret;
         }
 
@@ -1131,7 +1131,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetMonitorPos")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void GetMonitorPosNative(GLFWmonitor* monitor, int* xpos, int* ypos);
+        internal static partial void GetMonitorPosNative(Monitor* monitor, int* xpos, int* ypos);
         /// <summary>
         /// <br/>
         /// This function returns the position, in screen coordinates, of the upper-left<br/>
@@ -1149,9 +1149,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorPos(GLFWmonitorPtr monitor, int* xpos, int* ypos)
+        public static void GetMonitorPos(MonitorPtr monitor, int* xpos, int* ypos)
         {
-            GetMonitorPosNative((GLFWmonitor*)monitor, xpos, ypos);
+            GetMonitorPosNative((Monitor*)monitor, xpos, ypos);
         }
 
         /// <summary>
@@ -1171,11 +1171,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorPos(ref GLFWmonitor monitor, int* xpos, int* ypos)
+        public static void GetMonitorPos(ref Monitor monitor, int* xpos, int* ypos)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                GetMonitorPosNative((GLFWmonitor*)pmonitor, xpos, ypos);
+                GetMonitorPosNative((Monitor*)pmonitor, xpos, ypos);
             }
         }
 
@@ -1196,11 +1196,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorPos(GLFWmonitorPtr monitor, ref int xpos, int* ypos)
+        public static void GetMonitorPos(MonitorPtr monitor, ref int xpos, int* ypos)
         {
             fixed (int* pxpos = &xpos)
             {
-                GetMonitorPosNative((GLFWmonitor*)monitor, (int*)pxpos, ypos);
+                GetMonitorPosNative((Monitor*)monitor, (int*)pxpos, ypos);
             }
         }
 
@@ -1221,13 +1221,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorPos(ref GLFWmonitor monitor, ref int xpos, int* ypos)
+        public static void GetMonitorPos(ref Monitor monitor, ref int xpos, int* ypos)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pxpos = &xpos)
                 {
-                    GetMonitorPosNative((GLFWmonitor*)pmonitor, (int*)pxpos, ypos);
+                    GetMonitorPosNative((Monitor*)pmonitor, (int*)pxpos, ypos);
                 }
             }
         }
@@ -1249,11 +1249,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorPos(GLFWmonitorPtr monitor, int* xpos, ref int ypos)
+        public static void GetMonitorPos(MonitorPtr monitor, int* xpos, ref int ypos)
         {
             fixed (int* pypos = &ypos)
             {
-                GetMonitorPosNative((GLFWmonitor*)monitor, xpos, (int*)pypos);
+                GetMonitorPosNative((Monitor*)monitor, xpos, (int*)pypos);
             }
         }
 
@@ -1274,13 +1274,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorPos(ref GLFWmonitor monitor, int* xpos, ref int ypos)
+        public static void GetMonitorPos(ref Monitor monitor, int* xpos, ref int ypos)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pypos = &ypos)
                 {
-                    GetMonitorPosNative((GLFWmonitor*)pmonitor, xpos, (int*)pypos);
+                    GetMonitorPosNative((Monitor*)pmonitor, xpos, (int*)pypos);
                 }
             }
         }
@@ -1302,13 +1302,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorPos(GLFWmonitorPtr monitor, ref int xpos, ref int ypos)
+        public static void GetMonitorPos(MonitorPtr monitor, ref int xpos, ref int ypos)
         {
             fixed (int* pxpos = &xpos)
             {
                 fixed (int* pypos = &ypos)
                 {
-                    GetMonitorPosNative((GLFWmonitor*)monitor, (int*)pxpos, (int*)pypos);
+                    GetMonitorPosNative((Monitor*)monitor, (int*)pxpos, (int*)pypos);
                 }
             }
         }
@@ -1330,15 +1330,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorPos(ref GLFWmonitor monitor, ref int xpos, ref int ypos)
+        public static void GetMonitorPos(ref Monitor monitor, ref int xpos, ref int ypos)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pxpos = &xpos)
                 {
                     fixed (int* pypos = &ypos)
                     {
-                        GetMonitorPosNative((GLFWmonitor*)pmonitor, (int*)pxpos, (int*)pypos);
+                        GetMonitorPosNative((Monitor*)pmonitor, (int*)pxpos, (int*)pypos);
                     }
                 }
             }
@@ -1368,7 +1368,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetMonitorWorkarea")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void GetMonitorWorkareaNative(GLFWmonitor* monitor, int* xpos, int* ypos, int* width, int* height);
+        internal static partial void GetMonitorWorkareaNative(Monitor* monitor, int* xpos, int* ypos, int* width, int* height);
         /// <summary>
         /// <br/>
         /// This function returns the position, in screen coordinates, of the upper-left<br/>
@@ -1390,9 +1390,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(GLFWmonitorPtr monitor, int* xpos, int* ypos, int* width, int* height)
+        public static void GetMonitorWorkarea(MonitorPtr monitor, int* xpos, int* ypos, int* width, int* height)
         {
-            GetMonitorWorkareaNative((GLFWmonitor*)monitor, xpos, ypos, width, height);
+            GetMonitorWorkareaNative((Monitor*)monitor, xpos, ypos, width, height);
         }
 
         /// <summary>
@@ -1416,11 +1416,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(ref GLFWmonitor monitor, int* xpos, int* ypos, int* width, int* height)
+        public static void GetMonitorWorkarea(ref Monitor monitor, int* xpos, int* ypos, int* width, int* height)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                GetMonitorWorkareaNative((GLFWmonitor*)pmonitor, xpos, ypos, width, height);
+                GetMonitorWorkareaNative((Monitor*)pmonitor, xpos, ypos, width, height);
             }
         }
 
@@ -1445,11 +1445,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(GLFWmonitorPtr monitor, ref int xpos, int* ypos, int* width, int* height)
+        public static void GetMonitorWorkarea(MonitorPtr monitor, ref int xpos, int* ypos, int* width, int* height)
         {
             fixed (int* pxpos = &xpos)
             {
-                GetMonitorWorkareaNative((GLFWmonitor*)monitor, (int*)pxpos, ypos, width, height);
+                GetMonitorWorkareaNative((Monitor*)monitor, (int*)pxpos, ypos, width, height);
             }
         }
 
@@ -1474,13 +1474,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(ref GLFWmonitor monitor, ref int xpos, int* ypos, int* width, int* height)
+        public static void GetMonitorWorkarea(ref Monitor monitor, ref int xpos, int* ypos, int* width, int* height)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pxpos = &xpos)
                 {
-                    GetMonitorWorkareaNative((GLFWmonitor*)pmonitor, (int*)pxpos, ypos, width, height);
+                    GetMonitorWorkareaNative((Monitor*)pmonitor, (int*)pxpos, ypos, width, height);
                 }
             }
         }
@@ -1506,11 +1506,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(GLFWmonitorPtr monitor, int* xpos, ref int ypos, int* width, int* height)
+        public static void GetMonitorWorkarea(MonitorPtr monitor, int* xpos, ref int ypos, int* width, int* height)
         {
             fixed (int* pypos = &ypos)
             {
-                GetMonitorWorkareaNative((GLFWmonitor*)monitor, xpos, (int*)pypos, width, height);
+                GetMonitorWorkareaNative((Monitor*)monitor, xpos, (int*)pypos, width, height);
             }
         }
 
@@ -1535,13 +1535,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(ref GLFWmonitor monitor, int* xpos, ref int ypos, int* width, int* height)
+        public static void GetMonitorWorkarea(ref Monitor monitor, int* xpos, ref int ypos, int* width, int* height)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pypos = &ypos)
                 {
-                    GetMonitorWorkareaNative((GLFWmonitor*)pmonitor, xpos, (int*)pypos, width, height);
+                    GetMonitorWorkareaNative((Monitor*)pmonitor, xpos, (int*)pypos, width, height);
                 }
             }
         }
@@ -1567,13 +1567,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(GLFWmonitorPtr monitor, ref int xpos, ref int ypos, int* width, int* height)
+        public static void GetMonitorWorkarea(MonitorPtr monitor, ref int xpos, ref int ypos, int* width, int* height)
         {
             fixed (int* pxpos = &xpos)
             {
                 fixed (int* pypos = &ypos)
                 {
-                    GetMonitorWorkareaNative((GLFWmonitor*)monitor, (int*)pxpos, (int*)pypos, width, height);
+                    GetMonitorWorkareaNative((Monitor*)monitor, (int*)pxpos, (int*)pypos, width, height);
                 }
             }
         }
@@ -1599,15 +1599,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(ref GLFWmonitor monitor, ref int xpos, ref int ypos, int* width, int* height)
+        public static void GetMonitorWorkarea(ref Monitor monitor, ref int xpos, ref int ypos, int* width, int* height)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pxpos = &xpos)
                 {
                     fixed (int* pypos = &ypos)
                     {
-                        GetMonitorWorkareaNative((GLFWmonitor*)pmonitor, (int*)pxpos, (int*)pypos, width, height);
+                        GetMonitorWorkareaNative((Monitor*)pmonitor, (int*)pxpos, (int*)pypos, width, height);
                     }
                 }
             }
@@ -1634,11 +1634,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(GLFWmonitorPtr monitor, int* xpos, int* ypos, ref int width, int* height)
+        public static void GetMonitorWorkarea(MonitorPtr monitor, int* xpos, int* ypos, ref int width, int* height)
         {
             fixed (int* pwidth = &width)
             {
-                GetMonitorWorkareaNative((GLFWmonitor*)monitor, xpos, ypos, (int*)pwidth, height);
+                GetMonitorWorkareaNative((Monitor*)monitor, xpos, ypos, (int*)pwidth, height);
             }
         }
 
@@ -1663,13 +1663,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(ref GLFWmonitor monitor, int* xpos, int* ypos, ref int width, int* height)
+        public static void GetMonitorWorkarea(ref Monitor monitor, int* xpos, int* ypos, ref int width, int* height)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pwidth = &width)
                 {
-                    GetMonitorWorkareaNative((GLFWmonitor*)pmonitor, xpos, ypos, (int*)pwidth, height);
+                    GetMonitorWorkareaNative((Monitor*)pmonitor, xpos, ypos, (int*)pwidth, height);
                 }
             }
         }
@@ -1695,13 +1695,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(GLFWmonitorPtr monitor, ref int xpos, int* ypos, ref int width, int* height)
+        public static void GetMonitorWorkarea(MonitorPtr monitor, ref int xpos, int* ypos, ref int width, int* height)
         {
             fixed (int* pxpos = &xpos)
             {
                 fixed (int* pwidth = &width)
                 {
-                    GetMonitorWorkareaNative((GLFWmonitor*)monitor, (int*)pxpos, ypos, (int*)pwidth, height);
+                    GetMonitorWorkareaNative((Monitor*)monitor, (int*)pxpos, ypos, (int*)pwidth, height);
                 }
             }
         }
@@ -1727,15 +1727,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(ref GLFWmonitor monitor, ref int xpos, int* ypos, ref int width, int* height)
+        public static void GetMonitorWorkarea(ref Monitor monitor, ref int xpos, int* ypos, ref int width, int* height)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pxpos = &xpos)
                 {
                     fixed (int* pwidth = &width)
                     {
-                        GetMonitorWorkareaNative((GLFWmonitor*)pmonitor, (int*)pxpos, ypos, (int*)pwidth, height);
+                        GetMonitorWorkareaNative((Monitor*)pmonitor, (int*)pxpos, ypos, (int*)pwidth, height);
                     }
                 }
             }
@@ -1762,13 +1762,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(GLFWmonitorPtr monitor, int* xpos, ref int ypos, ref int width, int* height)
+        public static void GetMonitorWorkarea(MonitorPtr monitor, int* xpos, ref int ypos, ref int width, int* height)
         {
             fixed (int* pypos = &ypos)
             {
                 fixed (int* pwidth = &width)
                 {
-                    GetMonitorWorkareaNative((GLFWmonitor*)monitor, xpos, (int*)pypos, (int*)pwidth, height);
+                    GetMonitorWorkareaNative((Monitor*)monitor, xpos, (int*)pypos, (int*)pwidth, height);
                 }
             }
         }
@@ -1794,15 +1794,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(ref GLFWmonitor monitor, int* xpos, ref int ypos, ref int width, int* height)
+        public static void GetMonitorWorkarea(ref Monitor monitor, int* xpos, ref int ypos, ref int width, int* height)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pypos = &ypos)
                 {
                     fixed (int* pwidth = &width)
                     {
-                        GetMonitorWorkareaNative((GLFWmonitor*)pmonitor, xpos, (int*)pypos, (int*)pwidth, height);
+                        GetMonitorWorkareaNative((Monitor*)pmonitor, xpos, (int*)pypos, (int*)pwidth, height);
                     }
                 }
             }
@@ -1829,7 +1829,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(GLFWmonitorPtr monitor, ref int xpos, ref int ypos, ref int width, int* height)
+        public static void GetMonitorWorkarea(MonitorPtr monitor, ref int xpos, ref int ypos, ref int width, int* height)
         {
             fixed (int* pxpos = &xpos)
             {
@@ -1837,7 +1837,7 @@ namespace Hexa.NET.GLFW
                 {
                     fixed (int* pwidth = &width)
                     {
-                        GetMonitorWorkareaNative((GLFWmonitor*)monitor, (int*)pxpos, (int*)pypos, (int*)pwidth, height);
+                        GetMonitorWorkareaNative((Monitor*)monitor, (int*)pxpos, (int*)pypos, (int*)pwidth, height);
                     }
                 }
             }
@@ -1864,9 +1864,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(ref GLFWmonitor monitor, ref int xpos, ref int ypos, ref int width, int* height)
+        public static void GetMonitorWorkarea(ref Monitor monitor, ref int xpos, ref int ypos, ref int width, int* height)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pxpos = &xpos)
                 {
@@ -1874,7 +1874,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (int* pwidth = &width)
                         {
-                            GetMonitorWorkareaNative((GLFWmonitor*)pmonitor, (int*)pxpos, (int*)pypos, (int*)pwidth, height);
+                            GetMonitorWorkareaNative((Monitor*)pmonitor, (int*)pxpos, (int*)pypos, (int*)pwidth, height);
                         }
                     }
                 }
@@ -1902,11 +1902,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(GLFWmonitorPtr monitor, int* xpos, int* ypos, int* width, ref int height)
+        public static void GetMonitorWorkarea(MonitorPtr monitor, int* xpos, int* ypos, int* width, ref int height)
         {
             fixed (int* pheight = &height)
             {
-                GetMonitorWorkareaNative((GLFWmonitor*)monitor, xpos, ypos, width, (int*)pheight);
+                GetMonitorWorkareaNative((Monitor*)monitor, xpos, ypos, width, (int*)pheight);
             }
         }
 
@@ -1931,13 +1931,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(ref GLFWmonitor monitor, int* xpos, int* ypos, int* width, ref int height)
+        public static void GetMonitorWorkarea(ref Monitor monitor, int* xpos, int* ypos, int* width, ref int height)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pheight = &height)
                 {
-                    GetMonitorWorkareaNative((GLFWmonitor*)pmonitor, xpos, ypos, width, (int*)pheight);
+                    GetMonitorWorkareaNative((Monitor*)pmonitor, xpos, ypos, width, (int*)pheight);
                 }
             }
         }
@@ -1963,13 +1963,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(GLFWmonitorPtr monitor, ref int xpos, int* ypos, int* width, ref int height)
+        public static void GetMonitorWorkarea(MonitorPtr monitor, ref int xpos, int* ypos, int* width, ref int height)
         {
             fixed (int* pxpos = &xpos)
             {
                 fixed (int* pheight = &height)
                 {
-                    GetMonitorWorkareaNative((GLFWmonitor*)monitor, (int*)pxpos, ypos, width, (int*)pheight);
+                    GetMonitorWorkareaNative((Monitor*)monitor, (int*)pxpos, ypos, width, (int*)pheight);
                 }
             }
         }
@@ -1995,15 +1995,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(ref GLFWmonitor monitor, ref int xpos, int* ypos, int* width, ref int height)
+        public static void GetMonitorWorkarea(ref Monitor monitor, ref int xpos, int* ypos, int* width, ref int height)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pxpos = &xpos)
                 {
                     fixed (int* pheight = &height)
                     {
-                        GetMonitorWorkareaNative((GLFWmonitor*)pmonitor, (int*)pxpos, ypos, width, (int*)pheight);
+                        GetMonitorWorkareaNative((Monitor*)pmonitor, (int*)pxpos, ypos, width, (int*)pheight);
                     }
                 }
             }
@@ -2030,13 +2030,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(GLFWmonitorPtr monitor, int* xpos, ref int ypos, int* width, ref int height)
+        public static void GetMonitorWorkarea(MonitorPtr monitor, int* xpos, ref int ypos, int* width, ref int height)
         {
             fixed (int* pypos = &ypos)
             {
                 fixed (int* pheight = &height)
                 {
-                    GetMonitorWorkareaNative((GLFWmonitor*)monitor, xpos, (int*)pypos, width, (int*)pheight);
+                    GetMonitorWorkareaNative((Monitor*)monitor, xpos, (int*)pypos, width, (int*)pheight);
                 }
             }
         }
@@ -2062,15 +2062,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(ref GLFWmonitor monitor, int* xpos, ref int ypos, int* width, ref int height)
+        public static void GetMonitorWorkarea(ref Monitor monitor, int* xpos, ref int ypos, int* width, ref int height)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pypos = &ypos)
                 {
                     fixed (int* pheight = &height)
                     {
-                        GetMonitorWorkareaNative((GLFWmonitor*)pmonitor, xpos, (int*)pypos, width, (int*)pheight);
+                        GetMonitorWorkareaNative((Monitor*)pmonitor, xpos, (int*)pypos, width, (int*)pheight);
                     }
                 }
             }
@@ -2097,7 +2097,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(GLFWmonitorPtr monitor, ref int xpos, ref int ypos, int* width, ref int height)
+        public static void GetMonitorWorkarea(MonitorPtr monitor, ref int xpos, ref int ypos, int* width, ref int height)
         {
             fixed (int* pxpos = &xpos)
             {
@@ -2105,7 +2105,7 @@ namespace Hexa.NET.GLFW
                 {
                     fixed (int* pheight = &height)
                     {
-                        GetMonitorWorkareaNative((GLFWmonitor*)monitor, (int*)pxpos, (int*)pypos, width, (int*)pheight);
+                        GetMonitorWorkareaNative((Monitor*)monitor, (int*)pxpos, (int*)pypos, width, (int*)pheight);
                     }
                 }
             }
@@ -2132,9 +2132,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(ref GLFWmonitor monitor, ref int xpos, ref int ypos, int* width, ref int height)
+        public static void GetMonitorWorkarea(ref Monitor monitor, ref int xpos, ref int ypos, int* width, ref int height)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pxpos = &xpos)
                 {
@@ -2142,7 +2142,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (int* pheight = &height)
                         {
-                            GetMonitorWorkareaNative((GLFWmonitor*)pmonitor, (int*)pxpos, (int*)pypos, width, (int*)pheight);
+                            GetMonitorWorkareaNative((Monitor*)pmonitor, (int*)pxpos, (int*)pypos, width, (int*)pheight);
                         }
                     }
                 }
@@ -2170,13 +2170,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(GLFWmonitorPtr monitor, int* xpos, int* ypos, ref int width, ref int height)
+        public static void GetMonitorWorkarea(MonitorPtr monitor, int* xpos, int* ypos, ref int width, ref int height)
         {
             fixed (int* pwidth = &width)
             {
                 fixed (int* pheight = &height)
                 {
-                    GetMonitorWorkareaNative((GLFWmonitor*)monitor, xpos, ypos, (int*)pwidth, (int*)pheight);
+                    GetMonitorWorkareaNative((Monitor*)monitor, xpos, ypos, (int*)pwidth, (int*)pheight);
                 }
             }
         }
@@ -2202,15 +2202,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(ref GLFWmonitor monitor, int* xpos, int* ypos, ref int width, ref int height)
+        public static void GetMonitorWorkarea(ref Monitor monitor, int* xpos, int* ypos, ref int width, ref int height)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pwidth = &width)
                 {
                     fixed (int* pheight = &height)
                     {
-                        GetMonitorWorkareaNative((GLFWmonitor*)pmonitor, xpos, ypos, (int*)pwidth, (int*)pheight);
+                        GetMonitorWorkareaNative((Monitor*)pmonitor, xpos, ypos, (int*)pwidth, (int*)pheight);
                     }
                 }
             }
@@ -2237,7 +2237,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(GLFWmonitorPtr monitor, ref int xpos, int* ypos, ref int width, ref int height)
+        public static void GetMonitorWorkarea(MonitorPtr monitor, ref int xpos, int* ypos, ref int width, ref int height)
         {
             fixed (int* pxpos = &xpos)
             {
@@ -2245,7 +2245,7 @@ namespace Hexa.NET.GLFW
                 {
                     fixed (int* pheight = &height)
                     {
-                        GetMonitorWorkareaNative((GLFWmonitor*)monitor, (int*)pxpos, ypos, (int*)pwidth, (int*)pheight);
+                        GetMonitorWorkareaNative((Monitor*)monitor, (int*)pxpos, ypos, (int*)pwidth, (int*)pheight);
                     }
                 }
             }
@@ -2272,9 +2272,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(ref GLFWmonitor monitor, ref int xpos, int* ypos, ref int width, ref int height)
+        public static void GetMonitorWorkarea(ref Monitor monitor, ref int xpos, int* ypos, ref int width, ref int height)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pxpos = &xpos)
                 {
@@ -2282,7 +2282,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (int* pheight = &height)
                         {
-                            GetMonitorWorkareaNative((GLFWmonitor*)pmonitor, (int*)pxpos, ypos, (int*)pwidth, (int*)pheight);
+                            GetMonitorWorkareaNative((Monitor*)pmonitor, (int*)pxpos, ypos, (int*)pwidth, (int*)pheight);
                         }
                     }
                 }
@@ -2310,7 +2310,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(GLFWmonitorPtr monitor, int* xpos, ref int ypos, ref int width, ref int height)
+        public static void GetMonitorWorkarea(MonitorPtr monitor, int* xpos, ref int ypos, ref int width, ref int height)
         {
             fixed (int* pypos = &ypos)
             {
@@ -2318,7 +2318,7 @@ namespace Hexa.NET.GLFW
                 {
                     fixed (int* pheight = &height)
                     {
-                        GetMonitorWorkareaNative((GLFWmonitor*)monitor, xpos, (int*)pypos, (int*)pwidth, (int*)pheight);
+                        GetMonitorWorkareaNative((Monitor*)monitor, xpos, (int*)pypos, (int*)pwidth, (int*)pheight);
                     }
                 }
             }
@@ -2345,9 +2345,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(ref GLFWmonitor monitor, int* xpos, ref int ypos, ref int width, ref int height)
+        public static void GetMonitorWorkarea(ref Monitor monitor, int* xpos, ref int ypos, ref int width, ref int height)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pypos = &ypos)
                 {
@@ -2355,7 +2355,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (int* pheight = &height)
                         {
-                            GetMonitorWorkareaNative((GLFWmonitor*)pmonitor, xpos, (int*)pypos, (int*)pwidth, (int*)pheight);
+                            GetMonitorWorkareaNative((Monitor*)pmonitor, xpos, (int*)pypos, (int*)pwidth, (int*)pheight);
                         }
                     }
                 }
@@ -2383,7 +2383,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(GLFWmonitorPtr monitor, ref int xpos, ref int ypos, ref int width, ref int height)
+        public static void GetMonitorWorkarea(MonitorPtr monitor, ref int xpos, ref int ypos, ref int width, ref int height)
         {
             fixed (int* pxpos = &xpos)
             {
@@ -2393,7 +2393,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (int* pheight = &height)
                         {
-                            GetMonitorWorkareaNative((GLFWmonitor*)monitor, (int*)pxpos, (int*)pypos, (int*)pwidth, (int*)pheight);
+                            GetMonitorWorkareaNative((Monitor*)monitor, (int*)pxpos, (int*)pypos, (int*)pwidth, (int*)pheight);
                         }
                     }
                 }
@@ -2421,9 +2421,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorWorkarea(ref GLFWmonitor monitor, ref int xpos, ref int ypos, ref int width, ref int height)
+        public static void GetMonitorWorkarea(ref Monitor monitor, ref int xpos, ref int ypos, ref int width, ref int height)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pxpos = &xpos)
                 {
@@ -2433,7 +2433,7 @@ namespace Hexa.NET.GLFW
                         {
                             fixed (int* pheight = &height)
                             {
-                                GetMonitorWorkareaNative((GLFWmonitor*)pmonitor, (int*)pxpos, (int*)pypos, (int*)pwidth, (int*)pheight);
+                                GetMonitorWorkareaNative((Monitor*)pmonitor, (int*)pxpos, (int*)pypos, (int*)pwidth, (int*)pheight);
                             }
                         }
                     }
@@ -2465,7 +2465,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetMonitorPhysicalSize")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void GetMonitorPhysicalSizeNative(GLFWmonitor* monitor, int* widthMM, int* heightMM);
+        internal static partial void GetMonitorPhysicalSizeNative(Monitor* monitor, int* widthMM, int* heightMM);
         /// <summary>
         /// <br/>
         /// This function returns the size, in millimetres, of the display area of the<br/>
@@ -2487,9 +2487,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorPhysicalSize(GLFWmonitorPtr monitor, int* widthMM, int* heightMM)
+        public static void GetMonitorPhysicalSize(MonitorPtr monitor, int* widthMM, int* heightMM)
         {
-            GetMonitorPhysicalSizeNative((GLFWmonitor*)monitor, widthMM, heightMM);
+            GetMonitorPhysicalSizeNative((Monitor*)monitor, widthMM, heightMM);
         }
 
         /// <summary>
@@ -2513,11 +2513,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorPhysicalSize(ref GLFWmonitor monitor, int* widthMM, int* heightMM)
+        public static void GetMonitorPhysicalSize(ref Monitor monitor, int* widthMM, int* heightMM)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                GetMonitorPhysicalSizeNative((GLFWmonitor*)pmonitor, widthMM, heightMM);
+                GetMonitorPhysicalSizeNative((Monitor*)pmonitor, widthMM, heightMM);
             }
         }
 
@@ -2542,11 +2542,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorPhysicalSize(GLFWmonitorPtr monitor, ref int widthMM, int* heightMM)
+        public static void GetMonitorPhysicalSize(MonitorPtr monitor, ref int widthMM, int* heightMM)
         {
             fixed (int* pwidthMM = &widthMM)
             {
-                GetMonitorPhysicalSizeNative((GLFWmonitor*)monitor, (int*)pwidthMM, heightMM);
+                GetMonitorPhysicalSizeNative((Monitor*)monitor, (int*)pwidthMM, heightMM);
             }
         }
 
@@ -2571,13 +2571,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorPhysicalSize(ref GLFWmonitor monitor, ref int widthMM, int* heightMM)
+        public static void GetMonitorPhysicalSize(ref Monitor monitor, ref int widthMM, int* heightMM)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pwidthMM = &widthMM)
                 {
-                    GetMonitorPhysicalSizeNative((GLFWmonitor*)pmonitor, (int*)pwidthMM, heightMM);
+                    GetMonitorPhysicalSizeNative((Monitor*)pmonitor, (int*)pwidthMM, heightMM);
                 }
             }
         }
@@ -2603,11 +2603,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorPhysicalSize(GLFWmonitorPtr monitor, int* widthMM, ref int heightMM)
+        public static void GetMonitorPhysicalSize(MonitorPtr monitor, int* widthMM, ref int heightMM)
         {
             fixed (int* pheightMM = &heightMM)
             {
-                GetMonitorPhysicalSizeNative((GLFWmonitor*)monitor, widthMM, (int*)pheightMM);
+                GetMonitorPhysicalSizeNative((Monitor*)monitor, widthMM, (int*)pheightMM);
             }
         }
 
@@ -2632,13 +2632,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorPhysicalSize(ref GLFWmonitor monitor, int* widthMM, ref int heightMM)
+        public static void GetMonitorPhysicalSize(ref Monitor monitor, int* widthMM, ref int heightMM)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pheightMM = &heightMM)
                 {
-                    GetMonitorPhysicalSizeNative((GLFWmonitor*)pmonitor, widthMM, (int*)pheightMM);
+                    GetMonitorPhysicalSizeNative((Monitor*)pmonitor, widthMM, (int*)pheightMM);
                 }
             }
         }
@@ -2664,13 +2664,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorPhysicalSize(GLFWmonitorPtr monitor, ref int widthMM, ref int heightMM)
+        public static void GetMonitorPhysicalSize(MonitorPtr monitor, ref int widthMM, ref int heightMM)
         {
             fixed (int* pwidthMM = &widthMM)
             {
                 fixed (int* pheightMM = &heightMM)
                 {
-                    GetMonitorPhysicalSizeNative((GLFWmonitor*)monitor, (int*)pwidthMM, (int*)pheightMM);
+                    GetMonitorPhysicalSizeNative((Monitor*)monitor, (int*)pwidthMM, (int*)pheightMM);
                 }
             }
         }
@@ -2696,15 +2696,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorPhysicalSize(ref GLFWmonitor monitor, ref int widthMM, ref int heightMM)
+        public static void GetMonitorPhysicalSize(ref Monitor monitor, ref int widthMM, ref int heightMM)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pwidthMM = &widthMM)
                 {
                     fixed (int* pheightMM = &heightMM)
                     {
-                        GetMonitorPhysicalSizeNative((GLFWmonitor*)pmonitor, (int*)pwidthMM, (int*)pheightMM);
+                        GetMonitorPhysicalSizeNative((Monitor*)pmonitor, (int*)pwidthMM, (int*)pheightMM);
                     }
                 }
             }
@@ -2737,7 +2737,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetMonitorContentScale")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void GetMonitorContentScaleNative(GLFWmonitor* monitor, float* xscale, float* yscale);
+        internal static partial void GetMonitorContentScaleNative(Monitor* monitor, float* xscale, float* yscale);
         /// <summary>
         /// <br/>
         /// This function retrieves the content scale for the specified monitor.  The<br/>
@@ -2762,9 +2762,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorContentScale(GLFWmonitorPtr monitor, float* xscale, float* yscale)
+        public static void GetMonitorContentScale(MonitorPtr monitor, float* xscale, float* yscale)
         {
-            GetMonitorContentScaleNative((GLFWmonitor*)monitor, xscale, yscale);
+            GetMonitorContentScaleNative((Monitor*)monitor, xscale, yscale);
         }
 
         /// <summary>
@@ -2791,11 +2791,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorContentScale(ref GLFWmonitor monitor, float* xscale, float* yscale)
+        public static void GetMonitorContentScale(ref Monitor monitor, float* xscale, float* yscale)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                GetMonitorContentScaleNative((GLFWmonitor*)pmonitor, xscale, yscale);
+                GetMonitorContentScaleNative((Monitor*)pmonitor, xscale, yscale);
             }
         }
 
@@ -2823,11 +2823,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorContentScale(GLFWmonitorPtr monitor, ref float xscale, float* yscale)
+        public static void GetMonitorContentScale(MonitorPtr monitor, ref float xscale, float* yscale)
         {
             fixed (float* pxscale = &xscale)
             {
-                GetMonitorContentScaleNative((GLFWmonitor*)monitor, (float*)pxscale, yscale);
+                GetMonitorContentScaleNative((Monitor*)monitor, (float*)pxscale, yscale);
             }
         }
 
@@ -2855,13 +2855,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorContentScale(ref GLFWmonitor monitor, ref float xscale, float* yscale)
+        public static void GetMonitorContentScale(ref Monitor monitor, ref float xscale, float* yscale)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (float* pxscale = &xscale)
                 {
-                    GetMonitorContentScaleNative((GLFWmonitor*)pmonitor, (float*)pxscale, yscale);
+                    GetMonitorContentScaleNative((Monitor*)pmonitor, (float*)pxscale, yscale);
                 }
             }
         }
@@ -2890,11 +2890,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorContentScale(GLFWmonitorPtr monitor, float* xscale, ref float yscale)
+        public static void GetMonitorContentScale(MonitorPtr monitor, float* xscale, ref float yscale)
         {
             fixed (float* pyscale = &yscale)
             {
-                GetMonitorContentScaleNative((GLFWmonitor*)monitor, xscale, (float*)pyscale);
+                GetMonitorContentScaleNative((Monitor*)monitor, xscale, (float*)pyscale);
             }
         }
 
@@ -2922,13 +2922,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorContentScale(ref GLFWmonitor monitor, float* xscale, ref float yscale)
+        public static void GetMonitorContentScale(ref Monitor monitor, float* xscale, ref float yscale)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (float* pyscale = &yscale)
                 {
-                    GetMonitorContentScaleNative((GLFWmonitor*)pmonitor, xscale, (float*)pyscale);
+                    GetMonitorContentScaleNative((Monitor*)pmonitor, xscale, (float*)pyscale);
                 }
             }
         }
@@ -2957,13 +2957,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorContentScale(GLFWmonitorPtr monitor, ref float xscale, ref float yscale)
+        public static void GetMonitorContentScale(MonitorPtr monitor, ref float xscale, ref float yscale)
         {
             fixed (float* pxscale = &xscale)
             {
                 fixed (float* pyscale = &yscale)
                 {
-                    GetMonitorContentScaleNative((GLFWmonitor*)monitor, (float*)pxscale, (float*)pyscale);
+                    GetMonitorContentScaleNative((Monitor*)monitor, (float*)pxscale, (float*)pyscale);
                 }
             }
         }
@@ -2992,15 +2992,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetMonitorContentScale(ref GLFWmonitor monitor, ref float xscale, ref float yscale)
+        public static void GetMonitorContentScale(ref Monitor monitor, ref float xscale, ref float yscale)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (float* pxscale = &xscale)
                 {
                     fixed (float* pyscale = &yscale)
                     {
-                        GetMonitorContentScaleNative((GLFWmonitor*)pmonitor, (float*)pxscale, (float*)pyscale);
+                        GetMonitorContentScaleNative((Monitor*)pmonitor, (float*)pxscale, (float*)pyscale);
                     }
                 }
             }
@@ -3028,7 +3028,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetMonitorName")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial byte* GetMonitorNameNative(GLFWmonitor* monitor);
+        internal static partial byte* GetMonitorNameNative(Monitor* monitor);
         /// <summary>
         /// <br/>
         /// This function returns a human-readable name, encoded as UTF-8, of the<br/>
@@ -3048,9 +3048,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static byte* GetMonitorName(GLFWmonitorPtr monitor)
+        public static byte* GetMonitorName(MonitorPtr monitor)
         {
-            byte* ret = GetMonitorNameNative((GLFWmonitor*)monitor);
+            byte* ret = GetMonitorNameNative((Monitor*)monitor);
             return ret;
         }
 
@@ -3073,9 +3073,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static string GetMonitorNameS(GLFWmonitorPtr monitor)
+        public static string GetMonitorNameS(MonitorPtr monitor)
         {
-            string ret = Utils.DecodeStringUTF8(GetMonitorNameNative((GLFWmonitor*)monitor));
+            string ret = Utils.DecodeStringUTF8(GetMonitorNameNative((Monitor*)monitor));
             return ret;
         }
 
@@ -3098,11 +3098,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static byte* GetMonitorName(ref GLFWmonitor monitor)
+        public static byte* GetMonitorName(ref Monitor monitor)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                byte* ret = GetMonitorNameNative((GLFWmonitor*)pmonitor);
+                byte* ret = GetMonitorNameNative((Monitor*)pmonitor);
                 return ret;
             }
         }
@@ -3126,11 +3126,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static string GetMonitorNameS(ref GLFWmonitor monitor)
+        public static string GetMonitorNameS(ref Monitor monitor)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                string ret = Utils.DecodeStringUTF8(GetMonitorNameNative((GLFWmonitor*)pmonitor));
+                string ret = Utils.DecodeStringUTF8(GetMonitorNameNative((Monitor*)pmonitor));
                 return ret;
             }
         }
@@ -3156,7 +3156,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwSetMonitorUserPointer")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void SetMonitorUserPointerNative(GLFWmonitor* monitor, void* pointer);
+        internal static partial void SetMonitorUserPointerNative(Monitor* monitor, void* pointer);
         /// <summary>
         /// <br/>
         /// This function sets the user-defined pointer of the specified monitor.  The<br/>
@@ -3175,9 +3175,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetMonitorUserPointer(GLFWmonitorPtr monitor, void* pointer)
+        public static void SetMonitorUserPointer(MonitorPtr monitor, void* pointer)
         {
-            SetMonitorUserPointerNative((GLFWmonitor*)monitor, pointer);
+            SetMonitorUserPointerNative((Monitor*)monitor, pointer);
         }
 
         /// <summary>
@@ -3198,11 +3198,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetMonitorUserPointer(ref GLFWmonitor monitor, void* pointer)
+        public static void SetMonitorUserPointer(ref Monitor monitor, void* pointer)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                SetMonitorUserPointerNative((GLFWmonitor*)pmonitor, pointer);
+                SetMonitorUserPointerNative((Monitor*)pmonitor, pointer);
             }
         }
 
@@ -3224,9 +3224,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetMonitorUserPointer(GLFWmonitorPtr monitor, nint pointer)
+        public static void SetMonitorUserPointer(MonitorPtr monitor, nint pointer)
         {
-            SetMonitorUserPointerNative((GLFWmonitor*)monitor, (void*)pointer);
+            SetMonitorUserPointerNative((Monitor*)monitor, (void*)pointer);
         }
 
         /// <summary>
@@ -3247,11 +3247,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetMonitorUserPointer(ref GLFWmonitor monitor, nint pointer)
+        public static void SetMonitorUserPointer(ref Monitor monitor, nint pointer)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                SetMonitorUserPointerNative((GLFWmonitor*)pmonitor, (void*)pointer);
+                SetMonitorUserPointerNative((Monitor*)pmonitor, (void*)pointer);
             }
         }
 
@@ -3275,7 +3275,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetMonitorUserPointer")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void* GetMonitorUserPointerNative(GLFWmonitor* monitor);
+        internal static partial void* GetMonitorUserPointerNative(Monitor* monitor);
         /// <summary>
         /// <br/>
         /// This function returns the current value of the user-defined pointer of the<br/>
@@ -3293,9 +3293,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetMonitorUserPointer(GLFWmonitorPtr monitor)
+        public static void* GetMonitorUserPointer(MonitorPtr monitor)
         {
-            void* ret = GetMonitorUserPointerNative((GLFWmonitor*)monitor);
+            void* ret = GetMonitorUserPointerNative((Monitor*)monitor);
             return ret;
         }
 
@@ -3316,11 +3316,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void* GetMonitorUserPointer(ref GLFWmonitor monitor)
+        public static void* GetMonitorUserPointer(ref Monitor monitor)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                void* ret = GetMonitorUserPointerNative((GLFWmonitor*)pmonitor);
+                void* ret = GetMonitorUserPointerNative((Monitor*)pmonitor);
                 return ret;
             }
         }
@@ -3346,7 +3346,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetMonitorCallback")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial delegate*<GLFWmonitor*, int, void> SetMonitorCallbackNative(delegate*<GLFWmonitor*, int, void> callback);
+        internal static partial delegate*<Monitor*, int, void> SetMonitorCallbackNative(delegate*<Monitor*, int, void> callback);
         /// <summary>
         /// <br/>
         /// This function sets the monitor configuration callback, or removes the<br/>
@@ -3366,9 +3366,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWmonitor*, int, void> SetMonitorCallback(delegate*<GLFWmonitor*, int, void> callback)
+        public static delegate*<Monitor*, int, void> SetMonitorCallback(delegate*<Monitor*, int, void> callback)
         {
-            delegate*<GLFWmonitor*, int, void> ret = SetMonitorCallbackNative(callback);
+            delegate*<Monitor*, int, void> ret = SetMonitorCallbackNative(callback);
             return ret;
         }
 
@@ -3391,9 +3391,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static delegate*<GLFWmonitor*, int, void> SetMonitorCallback(GLFWmonitorfun callback)
+        public static delegate*<Monitor*, int, void> SetMonitorCallback(GLFWmonitorfun callback)
         {
-            delegate*<GLFWmonitor*, int, void> ret = SetMonitorCallbackNative((delegate*<GLFWmonitor*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
+            delegate*<Monitor*, int, void> ret = SetMonitorCallbackNative((delegate*<Monitor*, int, void> )Utils.GetFunctionPointerForDelegate(callback));
             return ret;
         }
 
@@ -3423,7 +3423,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetVideoModes")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial GLFWvidmode* GetVideoModesNative(GLFWmonitor* monitor, int* count);
+        internal static partial Vidmode* GetVideoModesNative(Monitor* monitor, int* count);
         /// <summary>
         /// <br/>
         /// This function returns an array of all video modes supported by the specified<br/>
@@ -3447,9 +3447,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWvidmodePtr GetVideoModes(GLFWmonitorPtr monitor, int* count)
+        public static VidmodePtr GetVideoModes(MonitorPtr monitor, int* count)
         {
-            GLFWvidmodePtr ret = GetVideoModesNative((GLFWmonitor*)monitor, count);
+            VidmodePtr ret = GetVideoModesNative((Monitor*)monitor, count);
             return ret;
         }
 
@@ -3476,11 +3476,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWvidmodePtr GetVideoModes(ref GLFWmonitor monitor, int* count)
+        public static VidmodePtr GetVideoModes(ref Monitor monitor, int* count)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                GLFWvidmodePtr ret = GetVideoModesNative((GLFWmonitor*)pmonitor, count);
+                VidmodePtr ret = GetVideoModesNative((Monitor*)pmonitor, count);
                 return ret;
             }
         }
@@ -3508,11 +3508,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWvidmodePtr GetVideoModes(GLFWmonitorPtr monitor, ref int count)
+        public static VidmodePtr GetVideoModes(MonitorPtr monitor, ref int count)
         {
             fixed (int* pcount = &count)
             {
-                GLFWvidmodePtr ret = GetVideoModesNative((GLFWmonitor*)monitor, (int*)pcount);
+                VidmodePtr ret = GetVideoModesNative((Monitor*)monitor, (int*)pcount);
                 return ret;
             }
         }
@@ -3540,13 +3540,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWvidmodePtr GetVideoModes(ref GLFWmonitor monitor, ref int count)
+        public static VidmodePtr GetVideoModes(ref Monitor monitor, ref int count)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
                 fixed (int* pcount = &count)
                 {
-                    GLFWvidmodePtr ret = GetVideoModesNative((GLFWmonitor*)pmonitor, (int*)pcount);
+                    VidmodePtr ret = GetVideoModesNative((Monitor*)pmonitor, (int*)pcount);
                     return ret;
                 }
             }
@@ -3575,7 +3575,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetVideoMode")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial GLFWvidmode* GetVideoModeNative(GLFWmonitor* monitor);
+        internal static partial Vidmode* GetVideoModeNative(Monitor* monitor);
         /// <summary>
         /// <br/>
         /// This function returns the current video mode of the specified monitor.  If<br/>
@@ -3596,9 +3596,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWvidmodePtr GetVideoMode(GLFWmonitorPtr monitor)
+        public static VidmodePtr GetVideoMode(MonitorPtr monitor)
         {
-            GLFWvidmodePtr ret = GetVideoModeNative((GLFWmonitor*)monitor);
+            VidmodePtr ret = GetVideoModeNative((Monitor*)monitor);
             return ret;
         }
 
@@ -3622,11 +3622,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWvidmodePtr GetVideoMode(ref GLFWmonitor monitor)
+        public static VidmodePtr GetVideoMode(ref Monitor monitor)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                GLFWvidmodePtr ret = GetVideoModeNative((GLFWmonitor*)pmonitor);
+                VidmodePtr ret = GetVideoModeNative((Monitor*)pmonitor);
                 return ret;
             }
         }
@@ -3660,7 +3660,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetGamma")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial void SetGammaNative(GLFWmonitor* monitor, float gamma);
+        internal static partial void SetGammaNative(Monitor* monitor, float gamma);
         /// <summary>
         /// <br/>
         /// This function generates an appropriately sized gamma ramp from the specified<br/>
@@ -3688,9 +3688,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetGamma(GLFWmonitorPtr monitor, float gamma)
+        public static void SetGamma(MonitorPtr monitor, float gamma)
         {
-            SetGammaNative((GLFWmonitor*)monitor, gamma);
+            SetGammaNative((Monitor*)monitor, gamma);
         }
 
         /// <summary>
@@ -3720,11 +3720,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetGamma(ref GLFWmonitor monitor, float gamma)
+        public static void SetGamma(ref Monitor monitor, float gamma)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                SetGammaNative((GLFWmonitor*)pmonitor, gamma);
+                SetGammaNative((Monitor*)pmonitor, gamma);
             }
         }
 
@@ -3752,7 +3752,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwGetGammaRamp")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial GLFWgammaramp* GetGammaRampNative(GLFWmonitor* monitor);
+        internal static partial Gammaramp* GetGammaRampNative(Monitor* monitor);
         /// <summary>
         /// <br/>
         /// This function returns the current gamma ramp of the specified monitor.<br/>
@@ -3775,9 +3775,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWgammarampPtr GetGammaRamp(GLFWmonitorPtr monitor)
+        public static GammarampPtr GetGammaRamp(MonitorPtr monitor)
         {
-            GLFWgammarampPtr ret = GetGammaRampNative((GLFWmonitor*)monitor);
+            GammarampPtr ret = GetGammaRampNative((Monitor*)monitor);
             return ret;
         }
 
@@ -3803,11 +3803,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWgammarampPtr GetGammaRamp(ref GLFWmonitor monitor)
+        public static GammarampPtr GetGammaRamp(ref Monitor monitor)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                GLFWgammarampPtr ret = GetGammaRampNative((GLFWmonitor*)pmonitor);
+                GammarampPtr ret = GetGammaRampNative((Monitor*)pmonitor);
                 return ret;
             }
         }
@@ -3844,7 +3844,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetGammaRamp")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial void SetGammaRampNative(GLFWmonitor* monitor, GLFWgammaramp* ramp);
+        internal static partial void SetGammaRampNative(Monitor* monitor, Gammaramp* ramp);
         /// <summary>
         /// <br/>
         /// This function sets the current gamma ramp for the specified monitor.  The<br/>
@@ -3875,9 +3875,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetGammaRamp(GLFWmonitorPtr monitor, GLFWgammarampPtr ramp)
+        public static void SetGammaRamp(MonitorPtr monitor, GammarampPtr ramp)
         {
-            SetGammaRampNative((GLFWmonitor*)monitor, (GLFWgammaramp*)ramp);
+            SetGammaRampNative((Monitor*)monitor, (Gammaramp*)ramp);
         }
 
         /// <summary>
@@ -3910,11 +3910,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetGammaRamp(ref GLFWmonitor monitor, GLFWgammarampPtr ramp)
+        public static void SetGammaRamp(ref Monitor monitor, GammarampPtr ramp)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                SetGammaRampNative((GLFWmonitor*)pmonitor, (GLFWgammaramp*)ramp);
+                SetGammaRampNative((Monitor*)pmonitor, (Gammaramp*)ramp);
             }
         }
 
@@ -3948,11 +3948,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetGammaRamp(GLFWmonitorPtr monitor, in GLFWgammaramp ramp)
+        public static void SetGammaRamp(MonitorPtr monitor, in Gammaramp ramp)
         {
-            fixed (GLFWgammaramp* pramp = &ramp)
+            fixed (Gammaramp* pramp = &ramp)
             {
-                SetGammaRampNative((GLFWmonitor*)monitor, (GLFWgammaramp*)pramp);
+                SetGammaRampNative((Monitor*)monitor, (Gammaramp*)pramp);
             }
         }
 
@@ -3986,13 +3986,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetGammaRamp(ref GLFWmonitor monitor, in GLFWgammaramp ramp)
+        public static void SetGammaRamp(ref Monitor monitor, in Gammaramp ramp)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                fixed (GLFWgammaramp* pramp = &ramp)
+                fixed (Gammaramp* pramp = &ramp)
                 {
-                    SetGammaRampNative((GLFWmonitor*)pmonitor, (GLFWgammaramp*)pramp);
+                    SetGammaRampNative((Monitor*)pmonitor, (Gammaramp*)pramp);
                 }
             }
         }
@@ -4370,7 +4370,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwCreateWindow")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial GLFWwindow* CreateWindowNative(int width, int height, byte* title, GLFWmonitor* monitor, GLFWwindow* share);
+        internal static partial Window* CreateWindowNative(int width, int height, byte* title, Monitor* monitor, Window* share);
         /// <summary>
         /// <br/>
         /// This function creates a window and its associated OpenGL or OpenGL ES<br/>
@@ -4450,9 +4450,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr CreateWindow(int width, int height, byte* title, GLFWmonitorPtr monitor, GLFWwindowPtr share)
+        public static WindowPtr CreateWindow(int width, int height, byte* title, MonitorPtr monitor, WindowPtr share)
         {
-            GLFWwindowPtr ret = CreateWindowNative(width, height, title, (GLFWmonitor*)monitor, (GLFWwindow*)share);
+            WindowPtr ret = CreateWindowNative(width, height, title, (Monitor*)monitor, (Window*)share);
             return ret;
         }
 
@@ -4535,11 +4535,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr CreateWindow(int width, int height, in byte title, GLFWmonitorPtr monitor, GLFWwindowPtr share)
+        public static WindowPtr CreateWindow(int width, int height, in byte title, MonitorPtr monitor, WindowPtr share)
         {
             fixed (byte* ptitle = &title)
             {
-                GLFWwindowPtr ret = CreateWindowNative(width, height, (byte*)ptitle, (GLFWmonitor*)monitor, (GLFWwindow*)share);
+                WindowPtr ret = CreateWindowNative(width, height, (byte*)ptitle, (Monitor*)monitor, (Window*)share);
                 return ret;
             }
         }
@@ -4623,11 +4623,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr CreateWindow(int width, int height, ReadOnlySpan<byte> title, GLFWmonitorPtr monitor, GLFWwindowPtr share)
+        public static WindowPtr CreateWindow(int width, int height, ReadOnlySpan<byte> title, MonitorPtr monitor, WindowPtr share)
         {
             fixed (byte* ptitle = title)
             {
-                GLFWwindowPtr ret = CreateWindowNative(width, height, (byte*)ptitle, (GLFWmonitor*)monitor, (GLFWwindow*)share);
+                WindowPtr ret = CreateWindowNative(width, height, (byte*)ptitle, (Monitor*)monitor, (Window*)share);
                 return ret;
             }
         }
@@ -4711,7 +4711,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr CreateWindow(int width, int height, string title, GLFWmonitorPtr monitor, GLFWwindowPtr share)
+        public static WindowPtr CreateWindow(int width, int height, string title, MonitorPtr monitor, WindowPtr share)
         {
             byte* pStr0 = null;
             int pStrSize0 = 0;
@@ -4732,7 +4732,7 @@ namespace Hexa.NET.GLFW
                 pStr0[pStrOffset0] = 0;
             }
 
-            GLFWwindowPtr ret = CreateWindowNative(width, height, pStr0, (GLFWmonitor*)monitor, (GLFWwindow*)share);
+            WindowPtr ret = CreateWindowNative(width, height, pStr0, (Monitor*)monitor, (Window*)share);
             if (pStrSize0 >= Utils.MaxStackallocSize)
             {
                 Utils.Free(pStr0);
@@ -4820,11 +4820,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr CreateWindow(int width, int height, byte* title, ref GLFWmonitor monitor, GLFWwindowPtr share)
+        public static WindowPtr CreateWindow(int width, int height, byte* title, ref Monitor monitor, WindowPtr share)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                GLFWwindowPtr ret = CreateWindowNative(width, height, title, (GLFWmonitor*)pmonitor, (GLFWwindow*)share);
+                WindowPtr ret = CreateWindowNative(width, height, title, (Monitor*)pmonitor, (Window*)share);
                 return ret;
             }
         }
@@ -4908,13 +4908,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr CreateWindow(int width, int height, in byte title, ref GLFWmonitor monitor, GLFWwindowPtr share)
+        public static WindowPtr CreateWindow(int width, int height, in byte title, ref Monitor monitor, WindowPtr share)
         {
             fixed (byte* ptitle = &title)
             {
-                fixed (GLFWmonitor* pmonitor = &monitor)
+                fixed (Monitor* pmonitor = &monitor)
                 {
-                    GLFWwindowPtr ret = CreateWindowNative(width, height, (byte*)ptitle, (GLFWmonitor*)pmonitor, (GLFWwindow*)share);
+                    WindowPtr ret = CreateWindowNative(width, height, (byte*)ptitle, (Monitor*)pmonitor, (Window*)share);
                     return ret;
                 }
             }
@@ -4999,13 +4999,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr CreateWindow(int width, int height, ReadOnlySpan<byte> title, ref GLFWmonitor monitor, GLFWwindowPtr share)
+        public static WindowPtr CreateWindow(int width, int height, ReadOnlySpan<byte> title, ref Monitor monitor, WindowPtr share)
         {
             fixed (byte* ptitle = title)
             {
-                fixed (GLFWmonitor* pmonitor = &monitor)
+                fixed (Monitor* pmonitor = &monitor)
                 {
-                    GLFWwindowPtr ret = CreateWindowNative(width, height, (byte*)ptitle, (GLFWmonitor*)pmonitor, (GLFWwindow*)share);
+                    WindowPtr ret = CreateWindowNative(width, height, (byte*)ptitle, (Monitor*)pmonitor, (Window*)share);
                     return ret;
                 }
             }

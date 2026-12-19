@@ -3,10 +3,16 @@ using System.Runtime.InteropServices;
 
 namespace Hexa.NET.GLFW;
 
-public partial class GLFW
+public static partial class Glfw
 {
-    static GLFW() =>
-        NativeLibrary.SetDllImportResolver(typeof(GLFW).Assembly, ResolveDllImport);
+    /// <summary>
+    ///     Normalized runtime identifier, computed once per process.
+    ///     https://github.com/dotnet/runtime/issues/114156#issuecomment-2773234611
+    /// </summary>
+    private static readonly string Rid = GetNormalizedRuntimeIdentifier();
+
+    static Glfw() =>
+        NativeLibrary.SetDllImportResolver(typeof(Glfw).Assembly, ResolveDllImport);
 
     private static IntPtr ResolveDllImport(string libraryName, Assembly assembly, DllImportSearchPath? searchPath) =>
         NativeLibrary.TryLoad(GetLibraryPath(libraryName), out var handle) ? handle : IntPtr.Zero;
@@ -16,17 +22,11 @@ public partial class GLFW
         // "glfw3" -> "glfw"; Windows: glfw3.dll, macOS/Linux: libglfw.dylib / libglfw.so
         var baseName = libraryName.TrimEnd('3');
         return Path.Combine(
-          AppContext.BaseDirectory, "runtimes", Rid, "native",
+            AppContext.BaseDirectory, "runtimes", Rid, "native",
             OperatingSystem.IsWindows() ? $"{libraryName}.dll"
             : OperatingSystem.IsMacOS() ? $"lib{baseName}.dylib"
             : $"lib{baseName}.so");
     }
-
-    /// <summary>
-    ///     Normalized runtime identifier, computed once per process.
-    ///     https://github.com/dotnet/runtime/issues/114156#issuecomment-2773234611
-    /// </summary>
-    private static readonly string Rid = GetNormalizedRuntimeIdentifier();
 
     private static string GetNormalizedRuntimeIdentifier()
     {

@@ -24,7 +24,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[StructLayout(LayoutKind.Sequential)]
-	public partial struct GLFWvidmode
+	public partial struct Vidmode
 	{
 		/// <summary>
 		/// The width, in screen coordinates, of the video mode.<br/>
@@ -57,7 +57,7 @@ namespace Hexa.NET.GLFW
 		public int RefreshRate;
 
 
-		public unsafe GLFWvidmode(int width = default, int height = default, int redBits = default, int greenBits = default, int blueBits = default, int refreshRate = default)
+		public unsafe Vidmode(int width = default, int height = default, int redBits = default, int greenBits = default, int blueBits = default, int refreshRate = default)
 		{
 			Width = width;
 			Height = height;
@@ -81,40 +81,40 @@ namespace Hexa.NET.GLFW
 	#if NET5_0_OR_GREATER
 	[DebuggerDisplay("{DebuggerDisplay,nq}")]
 	#endif
-	public unsafe struct GLFWvidmodePtr : IEquatable<GLFWvidmodePtr>
+	public unsafe struct VidmodePtr : IEquatable<VidmodePtr>
 	{
-		public GLFWvidmodePtr(GLFWvidmode* handle) { Handle = handle; }
+		public VidmodePtr(Vidmode* handle) { Handle = handle; }
 
-		public GLFWvidmode* Handle;
+		public Vidmode* Handle;
 
 		public bool IsNull => Handle == null;
 
-		public static GLFWvidmodePtr Null => new GLFWvidmodePtr(null);
+		public static VidmodePtr Null => new VidmodePtr(null);
 
-		public GLFWvidmode this[int index] { get => Handle[index]; set => Handle[index] = value; }
+		public Vidmode this[int index] { get => Handle[index]; set => Handle[index] = value; }
 
-		public static implicit operator GLFWvidmodePtr(GLFWvidmode* handle) => new GLFWvidmodePtr(handle);
+		public static implicit operator VidmodePtr(Vidmode* handle) => new VidmodePtr(handle);
 
-		public static implicit operator GLFWvidmode*(GLFWvidmodePtr handle) => handle.Handle;
+		public static implicit operator Vidmode*(VidmodePtr handle) => handle.Handle;
 
-		public static bool operator ==(GLFWvidmodePtr left, GLFWvidmodePtr right) => left.Handle == right.Handle;
+		public static bool operator ==(VidmodePtr left, VidmodePtr right) => left.Handle == right.Handle;
 
-		public static bool operator !=(GLFWvidmodePtr left, GLFWvidmodePtr right) => left.Handle != right.Handle;
+		public static bool operator !=(VidmodePtr left, VidmodePtr right) => left.Handle != right.Handle;
 
-		public static bool operator ==(GLFWvidmodePtr left, GLFWvidmode* right) => left.Handle == right;
+		public static bool operator ==(VidmodePtr left, Vidmode* right) => left.Handle == right;
 
-		public static bool operator !=(GLFWvidmodePtr left, GLFWvidmode* right) => left.Handle != right;
+		public static bool operator !=(VidmodePtr left, Vidmode* right) => left.Handle != right;
 
-		public bool Equals(GLFWvidmodePtr other) => Handle == other.Handle;
+		public bool Equals(VidmodePtr other) => Handle == other.Handle;
 
 		/// <inheritdoc/>
-		public override bool Equals(object obj) => obj is GLFWvidmodePtr handle && Equals(handle);
+		public override bool Equals(object obj) => obj is VidmodePtr handle && Equals(handle);
 
 		/// <inheritdoc/>
 		public override int GetHashCode() => ((nuint)Handle).GetHashCode();
 
 		#if NET5_0_OR_GREATER
-		private string DebuggerDisplay => string.Format("GLFWvidmodePtr [0x{0}]", ((nuint)Handle).ToString("X"));
+		private string DebuggerDisplay => string.Format("VidmodePtr [0x{0}]", ((nuint)Handle).ToString("X"));
 		#endif
 		/// <summary>
 		/// The width, in screen coordinates, of the video mode.<br/>

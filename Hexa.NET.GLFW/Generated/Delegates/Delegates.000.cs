@@ -424,7 +424,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWwindowposfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window, [NativeName(NativeNameType.Param, "xpos")] [NativeName(NativeNameType.Type, "int")] int xpos, [NativeName(NativeNameType.Param, "ypos")] [NativeName(NativeNameType.Type, "int")] int ypos);
+	public unsafe delegate void GLFWwindowposfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window, [NativeName(NativeNameType.Param, "xpos")] [NativeName(NativeNameType.Type, "int")] int xpos, [NativeName(NativeNameType.Param, "ypos")] [NativeName(NativeNameType.Type, "int")] int ypos);
 
 	#else
 	/// <summary>
@@ -456,7 +456,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWwindowsizefun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window, [NativeName(NativeNameType.Param, "width")] [NativeName(NativeNameType.Type, "int")] int width, [NativeName(NativeNameType.Param, "height")] [NativeName(NativeNameType.Type, "int")] int height);
+	public unsafe delegate void GLFWwindowsizefun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window, [NativeName(NativeNameType.Param, "width")] [NativeName(NativeNameType.Type, "int")] int width, [NativeName(NativeNameType.Param, "height")] [NativeName(NativeNameType.Type, "int")] int height);
 
 	#else
 	/// <summary>
@@ -488,7 +488,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWwindowclosefun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window);
+	public unsafe delegate void GLFWwindowclosefun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window);
 
 	#else
 	/// <summary>
@@ -520,7 +520,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWwindowrefreshfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window);
+	public unsafe delegate void GLFWwindowrefreshfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window);
 
 	#else
 	/// <summary>
@@ -552,7 +552,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWwindowfocusfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window, [NativeName(NativeNameType.Param, "focused")] [NativeName(NativeNameType.Type, "int")] int focused);
+	public unsafe delegate void GLFWwindowfocusfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window, [NativeName(NativeNameType.Param, "focused")] [NativeName(NativeNameType.Type, "int")] int focused);
 
 	#else
 	/// <summary>
@@ -584,7 +584,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWwindowiconifyfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window, [NativeName(NativeNameType.Param, "iconified")] [NativeName(NativeNameType.Type, "int")] int iconified);
+	public unsafe delegate void GLFWwindowiconifyfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window, [NativeName(NativeNameType.Param, "iconified")] [NativeName(NativeNameType.Type, "int")] int iconified);
 
 	#else
 	/// <summary>
@@ -616,7 +616,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWwindowmaximizefun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window, [NativeName(NativeNameType.Param, "maximized")] [NativeName(NativeNameType.Type, "int")] int maximized);
+	public unsafe delegate void GLFWwindowmaximizefun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window, [NativeName(NativeNameType.Param, "maximized")] [NativeName(NativeNameType.Type, "int")] int maximized);
 
 	#else
 	/// <summary>
@@ -648,7 +648,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWframebuffersizefun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window, [NativeName(NativeNameType.Param, "width")] [NativeName(NativeNameType.Type, "int")] int width, [NativeName(NativeNameType.Param, "height")] [NativeName(NativeNameType.Type, "int")] int height);
+	public unsafe delegate void GLFWframebuffersizefun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window, [NativeName(NativeNameType.Param, "width")] [NativeName(NativeNameType.Type, "int")] int width, [NativeName(NativeNameType.Param, "height")] [NativeName(NativeNameType.Type, "int")] int height);
 
 	#else
 	/// <summary>
@@ -680,7 +680,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWwindowcontentscalefun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window, [NativeName(NativeNameType.Param, "xscale")] [NativeName(NativeNameType.Type, "float")] float xscale, [NativeName(NativeNameType.Param, "yscale")] [NativeName(NativeNameType.Type, "float")] float yscale);
+	public unsafe delegate void GLFWwindowcontentscalefun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window, [NativeName(NativeNameType.Param, "xscale")] [NativeName(NativeNameType.Type, "float")] float xscale, [NativeName(NativeNameType.Param, "yscale")] [NativeName(NativeNameType.Type, "float")] float yscale);
 
 	#else
 	/// <summary>
@@ -712,7 +712,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWmousebuttonfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window, [NativeName(NativeNameType.Param, "button")] [NativeName(NativeNameType.Type, "int")] int button, [NativeName(NativeNameType.Param, "action")] [NativeName(NativeNameType.Type, "int")] int action, [NativeName(NativeNameType.Param, "mods")] [NativeName(NativeNameType.Type, "int")] int mods);
+	public unsafe delegate void GLFWmousebuttonfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window, [NativeName(NativeNameType.Param, "button")] [NativeName(NativeNameType.Type, "int")] int button, [NativeName(NativeNameType.Param, "action")] [NativeName(NativeNameType.Type, "int")] int action, [NativeName(NativeNameType.Param, "mods")] [NativeName(NativeNameType.Type, "int")] int mods);
 
 	#else
 	/// <summary>
@@ -744,7 +744,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWcursorposfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window, [NativeName(NativeNameType.Param, "xpos")] [NativeName(NativeNameType.Type, "double")] double xpos, [NativeName(NativeNameType.Param, "ypos")] [NativeName(NativeNameType.Type, "double")] double ypos);
+	public unsafe delegate void GLFWcursorposfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window, [NativeName(NativeNameType.Param, "xpos")] [NativeName(NativeNameType.Type, "double")] double xpos, [NativeName(NativeNameType.Param, "ypos")] [NativeName(NativeNameType.Type, "double")] double ypos);
 
 	#else
 	/// <summary>
@@ -776,7 +776,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWcursorenterfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window, [NativeName(NativeNameType.Param, "entered")] [NativeName(NativeNameType.Type, "int")] int entered);
+	public unsafe delegate void GLFWcursorenterfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window, [NativeName(NativeNameType.Param, "entered")] [NativeName(NativeNameType.Type, "int")] int entered);
 
 	#else
 	/// <summary>
@@ -808,7 +808,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWscrollfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window, [NativeName(NativeNameType.Param, "xoffset")] [NativeName(NativeNameType.Type, "double")] double xoffset, [NativeName(NativeNameType.Param, "yoffset")] [NativeName(NativeNameType.Type, "double")] double yoffset);
+	public unsafe delegate void GLFWscrollfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window, [NativeName(NativeNameType.Param, "xoffset")] [NativeName(NativeNameType.Type, "double")] double xoffset, [NativeName(NativeNameType.Param, "yoffset")] [NativeName(NativeNameType.Type, "double")] double yoffset);
 
 	#else
 	/// <summary>
@@ -840,7 +840,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWkeyfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window, [NativeName(NativeNameType.Param, "key")] [NativeName(NativeNameType.Type, "int")] int key, [NativeName(NativeNameType.Param, "scancode")] [NativeName(NativeNameType.Type, "int")] int scancode, [NativeName(NativeNameType.Param, "action")] [NativeName(NativeNameType.Type, "int")] int action, [NativeName(NativeNameType.Param, "mods")] [NativeName(NativeNameType.Type, "int")] int mods);
+	public unsafe delegate void GLFWkeyfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window, [NativeName(NativeNameType.Param, "key")] [NativeName(NativeNameType.Type, "int")] int key, [NativeName(NativeNameType.Param, "scancode")] [NativeName(NativeNameType.Type, "int")] int scancode, [NativeName(NativeNameType.Param, "action")] [NativeName(NativeNameType.Type, "int")] int action, [NativeName(NativeNameType.Param, "mods")] [NativeName(NativeNameType.Type, "int")] int mods);
 
 	#else
 	/// <summary>
@@ -872,7 +872,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWcharfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window, [NativeName(NativeNameType.Param, "codepoint")] [NativeName(NativeNameType.Type, "unsigned int")] uint codepoint);
+	public unsafe delegate void GLFWcharfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window, [NativeName(NativeNameType.Param, "codepoint")] [NativeName(NativeNameType.Type, "unsigned int")] uint codepoint);
 
 	#else
 	/// <summary>
@@ -907,7 +907,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWcharmodsfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window, [NativeName(NativeNameType.Param, "codepoint")] [NativeName(NativeNameType.Type, "unsigned int")] uint codepoint, [NativeName(NativeNameType.Param, "mods")] [NativeName(NativeNameType.Type, "int")] int mods);
+	public unsafe delegate void GLFWcharmodsfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window, [NativeName(NativeNameType.Param, "codepoint")] [NativeName(NativeNameType.Type, "unsigned int")] uint codepoint, [NativeName(NativeNameType.Param, "mods")] [NativeName(NativeNameType.Type, "int")] int mods);
 
 	#else
 	/// <summary>
@@ -945,7 +945,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWdropfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] GLFWwindow* window, [NativeName(NativeNameType.Param, "path_count")] [NativeName(NativeNameType.Type, "int")] int pathCount, [NativeName(NativeNameType.Param, "paths")] [NativeName(NativeNameType.Type, "char const *[-1]")] byte** paths);
+	public unsafe delegate void GLFWdropfun([NativeName(NativeNameType.Param, "window")] [NativeName(NativeNameType.Type, "GLFWwindow *")] Window* window, [NativeName(NativeNameType.Param, "path_count")] [NativeName(NativeNameType.Type, "int")] int pathCount, [NativeName(NativeNameType.Param, "paths")] [NativeName(NativeNameType.Type, "char const *[-1]")] byte** paths);
 
 	#else
 	/// <summary>
@@ -980,7 +980,7 @@ namespace Hexa.NET.GLFW
 	/// <br/>
 	/// </summary>
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-	public unsafe delegate void GLFWmonitorfun([NativeName(NativeNameType.Param, "monitor")] [NativeName(NativeNameType.Type, "GLFWmonitor *")] GLFWmonitor* monitor, [NativeName(NativeNameType.Param, "event")] [NativeName(NativeNameType.Type, "int")] int evnt);
+	public unsafe delegate void GLFWmonitorfun([NativeName(NativeNameType.Param, "monitor")] [NativeName(NativeNameType.Type, "GLFWmonitor *")] Monitor* monitor, [NativeName(NativeNameType.Param, "event")] [NativeName(NativeNameType.Type, "int")] int evnt);
 
 	#else
 	/// <summary>

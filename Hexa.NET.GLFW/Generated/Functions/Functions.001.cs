@@ -13,7 +13,7 @@ using HexaGen.Runtime;
 
 namespace Hexa.NET.GLFW
 {
-    public unsafe partial class GLFW
+    public unsafe partial class Glfw
     {
         /// <summary>
         /// <br/>
@@ -94,7 +94,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr CreateWindow(int width, int height, string title, ref GLFWmonitor monitor, GLFWwindowPtr share)
+        public static WindowPtr CreateWindow(int width, int height, string title, ref Monitor monitor, WindowPtr share)
         {
             byte* pStr0 = null;
             int pStrSize0 = 0;
@@ -115,9 +115,9 @@ namespace Hexa.NET.GLFW
                 pStr0[pStrOffset0] = 0;
             }
 
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                GLFWwindowPtr ret = CreateWindowNative(width, height, pStr0, (GLFWmonitor*)pmonitor, (GLFWwindow*)share);
+                WindowPtr ret = CreateWindowNative(width, height, pStr0, (Monitor*)pmonitor, (Window*)share);
                 if (pStrSize0 >= Utils.MaxStackallocSize)
                 {
                     Utils.Free(pStr0);
@@ -206,11 +206,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr CreateWindow(int width, int height, byte* title, GLFWmonitorPtr monitor, ref GLFWwindow share)
+        public static WindowPtr CreateWindow(int width, int height, byte* title, MonitorPtr monitor, ref Window share)
         {
-            fixed (GLFWwindow* pshare = &share)
+            fixed (Window* pshare = &share)
             {
-                GLFWwindowPtr ret = CreateWindowNative(width, height, title, (GLFWmonitor*)monitor, (GLFWwindow*)pshare);
+                WindowPtr ret = CreateWindowNative(width, height, title, (Monitor*)monitor, (Window*)pshare);
                 return ret;
             }
         }
@@ -294,13 +294,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr CreateWindow(int width, int height, in byte title, GLFWmonitorPtr monitor, ref GLFWwindow share)
+        public static WindowPtr CreateWindow(int width, int height, in byte title, MonitorPtr monitor, ref Window share)
         {
             fixed (byte* ptitle = &title)
             {
-                fixed (GLFWwindow* pshare = &share)
+                fixed (Window* pshare = &share)
                 {
-                    GLFWwindowPtr ret = CreateWindowNative(width, height, (byte*)ptitle, (GLFWmonitor*)monitor, (GLFWwindow*)pshare);
+                    WindowPtr ret = CreateWindowNative(width, height, (byte*)ptitle, (Monitor*)monitor, (Window*)pshare);
                     return ret;
                 }
             }
@@ -385,13 +385,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr CreateWindow(int width, int height, ReadOnlySpan<byte> title, GLFWmonitorPtr monitor, ref GLFWwindow share)
+        public static WindowPtr CreateWindow(int width, int height, ReadOnlySpan<byte> title, MonitorPtr monitor, ref Window share)
         {
             fixed (byte* ptitle = title)
             {
-                fixed (GLFWwindow* pshare = &share)
+                fixed (Window* pshare = &share)
                 {
-                    GLFWwindowPtr ret = CreateWindowNative(width, height, (byte*)ptitle, (GLFWmonitor*)monitor, (GLFWwindow*)pshare);
+                    WindowPtr ret = CreateWindowNative(width, height, (byte*)ptitle, (Monitor*)monitor, (Window*)pshare);
                     return ret;
                 }
             }
@@ -476,7 +476,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr CreateWindow(int width, int height, string title, GLFWmonitorPtr monitor, ref GLFWwindow share)
+        public static WindowPtr CreateWindow(int width, int height, string title, MonitorPtr monitor, ref Window share)
         {
             byte* pStr0 = null;
             int pStrSize0 = 0;
@@ -497,9 +497,9 @@ namespace Hexa.NET.GLFW
                 pStr0[pStrOffset0] = 0;
             }
 
-            fixed (GLFWwindow* pshare = &share)
+            fixed (Window* pshare = &share)
             {
-                GLFWwindowPtr ret = CreateWindowNative(width, height, pStr0, (GLFWmonitor*)monitor, (GLFWwindow*)pshare);
+                WindowPtr ret = CreateWindowNative(width, height, pStr0, (Monitor*)monitor, (Window*)pshare);
                 if (pStrSize0 >= Utils.MaxStackallocSize)
                 {
                     Utils.Free(pStr0);
@@ -588,13 +588,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr CreateWindow(int width, int height, byte* title, ref GLFWmonitor monitor, ref GLFWwindow share)
+        public static WindowPtr CreateWindow(int width, int height, byte* title, ref Monitor monitor, ref Window share)
         {
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                fixed (GLFWwindow* pshare = &share)
+                fixed (Window* pshare = &share)
                 {
-                    GLFWwindowPtr ret = CreateWindowNative(width, height, title, (GLFWmonitor*)pmonitor, (GLFWwindow*)pshare);
+                    WindowPtr ret = CreateWindowNative(width, height, title, (Monitor*)pmonitor, (Window*)pshare);
                     return ret;
                 }
             }
@@ -679,15 +679,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr CreateWindow(int width, int height, in byte title, ref GLFWmonitor monitor, ref GLFWwindow share)
+        public static WindowPtr CreateWindow(int width, int height, in byte title, ref Monitor monitor, ref Window share)
         {
             fixed (byte* ptitle = &title)
             {
-                fixed (GLFWmonitor* pmonitor = &monitor)
+                fixed (Monitor* pmonitor = &monitor)
                 {
-                    fixed (GLFWwindow* pshare = &share)
+                    fixed (Window* pshare = &share)
                     {
-                        GLFWwindowPtr ret = CreateWindowNative(width, height, (byte*)ptitle, (GLFWmonitor*)pmonitor, (GLFWwindow*)pshare);
+                        WindowPtr ret = CreateWindowNative(width, height, (byte*)ptitle, (Monitor*)pmonitor, (Window*)pshare);
                         return ret;
                     }
                 }
@@ -773,15 +773,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr CreateWindow(int width, int height, ReadOnlySpan<byte> title, ref GLFWmonitor monitor, ref GLFWwindow share)
+        public static WindowPtr CreateWindow(int width, int height, ReadOnlySpan<byte> title, ref Monitor monitor, ref Window share)
         {
             fixed (byte* ptitle = title)
             {
-                fixed (GLFWmonitor* pmonitor = &monitor)
+                fixed (Monitor* pmonitor = &monitor)
                 {
-                    fixed (GLFWwindow* pshare = &share)
+                    fixed (Window* pshare = &share)
                     {
-                        GLFWwindowPtr ret = CreateWindowNative(width, height, (byte*)ptitle, (GLFWmonitor*)pmonitor, (GLFWwindow*)pshare);
+                        WindowPtr ret = CreateWindowNative(width, height, (byte*)ptitle, (Monitor*)pmonitor, (Window*)pshare);
                         return ret;
                     }
                 }
@@ -867,7 +867,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWwindowPtr CreateWindow(int width, int height, string title, ref GLFWmonitor monitor, ref GLFWwindow share)
+        public static WindowPtr CreateWindow(int width, int height, string title, ref Monitor monitor, ref Window share)
         {
             byte* pStr0 = null;
             int pStrSize0 = 0;
@@ -888,11 +888,11 @@ namespace Hexa.NET.GLFW
                 pStr0[pStrOffset0] = 0;
             }
 
-            fixed (GLFWmonitor* pmonitor = &monitor)
+            fixed (Monitor* pmonitor = &monitor)
             {
-                fixed (GLFWwindow* pshare = &share)
+                fixed (Window* pshare = &share)
                 {
-                    GLFWwindowPtr ret = CreateWindowNative(width, height, pStr0, (GLFWmonitor*)pmonitor, (GLFWwindow*)pshare);
+                    WindowPtr ret = CreateWindowNative(width, height, pStr0, (Monitor*)pmonitor, (Window*)pshare);
                     if (pStrSize0 >= Utils.MaxStackallocSize)
                     {
                         Utils.Free(pStr0);
@@ -926,7 +926,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwDestroyWindow")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void DestroyWindowNative(GLFWwindow* window);
+        internal static partial void DestroyWindowNative(Window* window);
         /// <summary>
         /// <br/>
         /// This function destroys the specified window and its context.  On calling<br/>
@@ -947,9 +947,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void DestroyWindow(GLFWwindowPtr window)
+        public static void DestroyWindow(WindowPtr window)
         {
-            DestroyWindowNative((GLFWwindow*)window);
+            DestroyWindowNative((Window*)window);
         }
 
         /// <summary>
@@ -972,11 +972,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void DestroyWindow(ref GLFWwindow window)
+        public static void DestroyWindow(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                DestroyWindowNative((GLFWwindow*)pwindow);
+                DestroyWindowNative((Window*)pwindow);
             }
         }
 
@@ -997,7 +997,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwWindowShouldClose")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial int WindowShouldCloseNative(GLFWwindow* window);
+        internal static partial int WindowShouldCloseNative(Window* window);
         /// <summary>
         /// <br/>
         /// This function returns the value of the close flag of the specified window.<br/>
@@ -1012,9 +1012,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int WindowShouldClose(GLFWwindowPtr window)
+        public static int WindowShouldClose(WindowPtr window)
         {
-            int ret = WindowShouldCloseNative((GLFWwindow*)window);
+            int ret = WindowShouldCloseNative((Window*)window);
             return ret;
         }
 
@@ -1032,11 +1032,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static int WindowShouldClose(ref GLFWwindow window)
+        public static int WindowShouldClose(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                int ret = WindowShouldCloseNative((GLFWwindow*)pwindow);
+                int ret = WindowShouldCloseNative((Window*)pwindow);
                 return ret;
             }
         }
@@ -1060,7 +1060,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowShouldClose")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void SetWindowShouldCloseNative(GLFWwindow* window, int value);
+        internal static partial void SetWindowShouldCloseNative(Window* window, int value);
         /// <summary>
         /// <br/>
         /// This function sets the value of the close flag of the specified window.<br/>
@@ -1077,9 +1077,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowShouldClose(GLFWwindowPtr window, int value)
+        public static void SetWindowShouldClose(WindowPtr window, int value)
         {
-            SetWindowShouldCloseNative((GLFWwindow*)window, value);
+            SetWindowShouldCloseNative((Window*)window, value);
         }
 
         /// <summary>
@@ -1098,11 +1098,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowShouldClose(ref GLFWwindow window, int value)
+        public static void SetWindowShouldClose(ref Window window, int value)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SetWindowShouldCloseNative((GLFWwindow*)pwindow, value);
+                SetWindowShouldCloseNative((Window*)pwindow, value);
             }
         }
 
@@ -1130,7 +1130,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwGetWindowTitle")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial byte* GetWindowTitleNative(GLFWwindow* window);
+        internal static partial byte* GetWindowTitleNative(Window* window);
         /// <summary>
         /// <br/>
         /// This function returns the window title, encoded as UTF-8, of the specified<br/>
@@ -1153,9 +1153,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static byte* GetWindowTitle(GLFWwindowPtr window)
+        public static byte* GetWindowTitle(WindowPtr window)
         {
-            byte* ret = GetWindowTitleNative((GLFWwindow*)window);
+            byte* ret = GetWindowTitleNative((Window*)window);
             return ret;
         }
 
@@ -1181,9 +1181,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static string GetWindowTitleS(GLFWwindowPtr window)
+        public static string GetWindowTitleS(WindowPtr window)
         {
-            string ret = Utils.DecodeStringUTF8(GetWindowTitleNative((GLFWwindow*)window));
+            string ret = Utils.DecodeStringUTF8(GetWindowTitleNative((Window*)window));
             return ret;
         }
 
@@ -1209,11 +1209,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static byte* GetWindowTitle(ref GLFWwindow window)
+        public static byte* GetWindowTitle(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                byte* ret = GetWindowTitleNative((GLFWwindow*)pwindow);
+                byte* ret = GetWindowTitleNative((Window*)pwindow);
                 return ret;
             }
         }
@@ -1240,11 +1240,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static string GetWindowTitleS(ref GLFWwindow window)
+        public static string GetWindowTitleS(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                string ret = Utils.DecodeStringUTF8(GetWindowTitleNative((GLFWwindow*)pwindow));
+                string ret = Utils.DecodeStringUTF8(GetWindowTitleNative((Window*)pwindow));
                 return ret;
             }
         }
@@ -1267,7 +1267,7 @@ namespace Hexa.NET.GLFW
         /// </summary>
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowTitle")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        internal static partial void SetWindowTitleNative(GLFWwindow* window, byte* title);
+        internal static partial void SetWindowTitleNative(Window* window, byte* title);
         /// <summary>
         /// <br/>
         /// This function sets the window title, encoded as UTF-8, of the specified<br/>
@@ -1284,9 +1284,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowTitle(GLFWwindowPtr window, byte* title)
+        public static void SetWindowTitle(WindowPtr window, byte* title)
         {
-            SetWindowTitleNative((GLFWwindow*)window, title);
+            SetWindowTitleNative((Window*)window, title);
         }
 
         /// <summary>
@@ -1305,11 +1305,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowTitle(ref GLFWwindow window, byte* title)
+        public static void SetWindowTitle(ref Window window, byte* title)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SetWindowTitleNative((GLFWwindow*)pwindow, title);
+                SetWindowTitleNative((Window*)pwindow, title);
             }
         }
 
@@ -1329,11 +1329,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowTitle(GLFWwindowPtr window, in byte title)
+        public static void SetWindowTitle(WindowPtr window, in byte title)
         {
             fixed (byte* ptitle = &title)
             {
-                SetWindowTitleNative((GLFWwindow*)window, (byte*)ptitle);
+                SetWindowTitleNative((Window*)window, (byte*)ptitle);
             }
         }
 
@@ -1353,11 +1353,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowTitle(GLFWwindowPtr window, ReadOnlySpan<byte> title)
+        public static void SetWindowTitle(WindowPtr window, ReadOnlySpan<byte> title)
         {
             fixed (byte* ptitle = title)
             {
-                SetWindowTitleNative((GLFWwindow*)window, (byte*)ptitle);
+                SetWindowTitleNative((Window*)window, (byte*)ptitle);
             }
         }
 
@@ -1377,7 +1377,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowTitle(GLFWwindowPtr window, string title)
+        public static void SetWindowTitle(WindowPtr window, string title)
         {
             byte* pStr0 = null;
             int pStrSize0 = 0;
@@ -1398,7 +1398,7 @@ namespace Hexa.NET.GLFW
                 pStr0[pStrOffset0] = 0;
             }
 
-            SetWindowTitleNative((GLFWwindow*)window, pStr0);
+            SetWindowTitleNative((Window*)window, pStr0);
             if (pStrSize0 >= Utils.MaxStackallocSize)
             {
                 Utils.Free(pStr0);
@@ -1421,13 +1421,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowTitle(ref GLFWwindow window, in byte title)
+        public static void SetWindowTitle(ref Window window, in byte title)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (byte* ptitle = &title)
                 {
-                    SetWindowTitleNative((GLFWwindow*)pwindow, (byte*)ptitle);
+                    SetWindowTitleNative((Window*)pwindow, (byte*)ptitle);
                 }
             }
         }
@@ -1448,13 +1448,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowTitle(ref GLFWwindow window, ReadOnlySpan<byte> title)
+        public static void SetWindowTitle(ref Window window, ReadOnlySpan<byte> title)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (byte* ptitle = title)
                 {
-                    SetWindowTitleNative((GLFWwindow*)pwindow, (byte*)ptitle);
+                    SetWindowTitleNative((Window*)pwindow, (byte*)ptitle);
                 }
             }
         }
@@ -1475,9 +1475,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowTitle(ref GLFWwindow window, string title)
+        public static void SetWindowTitle(ref Window window, string title)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 byte* pStr0 = null;
                 int pStrSize0 = 0;
@@ -1498,7 +1498,7 @@ namespace Hexa.NET.GLFW
                     pStr0[pStrOffset0] = 0;
                 }
 
-                SetWindowTitleNative((GLFWwindow*)pwindow, pStr0);
+                SetWindowTitleNative((Window*)pwindow, pStr0);
                 if (pStrSize0 >= Utils.MaxStackallocSize)
                 {
                     Utils.Free(pStr0);
@@ -1541,7 +1541,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowIcon")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void SetWindowIconNative(GLFWwindow* window, int count, GLFWimage* images);
+        internal static partial void SetWindowIconNative(Window* window, int count, Image* images);
         /// <summary>
         /// <br/>
         /// This function sets the icon of the specified window.  If passed an array of<br/>
@@ -1574,9 +1574,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowIcon(GLFWwindowPtr window, int count, GLFWimagePtr images)
+        public static void SetWindowIcon(WindowPtr window, int count, ImagePtr images)
         {
-            SetWindowIconNative((GLFWwindow*)window, count, (GLFWimage*)images);
+            SetWindowIconNative((Window*)window, count, (Image*)images);
         }
 
         /// <summary>
@@ -1611,11 +1611,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowIcon(ref GLFWwindow window, int count, GLFWimagePtr images)
+        public static void SetWindowIcon(ref Window window, int count, ImagePtr images)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SetWindowIconNative((GLFWwindow*)pwindow, count, (GLFWimage*)images);
+                SetWindowIconNative((Window*)pwindow, count, (Image*)images);
             }
         }
 
@@ -1651,11 +1651,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowIcon(GLFWwindowPtr window, int count, in GLFWimage images)
+        public static void SetWindowIcon(WindowPtr window, int count, in Image images)
         {
-            fixed (GLFWimage* pimages = &images)
+            fixed (Image* pimages = &images)
             {
-                SetWindowIconNative((GLFWwindow*)window, count, (GLFWimage*)pimages);
+                SetWindowIconNative((Window*)window, count, (Image*)pimages);
             }
         }
 
@@ -1691,13 +1691,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowIcon(ref GLFWwindow window, int count, in GLFWimage images)
+        public static void SetWindowIcon(ref Window window, int count, in Image images)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                fixed (GLFWimage* pimages = &images)
+                fixed (Image* pimages = &images)
                 {
-                    SetWindowIconNative((GLFWwindow*)pwindow, count, (GLFWimage*)pimages);
+                    SetWindowIconNative((Window*)pwindow, count, (Image*)pimages);
                 }
             }
         }
@@ -1725,7 +1725,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetWindowPos")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void GetWindowPosNative(GLFWwindow* window, int* xpos, int* ypos);
+        internal static partial void GetWindowPosNative(Window* window, int* xpos, int* ypos);
         /// <summary>
         /// <br/>
         /// This function retrieves the position, in screen coordinates, of the<br/>
@@ -1746,9 +1746,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowPos(GLFWwindowPtr window, int* xpos, int* ypos)
+        public static void GetWindowPos(WindowPtr window, int* xpos, int* ypos)
         {
-            GetWindowPosNative((GLFWwindow*)window, xpos, ypos);
+            GetWindowPosNative((Window*)window, xpos, ypos);
         }
 
         /// <summary>
@@ -1771,11 +1771,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowPos(ref GLFWwindow window, int* xpos, int* ypos)
+        public static void GetWindowPos(ref Window window, int* xpos, int* ypos)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                GetWindowPosNative((GLFWwindow*)pwindow, xpos, ypos);
+                GetWindowPosNative((Window*)pwindow, xpos, ypos);
             }
         }
 
@@ -1799,11 +1799,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowPos(GLFWwindowPtr window, ref int xpos, int* ypos)
+        public static void GetWindowPos(WindowPtr window, ref int xpos, int* ypos)
         {
             fixed (int* pxpos = &xpos)
             {
-                GetWindowPosNative((GLFWwindow*)window, (int*)pxpos, ypos);
+                GetWindowPosNative((Window*)window, (int*)pxpos, ypos);
             }
         }
 
@@ -1827,13 +1827,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowPos(ref GLFWwindow window, ref int xpos, int* ypos)
+        public static void GetWindowPos(ref Window window, ref int xpos, int* ypos)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pxpos = &xpos)
                 {
-                    GetWindowPosNative((GLFWwindow*)pwindow, (int*)pxpos, ypos);
+                    GetWindowPosNative((Window*)pwindow, (int*)pxpos, ypos);
                 }
             }
         }
@@ -1858,11 +1858,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowPos(GLFWwindowPtr window, int* xpos, ref int ypos)
+        public static void GetWindowPos(WindowPtr window, int* xpos, ref int ypos)
         {
             fixed (int* pypos = &ypos)
             {
-                GetWindowPosNative((GLFWwindow*)window, xpos, (int*)pypos);
+                GetWindowPosNative((Window*)window, xpos, (int*)pypos);
             }
         }
 
@@ -1886,13 +1886,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowPos(ref GLFWwindow window, int* xpos, ref int ypos)
+        public static void GetWindowPos(ref Window window, int* xpos, ref int ypos)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pypos = &ypos)
                 {
-                    GetWindowPosNative((GLFWwindow*)pwindow, xpos, (int*)pypos);
+                    GetWindowPosNative((Window*)pwindow, xpos, (int*)pypos);
                 }
             }
         }
@@ -1917,13 +1917,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowPos(GLFWwindowPtr window, ref int xpos, ref int ypos)
+        public static void GetWindowPos(WindowPtr window, ref int xpos, ref int ypos)
         {
             fixed (int* pxpos = &xpos)
             {
                 fixed (int* pypos = &ypos)
                 {
-                    GetWindowPosNative((GLFWwindow*)window, (int*)pxpos, (int*)pypos);
+                    GetWindowPosNative((Window*)window, (int*)pxpos, (int*)pypos);
                 }
             }
         }
@@ -1948,15 +1948,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowPos(ref GLFWwindow window, ref int xpos, ref int ypos)
+        public static void GetWindowPos(ref Window window, ref int xpos, ref int ypos)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pxpos = &xpos)
                 {
                     fixed (int* pypos = &ypos)
                     {
-                        GetWindowPosNative((GLFWwindow*)pwindow, (int*)pxpos, (int*)pypos);
+                        GetWindowPosNative((Window*)pwindow, (int*)pxpos, (int*)pypos);
                     }
                 }
             }
@@ -1988,7 +1988,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowPos")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void SetWindowPosNative(GLFWwindow* window, int xpos, int ypos);
+        internal static partial void SetWindowPosNative(Window* window, int xpos, int ypos);
         /// <summary>
         /// <br/>
         /// This function sets the position, in screen coordinates, of the upper-left<br/>
@@ -2012,9 +2012,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowPos(GLFWwindowPtr window, int xpos, int ypos)
+        public static void SetWindowPos(WindowPtr window, int xpos, int ypos)
         {
-            SetWindowPosNative((GLFWwindow*)window, xpos, ypos);
+            SetWindowPosNative((Window*)window, xpos, ypos);
         }
 
         /// <summary>
@@ -2040,11 +2040,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowPos(ref GLFWwindow window, int xpos, int ypos)
+        public static void SetWindowPos(ref Window window, int xpos, int ypos)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SetWindowPosNative((GLFWwindow*)pwindow, xpos, ypos);
+                SetWindowPosNative((Window*)pwindow, xpos, ypos);
             }
         }
 
@@ -2069,7 +2069,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetWindowSize")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void GetWindowSizeNative(GLFWwindow* window, int* width, int* height);
+        internal static partial void GetWindowSizeNative(Window* window, int* width, int* height);
         /// <summary>
         /// <br/>
         /// This function retrieves the size, in screen coordinates, of the content area<br/>
@@ -2088,9 +2088,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowSize(GLFWwindowPtr window, int* width, int* height)
+        public static void GetWindowSize(WindowPtr window, int* width, int* height)
         {
-            GetWindowSizeNative((GLFWwindow*)window, width, height);
+            GetWindowSizeNative((Window*)window, width, height);
         }
 
         /// <summary>
@@ -2111,11 +2111,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowSize(ref GLFWwindow window, int* width, int* height)
+        public static void GetWindowSize(ref Window window, int* width, int* height)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                GetWindowSizeNative((GLFWwindow*)pwindow, width, height);
+                GetWindowSizeNative((Window*)pwindow, width, height);
             }
         }
 
@@ -2137,11 +2137,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowSize(GLFWwindowPtr window, ref int width, int* height)
+        public static void GetWindowSize(WindowPtr window, ref int width, int* height)
         {
             fixed (int* pwidth = &width)
             {
-                GetWindowSizeNative((GLFWwindow*)window, (int*)pwidth, height);
+                GetWindowSizeNative((Window*)window, (int*)pwidth, height);
             }
         }
 
@@ -2163,13 +2163,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowSize(ref GLFWwindow window, ref int width, int* height)
+        public static void GetWindowSize(ref Window window, ref int width, int* height)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
-                    GetWindowSizeNative((GLFWwindow*)pwindow, (int*)pwidth, height);
+                    GetWindowSizeNative((Window*)pwindow, (int*)pwidth, height);
                 }
             }
         }
@@ -2192,11 +2192,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowSize(GLFWwindowPtr window, int* width, ref int height)
+        public static void GetWindowSize(WindowPtr window, int* width, ref int height)
         {
             fixed (int* pheight = &height)
             {
-                GetWindowSizeNative((GLFWwindow*)window, width, (int*)pheight);
+                GetWindowSizeNative((Window*)window, width, (int*)pheight);
             }
         }
 
@@ -2218,13 +2218,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowSize(ref GLFWwindow window, int* width, ref int height)
+        public static void GetWindowSize(ref Window window, int* width, ref int height)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pheight = &height)
                 {
-                    GetWindowSizeNative((GLFWwindow*)pwindow, width, (int*)pheight);
+                    GetWindowSizeNative((Window*)pwindow, width, (int*)pheight);
                 }
             }
         }
@@ -2247,13 +2247,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowSize(GLFWwindowPtr window, ref int width, ref int height)
+        public static void GetWindowSize(WindowPtr window, ref int width, ref int height)
         {
             fixed (int* pwidth = &width)
             {
                 fixed (int* pheight = &height)
                 {
-                    GetWindowSizeNative((GLFWwindow*)window, (int*)pwidth, (int*)pheight);
+                    GetWindowSizeNative((Window*)window, (int*)pwidth, (int*)pheight);
                 }
             }
         }
@@ -2276,15 +2276,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowSize(ref GLFWwindow window, ref int width, ref int height)
+        public static void GetWindowSize(ref Window window, ref int width, ref int height)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
                     fixed (int* pheight = &height)
                     {
-                        GetWindowSizeNative((GLFWwindow*)pwindow, (int*)pwidth, (int*)pheight);
+                        GetWindowSizeNative((Window*)pwindow, (int*)pwidth, (int*)pheight);
                     }
                 }
             }
@@ -2317,7 +2317,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowSizeLimits")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void SetWindowSizeLimitsNative(GLFWwindow* window, int minwidth, int minheight, int maxwidth, int maxheight);
+        internal static partial void SetWindowSizeLimitsNative(Window* window, int minwidth, int minheight, int maxwidth, int maxheight);
         /// <summary>
         /// <br/>
         /// This function sets the size limits of the content area of the specified<br/>
@@ -2342,9 +2342,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowSizeLimits(GLFWwindowPtr window, int minwidth, int minheight, int maxwidth, int maxheight)
+        public static void SetWindowSizeLimits(WindowPtr window, int minwidth, int minheight, int maxwidth, int maxheight)
         {
-            SetWindowSizeLimitsNative((GLFWwindow*)window, minwidth, minheight, maxwidth, maxheight);
+            SetWindowSizeLimitsNative((Window*)window, minwidth, minheight, maxwidth, maxheight);
         }
 
         /// <summary>
@@ -2371,11 +2371,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowSizeLimits(ref GLFWwindow window, int minwidth, int minheight, int maxwidth, int maxheight)
+        public static void SetWindowSizeLimits(ref Window window, int minwidth, int minheight, int maxwidth, int maxheight)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SetWindowSizeLimitsNative((GLFWwindow*)pwindow, minwidth, minheight, maxwidth, maxheight);
+                SetWindowSizeLimitsNative((Window*)pwindow, minwidth, minheight, maxwidth, maxheight);
             }
         }
 
@@ -2409,7 +2409,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowAspectRatio")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void SetWindowAspectRatioNative(GLFWwindow* window, int numer, int denom);
+        internal static partial void SetWindowAspectRatioNative(Window* window, int numer, int denom);
         /// <summary>
         /// <br/>
         /// This function sets the required aspect ratio of the content area of the<br/>
@@ -2437,9 +2437,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowAspectRatio(GLFWwindowPtr window, int numer, int denom)
+        public static void SetWindowAspectRatio(WindowPtr window, int numer, int denom)
         {
-            SetWindowAspectRatioNative((GLFWwindow*)window, numer, denom);
+            SetWindowAspectRatioNative((Window*)window, numer, denom);
         }
 
         /// <summary>
@@ -2469,11 +2469,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowAspectRatio(ref GLFWwindow window, int numer, int denom)
+        public static void SetWindowAspectRatio(ref Window window, int numer, int denom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SetWindowAspectRatioNative((GLFWwindow*)pwindow, numer, denom);
+                SetWindowAspectRatioNative((Window*)pwindow, numer, denom);
             }
         }
 
@@ -2503,7 +2503,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowSize")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void SetWindowSizeNative(GLFWwindow* window, int width, int height);
+        internal static partial void SetWindowSizeNative(Window* window, int width, int height);
         /// <summary>
         /// <br/>
         /// This function sets the size, in screen coordinates, of the content area of<br/>
@@ -2527,9 +2527,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowSize(GLFWwindowPtr window, int width, int height)
+        public static void SetWindowSize(WindowPtr window, int width, int height)
         {
-            SetWindowSizeNative((GLFWwindow*)window, width, height);
+            SetWindowSizeNative((Window*)window, width, height);
         }
 
         /// <summary>
@@ -2555,11 +2555,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowSize(ref GLFWwindow window, int width, int height)
+        public static void SetWindowSize(ref Window window, int width, int height)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SetWindowSizeNative((GLFWwindow*)pwindow, width, height);
+                SetWindowSizeNative((Window*)pwindow, width, height);
             }
         }
 
@@ -2584,7 +2584,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetFramebufferSize")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void GetFramebufferSizeNative(GLFWwindow* window, int* width, int* height);
+        internal static partial void GetFramebufferSizeNative(Window* window, int* width, int* height);
         /// <summary>
         /// <br/>
         /// This function retrieves the size, in pixels, of the framebuffer of the<br/>
@@ -2603,9 +2603,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetFramebufferSize(GLFWwindowPtr window, int* width, int* height)
+        public static void GetFramebufferSize(WindowPtr window, int* width, int* height)
         {
-            GetFramebufferSizeNative((GLFWwindow*)window, width, height);
+            GetFramebufferSizeNative((Window*)window, width, height);
         }
 
         /// <summary>
@@ -2626,11 +2626,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetFramebufferSize(ref GLFWwindow window, int* width, int* height)
+        public static void GetFramebufferSize(ref Window window, int* width, int* height)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                GetFramebufferSizeNative((GLFWwindow*)pwindow, width, height);
+                GetFramebufferSizeNative((Window*)pwindow, width, height);
             }
         }
 
@@ -2652,11 +2652,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetFramebufferSize(GLFWwindowPtr window, ref int width, int* height)
+        public static void GetFramebufferSize(WindowPtr window, ref int width, int* height)
         {
             fixed (int* pwidth = &width)
             {
-                GetFramebufferSizeNative((GLFWwindow*)window, (int*)pwidth, height);
+                GetFramebufferSizeNative((Window*)window, (int*)pwidth, height);
             }
         }
 
@@ -2678,13 +2678,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetFramebufferSize(ref GLFWwindow window, ref int width, int* height)
+        public static void GetFramebufferSize(ref Window window, ref int width, int* height)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
-                    GetFramebufferSizeNative((GLFWwindow*)pwindow, (int*)pwidth, height);
+                    GetFramebufferSizeNative((Window*)pwindow, (int*)pwidth, height);
                 }
             }
         }
@@ -2707,11 +2707,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetFramebufferSize(GLFWwindowPtr window, int* width, ref int height)
+        public static void GetFramebufferSize(WindowPtr window, int* width, ref int height)
         {
             fixed (int* pheight = &height)
             {
-                GetFramebufferSizeNative((GLFWwindow*)window, width, (int*)pheight);
+                GetFramebufferSizeNative((Window*)window, width, (int*)pheight);
             }
         }
 
@@ -2733,13 +2733,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetFramebufferSize(ref GLFWwindow window, int* width, ref int height)
+        public static void GetFramebufferSize(ref Window window, int* width, ref int height)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pheight = &height)
                 {
-                    GetFramebufferSizeNative((GLFWwindow*)pwindow, width, (int*)pheight);
+                    GetFramebufferSizeNative((Window*)pwindow, width, (int*)pheight);
                 }
             }
         }
@@ -2762,13 +2762,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetFramebufferSize(GLFWwindowPtr window, ref int width, ref int height)
+        public static void GetFramebufferSize(WindowPtr window, ref int width, ref int height)
         {
             fixed (int* pwidth = &width)
             {
                 fixed (int* pheight = &height)
                 {
-                    GetFramebufferSizeNative((GLFWwindow*)window, (int*)pwidth, (int*)pheight);
+                    GetFramebufferSizeNative((Window*)window, (int*)pwidth, (int*)pheight);
                 }
             }
         }
@@ -2791,15 +2791,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetFramebufferSize(ref GLFWwindow window, ref int width, ref int height)
+        public static void GetFramebufferSize(ref Window window, ref int width, ref int height)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pwidth = &width)
                 {
                     fixed (int* pheight = &height)
                     {
-                        GetFramebufferSizeNative((GLFWwindow*)pwindow, (int*)pwidth, (int*)pheight);
+                        GetFramebufferSizeNative((Window*)pwindow, (int*)pwidth, (int*)pheight);
                     }
                 }
             }
@@ -2831,7 +2831,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetWindowFrameSize")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void GetWindowFrameSizeNative(GLFWwindow* window, int* left, int* top, int* right, int* bottom);
+        internal static partial void GetWindowFrameSizeNative(Window* window, int* left, int* top, int* right, int* bottom);
         /// <summary>
         /// <br/>
         /// This function retrieves the size, in screen coordinates, of each edge of the<br/>
@@ -2855,9 +2855,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(GLFWwindowPtr window, int* left, int* top, int* right, int* bottom)
+        public static void GetWindowFrameSize(WindowPtr window, int* left, int* top, int* right, int* bottom)
         {
-            GetWindowFrameSizeNative((GLFWwindow*)window, left, top, right, bottom);
+            GetWindowFrameSizeNative((Window*)window, left, top, right, bottom);
         }
 
         /// <summary>
@@ -2883,11 +2883,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(ref GLFWwindow window, int* left, int* top, int* right, int* bottom)
+        public static void GetWindowFrameSize(ref Window window, int* left, int* top, int* right, int* bottom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                GetWindowFrameSizeNative((GLFWwindow*)pwindow, left, top, right, bottom);
+                GetWindowFrameSizeNative((Window*)pwindow, left, top, right, bottom);
             }
         }
 
@@ -2914,11 +2914,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(GLFWwindowPtr window, ref int left, int* top, int* right, int* bottom)
+        public static void GetWindowFrameSize(WindowPtr window, ref int left, int* top, int* right, int* bottom)
         {
             fixed (int* pleft = &left)
             {
-                GetWindowFrameSizeNative((GLFWwindow*)window, (int*)pleft, top, right, bottom);
+                GetWindowFrameSizeNative((Window*)window, (int*)pleft, top, right, bottom);
             }
         }
 
@@ -2945,13 +2945,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(ref GLFWwindow window, ref int left, int* top, int* right, int* bottom)
+        public static void GetWindowFrameSize(ref Window window, ref int left, int* top, int* right, int* bottom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pleft = &left)
                 {
-                    GetWindowFrameSizeNative((GLFWwindow*)pwindow, (int*)pleft, top, right, bottom);
+                    GetWindowFrameSizeNative((Window*)pwindow, (int*)pleft, top, right, bottom);
                 }
             }
         }
@@ -2979,11 +2979,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(GLFWwindowPtr window, int* left, ref int top, int* right, int* bottom)
+        public static void GetWindowFrameSize(WindowPtr window, int* left, ref int top, int* right, int* bottom)
         {
             fixed (int* ptop = &top)
             {
-                GetWindowFrameSizeNative((GLFWwindow*)window, left, (int*)ptop, right, bottom);
+                GetWindowFrameSizeNative((Window*)window, left, (int*)ptop, right, bottom);
             }
         }
 
@@ -3010,13 +3010,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(ref GLFWwindow window, int* left, ref int top, int* right, int* bottom)
+        public static void GetWindowFrameSize(ref Window window, int* left, ref int top, int* right, int* bottom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* ptop = &top)
                 {
-                    GetWindowFrameSizeNative((GLFWwindow*)pwindow, left, (int*)ptop, right, bottom);
+                    GetWindowFrameSizeNative((Window*)pwindow, left, (int*)ptop, right, bottom);
                 }
             }
         }
@@ -3044,13 +3044,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(GLFWwindowPtr window, ref int left, ref int top, int* right, int* bottom)
+        public static void GetWindowFrameSize(WindowPtr window, ref int left, ref int top, int* right, int* bottom)
         {
             fixed (int* pleft = &left)
             {
                 fixed (int* ptop = &top)
                 {
-                    GetWindowFrameSizeNative((GLFWwindow*)window, (int*)pleft, (int*)ptop, right, bottom);
+                    GetWindowFrameSizeNative((Window*)window, (int*)pleft, (int*)ptop, right, bottom);
                 }
             }
         }
@@ -3078,15 +3078,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(ref GLFWwindow window, ref int left, ref int top, int* right, int* bottom)
+        public static void GetWindowFrameSize(ref Window window, ref int left, ref int top, int* right, int* bottom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pleft = &left)
                 {
                     fixed (int* ptop = &top)
                     {
-                        GetWindowFrameSizeNative((GLFWwindow*)pwindow, (int*)pleft, (int*)ptop, right, bottom);
+                        GetWindowFrameSizeNative((Window*)pwindow, (int*)pleft, (int*)ptop, right, bottom);
                     }
                 }
             }
@@ -3115,11 +3115,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(GLFWwindowPtr window, int* left, int* top, ref int right, int* bottom)
+        public static void GetWindowFrameSize(WindowPtr window, int* left, int* top, ref int right, int* bottom)
         {
             fixed (int* pright = &right)
             {
-                GetWindowFrameSizeNative((GLFWwindow*)window, left, top, (int*)pright, bottom);
+                GetWindowFrameSizeNative((Window*)window, left, top, (int*)pright, bottom);
             }
         }
 
@@ -3146,13 +3146,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(ref GLFWwindow window, int* left, int* top, ref int right, int* bottom)
+        public static void GetWindowFrameSize(ref Window window, int* left, int* top, ref int right, int* bottom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pright = &right)
                 {
-                    GetWindowFrameSizeNative((GLFWwindow*)pwindow, left, top, (int*)pright, bottom);
+                    GetWindowFrameSizeNative((Window*)pwindow, left, top, (int*)pright, bottom);
                 }
             }
         }
@@ -3180,13 +3180,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(GLFWwindowPtr window, ref int left, int* top, ref int right, int* bottom)
+        public static void GetWindowFrameSize(WindowPtr window, ref int left, int* top, ref int right, int* bottom)
         {
             fixed (int* pleft = &left)
             {
                 fixed (int* pright = &right)
                 {
-                    GetWindowFrameSizeNative((GLFWwindow*)window, (int*)pleft, top, (int*)pright, bottom);
+                    GetWindowFrameSizeNative((Window*)window, (int*)pleft, top, (int*)pright, bottom);
                 }
             }
         }
@@ -3214,15 +3214,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(ref GLFWwindow window, ref int left, int* top, ref int right, int* bottom)
+        public static void GetWindowFrameSize(ref Window window, ref int left, int* top, ref int right, int* bottom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pleft = &left)
                 {
                     fixed (int* pright = &right)
                     {
-                        GetWindowFrameSizeNative((GLFWwindow*)pwindow, (int*)pleft, top, (int*)pright, bottom);
+                        GetWindowFrameSizeNative((Window*)pwindow, (int*)pleft, top, (int*)pright, bottom);
                     }
                 }
             }
@@ -3251,13 +3251,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(GLFWwindowPtr window, int* left, ref int top, ref int right, int* bottom)
+        public static void GetWindowFrameSize(WindowPtr window, int* left, ref int top, ref int right, int* bottom)
         {
             fixed (int* ptop = &top)
             {
                 fixed (int* pright = &right)
                 {
-                    GetWindowFrameSizeNative((GLFWwindow*)window, left, (int*)ptop, (int*)pright, bottom);
+                    GetWindowFrameSizeNative((Window*)window, left, (int*)ptop, (int*)pright, bottom);
                 }
             }
         }
@@ -3285,15 +3285,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(ref GLFWwindow window, int* left, ref int top, ref int right, int* bottom)
+        public static void GetWindowFrameSize(ref Window window, int* left, ref int top, ref int right, int* bottom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* ptop = &top)
                 {
                     fixed (int* pright = &right)
                     {
-                        GetWindowFrameSizeNative((GLFWwindow*)pwindow, left, (int*)ptop, (int*)pright, bottom);
+                        GetWindowFrameSizeNative((Window*)pwindow, left, (int*)ptop, (int*)pright, bottom);
                     }
                 }
             }
@@ -3322,7 +3322,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(GLFWwindowPtr window, ref int left, ref int top, ref int right, int* bottom)
+        public static void GetWindowFrameSize(WindowPtr window, ref int left, ref int top, ref int right, int* bottom)
         {
             fixed (int* pleft = &left)
             {
@@ -3330,7 +3330,7 @@ namespace Hexa.NET.GLFW
                 {
                     fixed (int* pright = &right)
                     {
-                        GetWindowFrameSizeNative((GLFWwindow*)window, (int*)pleft, (int*)ptop, (int*)pright, bottom);
+                        GetWindowFrameSizeNative((Window*)window, (int*)pleft, (int*)ptop, (int*)pright, bottom);
                     }
                 }
             }
@@ -3359,9 +3359,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(ref GLFWwindow window, ref int left, ref int top, ref int right, int* bottom)
+        public static void GetWindowFrameSize(ref Window window, ref int left, ref int top, ref int right, int* bottom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pleft = &left)
                 {
@@ -3369,7 +3369,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (int* pright = &right)
                         {
-                            GetWindowFrameSizeNative((GLFWwindow*)pwindow, (int*)pleft, (int*)ptop, (int*)pright, bottom);
+                            GetWindowFrameSizeNative((Window*)pwindow, (int*)pleft, (int*)ptop, (int*)pright, bottom);
                         }
                     }
                 }
@@ -3399,11 +3399,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(GLFWwindowPtr window, int* left, int* top, int* right, ref int bottom)
+        public static void GetWindowFrameSize(WindowPtr window, int* left, int* top, int* right, ref int bottom)
         {
             fixed (int* pbottom = &bottom)
             {
-                GetWindowFrameSizeNative((GLFWwindow*)window, left, top, right, (int*)pbottom);
+                GetWindowFrameSizeNative((Window*)window, left, top, right, (int*)pbottom);
             }
         }
 
@@ -3430,13 +3430,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(ref GLFWwindow window, int* left, int* top, int* right, ref int bottom)
+        public static void GetWindowFrameSize(ref Window window, int* left, int* top, int* right, ref int bottom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pbottom = &bottom)
                 {
-                    GetWindowFrameSizeNative((GLFWwindow*)pwindow, left, top, right, (int*)pbottom);
+                    GetWindowFrameSizeNative((Window*)pwindow, left, top, right, (int*)pbottom);
                 }
             }
         }
@@ -3464,13 +3464,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(GLFWwindowPtr window, ref int left, int* top, int* right, ref int bottom)
+        public static void GetWindowFrameSize(WindowPtr window, ref int left, int* top, int* right, ref int bottom)
         {
             fixed (int* pleft = &left)
             {
                 fixed (int* pbottom = &bottom)
                 {
-                    GetWindowFrameSizeNative((GLFWwindow*)window, (int*)pleft, top, right, (int*)pbottom);
+                    GetWindowFrameSizeNative((Window*)window, (int*)pleft, top, right, (int*)pbottom);
                 }
             }
         }
@@ -3498,15 +3498,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(ref GLFWwindow window, ref int left, int* top, int* right, ref int bottom)
+        public static void GetWindowFrameSize(ref Window window, ref int left, int* top, int* right, ref int bottom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pleft = &left)
                 {
                     fixed (int* pbottom = &bottom)
                     {
-                        GetWindowFrameSizeNative((GLFWwindow*)pwindow, (int*)pleft, top, right, (int*)pbottom);
+                        GetWindowFrameSizeNative((Window*)pwindow, (int*)pleft, top, right, (int*)pbottom);
                     }
                 }
             }
@@ -3535,13 +3535,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(GLFWwindowPtr window, int* left, ref int top, int* right, ref int bottom)
+        public static void GetWindowFrameSize(WindowPtr window, int* left, ref int top, int* right, ref int bottom)
         {
             fixed (int* ptop = &top)
             {
                 fixed (int* pbottom = &bottom)
                 {
-                    GetWindowFrameSizeNative((GLFWwindow*)window, left, (int*)ptop, right, (int*)pbottom);
+                    GetWindowFrameSizeNative((Window*)window, left, (int*)ptop, right, (int*)pbottom);
                 }
             }
         }
@@ -3569,15 +3569,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(ref GLFWwindow window, int* left, ref int top, int* right, ref int bottom)
+        public static void GetWindowFrameSize(ref Window window, int* left, ref int top, int* right, ref int bottom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* ptop = &top)
                 {
                     fixed (int* pbottom = &bottom)
                     {
-                        GetWindowFrameSizeNative((GLFWwindow*)pwindow, left, (int*)ptop, right, (int*)pbottom);
+                        GetWindowFrameSizeNative((Window*)pwindow, left, (int*)ptop, right, (int*)pbottom);
                     }
                 }
             }
@@ -3606,7 +3606,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(GLFWwindowPtr window, ref int left, ref int top, int* right, ref int bottom)
+        public static void GetWindowFrameSize(WindowPtr window, ref int left, ref int top, int* right, ref int bottom)
         {
             fixed (int* pleft = &left)
             {
@@ -3614,7 +3614,7 @@ namespace Hexa.NET.GLFW
                 {
                     fixed (int* pbottom = &bottom)
                     {
-                        GetWindowFrameSizeNative((GLFWwindow*)window, (int*)pleft, (int*)ptop, right, (int*)pbottom);
+                        GetWindowFrameSizeNative((Window*)window, (int*)pleft, (int*)ptop, right, (int*)pbottom);
                     }
                 }
             }
@@ -3643,9 +3643,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(ref GLFWwindow window, ref int left, ref int top, int* right, ref int bottom)
+        public static void GetWindowFrameSize(ref Window window, ref int left, ref int top, int* right, ref int bottom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pleft = &left)
                 {
@@ -3653,7 +3653,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (int* pbottom = &bottom)
                         {
-                            GetWindowFrameSizeNative((GLFWwindow*)pwindow, (int*)pleft, (int*)ptop, right, (int*)pbottom);
+                            GetWindowFrameSizeNative((Window*)pwindow, (int*)pleft, (int*)ptop, right, (int*)pbottom);
                         }
                     }
                 }
@@ -3683,13 +3683,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(GLFWwindowPtr window, int* left, int* top, ref int right, ref int bottom)
+        public static void GetWindowFrameSize(WindowPtr window, int* left, int* top, ref int right, ref int bottom)
         {
             fixed (int* pright = &right)
             {
                 fixed (int* pbottom = &bottom)
                 {
-                    GetWindowFrameSizeNative((GLFWwindow*)window, left, top, (int*)pright, (int*)pbottom);
+                    GetWindowFrameSizeNative((Window*)window, left, top, (int*)pright, (int*)pbottom);
                 }
             }
         }
@@ -3717,15 +3717,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(ref GLFWwindow window, int* left, int* top, ref int right, ref int bottom)
+        public static void GetWindowFrameSize(ref Window window, int* left, int* top, ref int right, ref int bottom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pright = &right)
                 {
                     fixed (int* pbottom = &bottom)
                     {
-                        GetWindowFrameSizeNative((GLFWwindow*)pwindow, left, top, (int*)pright, (int*)pbottom);
+                        GetWindowFrameSizeNative((Window*)pwindow, left, top, (int*)pright, (int*)pbottom);
                     }
                 }
             }
@@ -3754,7 +3754,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(GLFWwindowPtr window, ref int left, int* top, ref int right, ref int bottom)
+        public static void GetWindowFrameSize(WindowPtr window, ref int left, int* top, ref int right, ref int bottom)
         {
             fixed (int* pleft = &left)
             {
@@ -3762,7 +3762,7 @@ namespace Hexa.NET.GLFW
                 {
                     fixed (int* pbottom = &bottom)
                     {
-                        GetWindowFrameSizeNative((GLFWwindow*)window, (int*)pleft, top, (int*)pright, (int*)pbottom);
+                        GetWindowFrameSizeNative((Window*)window, (int*)pleft, top, (int*)pright, (int*)pbottom);
                     }
                 }
             }
@@ -3791,9 +3791,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(ref GLFWwindow window, ref int left, int* top, ref int right, ref int bottom)
+        public static void GetWindowFrameSize(ref Window window, ref int left, int* top, ref int right, ref int bottom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pleft = &left)
                 {
@@ -3801,7 +3801,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (int* pbottom = &bottom)
                         {
-                            GetWindowFrameSizeNative((GLFWwindow*)pwindow, (int*)pleft, top, (int*)pright, (int*)pbottom);
+                            GetWindowFrameSizeNative((Window*)pwindow, (int*)pleft, top, (int*)pright, (int*)pbottom);
                         }
                     }
                 }
@@ -3831,7 +3831,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(GLFWwindowPtr window, int* left, ref int top, ref int right, ref int bottom)
+        public static void GetWindowFrameSize(WindowPtr window, int* left, ref int top, ref int right, ref int bottom)
         {
             fixed (int* ptop = &top)
             {
@@ -3839,7 +3839,7 @@ namespace Hexa.NET.GLFW
                 {
                     fixed (int* pbottom = &bottom)
                     {
-                        GetWindowFrameSizeNative((GLFWwindow*)window, left, (int*)ptop, (int*)pright, (int*)pbottom);
+                        GetWindowFrameSizeNative((Window*)window, left, (int*)ptop, (int*)pright, (int*)pbottom);
                     }
                 }
             }
@@ -3868,9 +3868,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(ref GLFWwindow window, int* left, ref int top, ref int right, ref int bottom)
+        public static void GetWindowFrameSize(ref Window window, int* left, ref int top, ref int right, ref int bottom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* ptop = &top)
                 {
@@ -3878,7 +3878,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (int* pbottom = &bottom)
                         {
-                            GetWindowFrameSizeNative((GLFWwindow*)pwindow, left, (int*)ptop, (int*)pright, (int*)pbottom);
+                            GetWindowFrameSizeNative((Window*)pwindow, left, (int*)ptop, (int*)pright, (int*)pbottom);
                         }
                     }
                 }
@@ -3908,7 +3908,7 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(GLFWwindowPtr window, ref int left, ref int top, ref int right, ref int bottom)
+        public static void GetWindowFrameSize(WindowPtr window, ref int left, ref int top, ref int right, ref int bottom)
         {
             fixed (int* pleft = &left)
             {
@@ -3918,7 +3918,7 @@ namespace Hexa.NET.GLFW
                     {
                         fixed (int* pbottom = &bottom)
                         {
-                            GetWindowFrameSizeNative((GLFWwindow*)window, (int*)pleft, (int*)ptop, (int*)pright, (int*)pbottom);
+                            GetWindowFrameSizeNative((Window*)window, (int*)pleft, (int*)ptop, (int*)pright, (int*)pbottom);
                         }
                     }
                 }
@@ -3948,9 +3948,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowFrameSize(ref GLFWwindow window, ref int left, ref int top, ref int right, ref int bottom)
+        public static void GetWindowFrameSize(ref Window window, ref int left, ref int top, ref int right, ref int bottom)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (int* pleft = &left)
                 {
@@ -3960,7 +3960,7 @@ namespace Hexa.NET.GLFW
                         {
                             fixed (int* pbottom = &bottom)
                             {
-                                GetWindowFrameSizeNative((GLFWwindow*)pwindow, (int*)pleft, (int*)ptop, (int*)pright, (int*)pbottom);
+                                GetWindowFrameSizeNative((Window*)pwindow, (int*)pleft, (int*)ptop, (int*)pright, (int*)pbottom);
                             }
                         }
                     }
@@ -3994,7 +3994,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetWindowContentScale")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void GetWindowContentScaleNative(GLFWwindow* window, float* xscale, float* yscale);
+        internal static partial void GetWindowContentScaleNative(Window* window, float* xscale, float* yscale);
         /// <summary>
         /// <br/>
         /// This function retrieves the content scale for the specified window.  The<br/>
@@ -4018,9 +4018,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowContentScale(GLFWwindowPtr window, float* xscale, float* yscale)
+        public static void GetWindowContentScale(WindowPtr window, float* xscale, float* yscale)
         {
-            GetWindowContentScaleNative((GLFWwindow*)window, xscale, yscale);
+            GetWindowContentScaleNative((Window*)window, xscale, yscale);
         }
 
         /// <summary>
@@ -4046,11 +4046,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowContentScale(ref GLFWwindow window, float* xscale, float* yscale)
+        public static void GetWindowContentScale(ref Window window, float* xscale, float* yscale)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                GetWindowContentScaleNative((GLFWwindow*)pwindow, xscale, yscale);
+                GetWindowContentScaleNative((Window*)pwindow, xscale, yscale);
             }
         }
 
@@ -4077,11 +4077,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowContentScale(GLFWwindowPtr window, ref float xscale, float* yscale)
+        public static void GetWindowContentScale(WindowPtr window, ref float xscale, float* yscale)
         {
             fixed (float* pxscale = &xscale)
             {
-                GetWindowContentScaleNative((GLFWwindow*)window, (float*)pxscale, yscale);
+                GetWindowContentScaleNative((Window*)window, (float*)pxscale, yscale);
             }
         }
 
@@ -4108,13 +4108,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowContentScale(ref GLFWwindow window, ref float xscale, float* yscale)
+        public static void GetWindowContentScale(ref Window window, ref float xscale, float* yscale)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (float* pxscale = &xscale)
                 {
-                    GetWindowContentScaleNative((GLFWwindow*)pwindow, (float*)pxscale, yscale);
+                    GetWindowContentScaleNative((Window*)pwindow, (float*)pxscale, yscale);
                 }
             }
         }
@@ -4142,11 +4142,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowContentScale(GLFWwindowPtr window, float* xscale, ref float yscale)
+        public static void GetWindowContentScale(WindowPtr window, float* xscale, ref float yscale)
         {
             fixed (float* pyscale = &yscale)
             {
-                GetWindowContentScaleNative((GLFWwindow*)window, xscale, (float*)pyscale);
+                GetWindowContentScaleNative((Window*)window, xscale, (float*)pyscale);
             }
         }
 
@@ -4173,13 +4173,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowContentScale(ref GLFWwindow window, float* xscale, ref float yscale)
+        public static void GetWindowContentScale(ref Window window, float* xscale, ref float yscale)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (float* pyscale = &yscale)
                 {
-                    GetWindowContentScaleNative((GLFWwindow*)pwindow, xscale, (float*)pyscale);
+                    GetWindowContentScaleNative((Window*)pwindow, xscale, (float*)pyscale);
                 }
             }
         }
@@ -4207,13 +4207,13 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowContentScale(GLFWwindowPtr window, ref float xscale, ref float yscale)
+        public static void GetWindowContentScale(WindowPtr window, ref float xscale, ref float yscale)
         {
             fixed (float* pxscale = &xscale)
             {
                 fixed (float* pyscale = &yscale)
                 {
-                    GetWindowContentScaleNative((GLFWwindow*)window, (float*)pxscale, (float*)pyscale);
+                    GetWindowContentScaleNative((Window*)window, (float*)pxscale, (float*)pyscale);
                 }
             }
         }
@@ -4241,15 +4241,15 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void GetWindowContentScale(ref GLFWwindow window, ref float xscale, ref float yscale)
+        public static void GetWindowContentScale(ref Window window, ref float xscale, ref float yscale)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
                 fixed (float* pxscale = &xscale)
                 {
                     fixed (float* pyscale = &yscale)
                     {
-                        GetWindowContentScaleNative((GLFWwindow*)pwindow, (float*)pxscale, (float*)pyscale);
+                        GetWindowContentScaleNative((Window*)pwindow, (float*)pxscale, (float*)pyscale);
                     }
                 }
             }
@@ -4276,7 +4276,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetWindowOpacity")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial float GetWindowOpacityNative(GLFWwindow* window);
+        internal static partial float GetWindowOpacityNative(Window* window);
         /// <summary>
         /// <br/>
         /// This function returns the opacity of the window, including any decorations.<br/>
@@ -4295,9 +4295,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static float GetWindowOpacity(GLFWwindowPtr window)
+        public static float GetWindowOpacity(WindowPtr window)
         {
-            float ret = GetWindowOpacityNative((GLFWwindow*)window);
+            float ret = GetWindowOpacityNative((Window*)window);
             return ret;
         }
 
@@ -4319,11 +4319,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static float GetWindowOpacity(ref GLFWwindow window)
+        public static float GetWindowOpacity(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                float ret = GetWindowOpacityNative((GLFWwindow*)pwindow);
+                float ret = GetWindowOpacityNative((Window*)pwindow);
                 return ret;
             }
         }
@@ -4353,7 +4353,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowOpacity")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void SetWindowOpacityNative(GLFWwindow* window, float opacity);
+        internal static partial void SetWindowOpacityNative(Window* window, float opacity);
         /// <summary>
         /// <br/>
         /// This function sets the opacity of the window, including any decorations.<br/>
@@ -4376,9 +4376,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowOpacity(GLFWwindowPtr window, float opacity)
+        public static void SetWindowOpacity(WindowPtr window, float opacity)
         {
-            SetWindowOpacityNative((GLFWwindow*)window, opacity);
+            SetWindowOpacityNative((Window*)window, opacity);
         }
 
         /// <summary>
@@ -4403,11 +4403,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowOpacity(ref GLFWwindow window, float opacity)
+        public static void SetWindowOpacity(ref Window window, float opacity)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                SetWindowOpacityNative((GLFWwindow*)pwindow, opacity);
+                SetWindowOpacityNative((Window*)pwindow, opacity);
             }
         }
 
@@ -4434,7 +4434,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwIconifyWindow")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void IconifyWindowNative(GLFWwindow* window);
+        internal static partial void IconifyWindowNative(Window* window);
         /// <summary>
         /// <br/>
         /// This function iconifies (minimizes) the specified window if it was<br/>
@@ -4455,9 +4455,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void IconifyWindow(GLFWwindowPtr window)
+        public static void IconifyWindow(WindowPtr window)
         {
-            IconifyWindowNative((GLFWwindow*)window);
+            IconifyWindowNative((Window*)window);
         }
 
         /// <summary>
@@ -4480,11 +4480,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void IconifyWindow(ref GLFWwindow window)
+        public static void IconifyWindow(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                IconifyWindowNative((GLFWwindow*)pwindow);
+                IconifyWindowNative((Window*)pwindow);
             }
         }
 
@@ -4509,7 +4509,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwRestoreWindow")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void RestoreWindowNative(GLFWwindow* window);
+        internal static partial void RestoreWindowNative(Window* window);
         /// <summary>
         /// <br/>
         /// This function restores the specified window if it was previously iconified<br/>
@@ -4528,9 +4528,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void RestoreWindow(GLFWwindowPtr window)
+        public static void RestoreWindow(WindowPtr window)
         {
-            RestoreWindowNative((GLFWwindow*)window);
+            RestoreWindowNative((Window*)window);
         }
 
         /// <summary>
@@ -4551,11 +4551,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void RestoreWindow(ref GLFWwindow window)
+        public static void RestoreWindow(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                RestoreWindowNative((GLFWwindow*)pwindow);
+                RestoreWindowNative((Window*)pwindow);
             }
         }
 
@@ -4577,7 +4577,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwMaximizeWindow")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void MaximizeWindowNative(GLFWwindow* window);
+        internal static partial void MaximizeWindowNative(Window* window);
         /// <summary>
         /// <br/>
         /// This function maximizes the specified window if it was previously not<br/>
@@ -4593,9 +4593,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void MaximizeWindow(GLFWwindowPtr window)
+        public static void MaximizeWindow(WindowPtr window)
         {
-            MaximizeWindowNative((GLFWwindow*)window);
+            MaximizeWindowNative((Window*)window);
         }
 
         /// <summary>
@@ -4613,11 +4613,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void MaximizeWindow(ref GLFWwindow window)
+        public static void MaximizeWindow(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                MaximizeWindowNative((GLFWwindow*)pwindow);
+                MaximizeWindowNative((Window*)pwindow);
             }
         }
 
@@ -4646,7 +4646,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwShowWindow")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void ShowWindowNative(GLFWwindow* window);
+        internal static partial void ShowWindowNative(Window* window);
         /// <summary>
         /// <br/>
         /// This function makes the specified window visible if it was previously<br/>
@@ -4669,9 +4669,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void ShowWindow(GLFWwindowPtr window)
+        public static void ShowWindow(WindowPtr window)
         {
-            ShowWindowNative((GLFWwindow*)window);
+            ShowWindowNative((Window*)window);
         }
 
         /// <summary>
@@ -4696,11 +4696,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void ShowWindow(ref GLFWwindow window)
+        public static void ShowWindow(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                ShowWindowNative((GLFWwindow*)pwindow);
+                ShowWindowNative((Window*)pwindow);
             }
         }
 
@@ -4723,7 +4723,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwHideWindow")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void HideWindowNative(GLFWwindow* window);
+        internal static partial void HideWindowNative(Window* window);
         /// <summary>
         /// <br/>
         /// This function hides the specified window if it was previously visible.  If<br/>
@@ -4740,9 +4740,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void HideWindow(GLFWwindowPtr window)
+        public static void HideWindow(WindowPtr window)
         {
-            HideWindowNative((GLFWwindow*)window);
+            HideWindowNative((Window*)window);
         }
 
         /// <summary>
@@ -4761,11 +4761,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void HideWindow(ref GLFWwindow window)
+        public static void HideWindow(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                HideWindowNative((GLFWwindow*)pwindow);
+                HideWindowNative((Window*)pwindow);
             }
         }
 
@@ -4802,7 +4802,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwFocusWindow")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void FocusWindowNative(GLFWwindow* window);
+        internal static partial void FocusWindowNative(Window* window);
         /// <summary>
         /// <br/>
         /// This function brings the specified window to front and sets input focus.<br/>
@@ -4833,9 +4833,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void FocusWindow(GLFWwindowPtr window)
+        public static void FocusWindow(WindowPtr window)
         {
-            FocusWindowNative((GLFWwindow*)window);
+            FocusWindowNative((Window*)window);
         }
 
         /// <summary>
@@ -4868,11 +4868,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void FocusWindow(ref GLFWwindow window)
+        public static void FocusWindow(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                FocusWindowNative((GLFWwindow*)pwindow);
+                FocusWindowNative((Window*)pwindow);
             }
         }
 
@@ -4898,7 +4898,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwRequestWindowAttention")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void RequestWindowAttentionNative(GLFWwindow* window);
+        internal static partial void RequestWindowAttentionNative(Window* window);
         /// <summary>
         /// <br/>
         /// This function requests user attention to the specified window.  On<br/>
@@ -4918,9 +4918,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void RequestWindowAttention(GLFWwindowPtr window)
+        public static void RequestWindowAttention(WindowPtr window)
         {
-            RequestWindowAttentionNative((GLFWwindow*)window);
+            RequestWindowAttentionNative((Window*)window);
         }
 
         /// <summary>
@@ -4942,11 +4942,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void RequestWindowAttention(ref GLFWwindow window)
+        public static void RequestWindowAttention(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                RequestWindowAttentionNative((GLFWwindow*)pwindow);
+                RequestWindowAttentionNative((Window*)pwindow);
             }
         }
 
@@ -4967,7 +4967,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwGetWindowMonitor")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial GLFWmonitor* GetWindowMonitorNative(GLFWwindow* window);
+        internal static partial Monitor* GetWindowMonitorNative(Window* window);
         /// <summary>
         /// <br/>
         /// This function returns the handle of the monitor that the specified window is<br/>
@@ -4982,9 +4982,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWmonitorPtr GetWindowMonitor(GLFWwindowPtr window)
+        public static MonitorPtr GetWindowMonitor(WindowPtr window)
         {
-            GLFWmonitorPtr ret = GetWindowMonitorNative((GLFWwindow*)window);
+            MonitorPtr ret = GetWindowMonitorNative((Window*)window);
             return ret;
         }
 
@@ -5002,11 +5002,11 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static GLFWmonitorPtr GetWindowMonitor(ref GLFWwindow window)
+        public static MonitorPtr GetWindowMonitor(ref Window window)
         {
-            fixed (GLFWwindow* pwindow = &window)
+            fixed (Window* pwindow = &window)
             {
-                GLFWmonitorPtr ret = GetWindowMonitorNative((GLFWwindow*)pwindow);
+                MonitorPtr ret = GetWindowMonitorNative((Window*)pwindow);
                 return ret;
             }
         }
@@ -5042,7 +5042,7 @@ namespace Hexa.NET.GLFW
         [LibraryImport(LibName, EntryPoint = "glfwSetWindowMonitor")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         [SuppressGCTransition]
-        internal static partial void SetWindowMonitorNative(GLFWwindow* window, GLFWmonitor* monitor, int xpos, int ypos, int width, int height, int refreshRate);
+        internal static partial void SetWindowMonitorNative(Window* window, Monitor* monitor, int xpos, int ypos, int width, int height, int refreshRate);
         /// <summary>
         /// <br/>
         /// This function sets the monitor that the window uses for full screen mode or,<br/>
@@ -5071,9 +5071,9 @@ namespace Hexa.NET.GLFW
         /// <br/>
         /// <br/>
         /// </summary>
-        public static void SetWindowMonitor(GLFWwindowPtr window, GLFWmonitorPtr monitor, int xpos, int ypos, int width, int height, int refreshRate)
+        public static void SetWindowMonitor(WindowPtr window, MonitorPtr monitor, int xpos, int ypos, int width, int height, int refreshRate)
         {
-            SetWindowMonitorNative((GLFWwindow*)window, (GLFWmonitor*)monitor, xpos, ypos, width, height, refreshRate);
+            SetWindowMonitorNative((Window*)window, (Monitor*)monitor, xpos, ypos, width, height, refreshRate);
         }
     }
 }
