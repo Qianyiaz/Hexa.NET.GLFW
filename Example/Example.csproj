@@ -9,7 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Hexa.NET.GLFW\Hexa.NET.GLFW.csproj" />
+    <ProjectReference Include="..\Vertex.NET.GLFW\Vertex.NET.GLFW.csproj" />
   </ItemGroup>
-
 </Project>

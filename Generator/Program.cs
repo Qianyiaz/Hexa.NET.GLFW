@@ -5,8 +5,8 @@ using HexaGen.Patching;
 BatchGenerator batch = new();
 batch.Start()
     .Setup<CsCodeGenerator>("generator.json")
-    .AddPrePatch(new NamingPatch(["Glfw","GLFW"], NamingPatchOptions.None, (NamingPatchMode)3))
-    .AddPrePatch(new ConstantsToEnumPatch("_", "GlfwClientApi", "int", [],[
+    .AddPrePatch(new NamingPatch(["Glfw", "GLFW"], NamingPatchOptions.None, (NamingPatchMode)3))
+    .AddPrePatch(new ConstantsToEnumPatch("_", "GlfwClientApi", "int", [], [
         "GLFW_NO_API",
         "GLFW_OPENGL_API",
         "GLFW_OPENGL_ES_API"
@@ -162,8 +162,8 @@ batch.Start()
     .AddPrePatch(new ConstantsToEnumPatch("GLFW_JOYSTICK_", "GlfwJoystick", "int"))
     .AddPrePatch(new ConstantsToEnumPatch("GLFW_CURSOR_", "GlfwCursorMode", "int"))
     .AddPrePatch(new ConstantsToEnumPatch("GLFW_PLATFORM_", "GlfwPlatformType", "int"))
-    .AddPrePatch(new ConstantsToEnumPatch("GLFW_RELEASE_BEHAVIOR_", "GlfwReleaseBehavior", "int",[],["GLFW_ANY_RELEASE_BEHAVIOR"]))
+    .AddPrePatch(new ConstantsToEnumPatch("GLFW_RELEASE_BEHAVIOR_", "GlfwReleaseBehavior", "int", [], ["GLFW_ANY_RELEASE_BEHAVIOR"]))
     .AddPrePatch(new ConstantsToEnumPatch("GLFW_ANGLE_PLATFORM_TYPE_", "GlfwAnglePlatformType", "int"))
     .AddPostPatch(new SuppressGcTransitionPatch())
-    .Generate("include/main.h", "../../../../Hexa.NET.GLFW/Generated", [.. Directory.GetFiles("include")])
+    .Generate("include/main.h", "../../../../Vertex.NET.GLFW/Generated", [.. Directory.GetFiles("include")])
     .Finish();

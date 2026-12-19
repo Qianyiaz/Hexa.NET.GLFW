@@ -1,4 +1,4 @@
-﻿using Hexa.NET.GLFW;
+﻿using Vertex.NET.GLFW;
 
 Glfw.Init();
 

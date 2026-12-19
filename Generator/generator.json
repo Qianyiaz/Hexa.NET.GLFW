@@ -1,11 +1,12 @@
 {
-  "Namespace": "Hexa.NET.GLFW",
+  "Namespace": "Vertex.NET.GLFW",
   "ApiName": "Glfw",
   "LibName": "glfw3",
-  "GeneratePlaceholderComments": false,
   "WrapPointersAsHandle": true,
+  "GeneratePlaceholderComments": false,
   "ImportType": "LibraryImport",
   "GenerateExtensions": false,
+  "IgnoredExtensions": [],
   "IgnoredTypedefs": [
     "RRCrtc",
     "RROutput",
@@ -27,5 +28,6 @@
     "EGLConfig",
     "Window",
     "Display"
-  ]
+  ],
+  "AllowedExtensions": []
 }
