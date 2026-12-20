@@ -2,71 +2,277 @@ name: Build GLFW Libraries
 
 on: [workflow_dispatch]
 
+permissions:
+    contents: read
+
 jobs:
-  build:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        include:
-          - os: ubuntu-latest
-            arch: x86_64
-            cmake-arch: x64
-          - os: ubuntu-24.04-arm
-            arch: arm64
-            cmake-arch: aarch64
-          - os: windows-latest
-            arch: x86_64
-            cmake-arch: x64
-          - os: windows-latest
-            arch: arm64
-            cmake-arch: arm64
-          - os: macos-latest
-            arch: x86_64
-            cmake-arch: x86_64
-          - os: macos-latest
-            arch: arm64
-            cmake-arch: arm64
-    steps:
-    - uses: actions/checkout@main
-      with:
-        repository: 'glfw/glfw'
-        path: 'glfw'
-        ref: '3.5.1'
-        fetch-depth: 0
-        submodules: true
+    build-linux-x86_64:
+        name: Linux x86_64 (Clang, Wayland+X11, Shared)
+        runs-on: ubuntu-latest
+        env:
+            CC: clang
+        steps:
+            - uses: actions/checkout@main
+              with:
+                  repository: 'glfw/glfw'
+                  path: 'glfw'
+                  ref: '3.5.1'
+                  fetch-depth: 0
+                  submodules: true
 
-    - name: Install dependencies on Ubuntu
-      if: matrix.os == 'ubuntu-latest' || matrix.os == 'ubuntu-24.04-arm'
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y build-essential cmake libwayland-dev libxkbcommon-dev xorg-dev
+            - name: Install dependencies
+              run: |
+                  sudo apt update
+                  sudo apt install -y \
+                    build-essential cmake \
+                    libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev \
+                    libwayland-dev libxkbcommon-dev
 
-    - name: Configure GLFW with CMake for Linux
-      if: matrix.os == 'ubuntu-24.04-arm' || matrix.os == 'ubuntu-latest'
-      run: cmake -S glfw -B glfw/build -DBUILD_SHARED_LIBS=ON -DGLFW_BUILD_EXAMPLES=OFF -DGLFW_BUILD_TESTS=OFF -DGLFW_BUILD_DOCS=OFF -DGLFW_INSTALL=OFF
+            - name: Configure Wayland+X11 shared library
+              run: >
+                  cmake -S glfw -B glfw/build
+                  -DCMAKE_BUILD_TYPE=MinSizeRel
+                  -DBUILD_SHARED_LIBS=ON
+                  -DGLFW_BUILD_WAYLAND=ON
+                  -DGLFW_BUILD_X11=ON
+                  -DGLFW_BUILD_EXAMPLES=OFF
+                  -DGLFW_BUILD_TESTS=OFF
+                  -DGLFW_BUILD_DOCS=OFF
+                  -DGLFW_INSTALL=OFF
+                  -DCMAKE_C_FLAGS="-ffunction-sections -fdata-sections"
+                  -DCMAKE_SHARED_LINKER_FLAGS="-Wl,--gc-sections -Wl,--as-needed -Wl,-O1"
 
-    - name: Configure GLFW with CMake for macOS
-      if: matrix.os == 'macos-latest'
-      run: cmake -S glfw -B glfw/build -DCMAKE_OSX_ARCHITECTURES=${{ matrix.cmake-arch }} -DBUILD_SHARED_LIBS=ON -DGLFW_BUILD_EXAMPLES=OFF -DGLFW_BUILD_TESTS=OFF -DGLFW_BUILD_DOCS=OFF -DGLFW_INSTALL=OFF
+            - name: Build Wayland+X11 shared library
+              run: cmake --build glfw/build --parallel
 
-    - name: Configure GLFW with CMake for Windows
-      if: matrix.os == 'windows-latest'
-      run: cmake -S glfw -B glfw/build -A ${{ matrix.cmake-arch }} -DBUILD_SHARED_LIBS=ON -DGLFW_BUILD_EXAMPLES=OFF -DGLFW_BUILD_TESTS=OFF -DGLFW_BUILD_DOCS=OFF -DGLFW_INSTALL=OFF
+            - name: Upload Linux x86_64 artifact
+              uses: actions/upload-artifact@main
+              with:
+                  name: glfw-linux-x86_64
+                  path: glfw/build/src/*.so*
+                  if-no-files-found: error
 
-    - name: Build GLFW
-      run: cmake --build glfw/build --config Release
+    build-linux-arm64:
+        name: Linux arm64 (Clang, Wayland+X11, Shared)
+        runs-on: ubuntu-24.04-arm
+        env:
+            CC: clang
+        steps:
+            - uses: actions/checkout@main
+              with:
+                  repository: 'glfw/glfw'
+                  path: 'glfw'
+                  ref: '3.5.1'
+                  fetch-depth: 0
+                  submodules: true
 
-    - name: Move Windows binaries
-      if: matrix.os == 'windows-latest'
-      run: |
-        mv glfw/build/src/Release/*.dll glfw/build/src/
+            - name: Install dependencies
+              run: |
+                  sudo apt update
+                  sudo apt install -y \
+                    build-essential cmake \
+                    libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev \
+                    libwayland-dev libxkbcommon-dev
 
-    - name: Upload Artifacts
-      uses: actions/upload-artifact@main
-      with:
-        name: glfw-${{ matrix.os }}-${{ matrix.arch }}-artifacts 
-        path: |
-          glfw/build/src/*.dll
-          glfw/build/src/*.so
-          glfw/build/src/*.dylib
-        if-no-files-found: ignore # 'warn' or 'ignore' or 'error'
+            - name: Configure Wayland+X11 shared library
+              run: >
+                  cmake -S glfw -B glfw/build
+                  -DCMAKE_BUILD_TYPE=MinSizeRel
+                  -DBUILD_SHARED_LIBS=ON
+                  -DGLFW_BUILD_WAYLAND=ON
+                  -DGLFW_BUILD_X11=ON
+                  -DGLFW_BUILD_EXAMPLES=OFF
+                  -DGLFW_BUILD_TESTS=OFF
+                  -DGLFW_BUILD_DOCS=OFF
+                  -DGLFW_INSTALL=OFF
+                  -DCMAKE_C_FLAGS="-ffunction-sections -fdata-sections"
+                  -DCMAKE_SHARED_LINKER_FLAGS="-Wl,--gc-sections -Wl,--as-needed -Wl,-O1"
+
+            - name: Build Wayland+X11 shared library
+              run: cmake --build glfw/build --parallel
+
+            - name: Upload Linux arm64 artifact
+              uses: actions/upload-artifact@main
+              with:
+                  name: glfw-linux-arm64
+                  path: glfw/build/src/*.so*
+                  if-no-files-found: error
+
+    build-macos:
+        name: macOS (Clang, Cocoa, Shared)
+        runs-on: macos-latest
+        env:
+            CC: clang
+        steps:
+            - uses: actions/checkout@main
+              with:
+                  repository: 'glfw/glfw'
+                  path: 'glfw'
+                  ref: '3.5.1'
+                  fetch-depth: 0
+                  submodules: true
+
+            - name: Configure macOS x86_64 shared library
+              run: >
+                  cmake -S glfw -B glfw/build
+                  -DCMAKE_BUILD_TYPE=MinSizeRel
+                  -DCMAKE_OSX_ARCHITECTURES=x86_64
+                  -DBUILD_SHARED_LIBS=ON
+                  -DGLFW_BUILD_EXAMPLES=OFF
+                  -DGLFW_BUILD_TESTS=OFF
+                  -DGLFW_BUILD_DOCS=OFF
+                  -DGLFW_INSTALL=OFF
+                  -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-dead_strip"
+
+            - name: Build macOS x86_64 shared library
+              run: cmake --build glfw/build --parallel
+
+            - name: Strip macOS x86_64 library
+              run: find glfw/build/src -type f -name 'libglfw*.dylib' -exec strip -x {} +
+
+            - name: Upload macOS x86_64 artifact
+              uses: actions/upload-artifact@main
+              with:
+                  name: glfw-macos-x86_64
+                  path: glfw/build/src/*.dylib
+                  if-no-files-found: error
+
+            - name: Configure macOS arm64 shared library
+              run: >
+                  cmake --fresh -S glfw -B glfw/build
+                  -DCMAKE_BUILD_TYPE=MinSizeRel
+                  -DCMAKE_OSX_ARCHITECTURES=arm64
+                  -DBUILD_SHARED_LIBS=ON
+                  -DGLFW_BUILD_EXAMPLES=OFF
+                  -DGLFW_BUILD_TESTS=OFF
+                  -DGLFW_BUILD_DOCS=OFF
+                  -DGLFW_INSTALL=OFF
+                  -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-dead_strip"
+
+            - name: Build macOS arm64 shared library
+              run: cmake --build glfw/build --parallel
+
+            - name: Upload macOS arm64 artifact
+              uses: actions/upload-artifact@main
+              with:
+                  name: glfw-macos-arm64
+                  path: glfw/build/src/*.dylib
+                  if-no-files-found: error
+
+    build-windows:
+        name: Windows (MSVC 2026, DLL and Static /MT, MinSize)
+        runs-on: windows-latest
+        steps:
+            - uses: actions/checkout@main
+              with:
+                  repository: 'glfw/glfw'
+                  path: 'glfw'
+                  ref: '3.5.1'
+                  fetch-depth: 0
+                  submodules: true
+
+            # x64 DLL and import library; /MD avoids embedding the static CRT.
+            - name: Configure Win64 shared library
+              run: >
+                  cmake -S glfw -B glfw/build/windows-x64-shared
+                  -G "Visual Studio 18 2026"
+                  -A x64
+                  -DBUILD_SHARED_LIBS=ON
+                  -DCMAKE_POLICY_DEFAULT_CMP0091=NEW
+                  -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreadedDLL
+                  -DCMAKE_C_FLAGS_MINSIZEREL="/O1 /Ob1 /DNDEBUG /Gy /Gw /Zc:inline"
+                  -DCMAKE_SHARED_LINKER_FLAGS_MINSIZEREL="/OPT:REF /OPT:ICF /INCREMENTAL:NO"
+                  -DGLFW_BUILD_EXAMPLES=OFF
+                  -DGLFW_BUILD_TESTS=OFF
+                  -DGLFW_BUILD_DOCS=OFF
+                  -DGLFW_INSTALL=OFF
+
+            - name: Build Win64 shared library
+              run: cmake --build glfw/build/windows-x64-shared --config MinSizeRel --parallel
+
+            - name: Upload Windows x64 DLL and import library
+              uses: actions/upload-artifact@main
+              with:
+                  name: glfw-windows-x64-shared
+                  path: |
+                      glfw/build/windows-x64-shared/src/MinSizeRel/*.dll
+                      glfw/build/windows-x64-shared/src/MinSizeRel/*.lib
+                  if-no-files-found: error
+
+            # x64 static library for Native AOT.
+            - name: Configure Win64 static library
+              run: >
+                  cmake -S glfw -B glfw/build/windows-x64-static
+                  -G "Visual Studio 18 2026"
+                  -A x64
+                  -DBUILD_SHARED_LIBS=OFF
+                  -DCMAKE_POLICY_DEFAULT_CMP0091=NEW
+                  -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+                  -DCMAKE_C_FLAGS_MINSIZEREL="/O1 /Ob1 /DNDEBUG /Gy /Gw /Zc:inline /GL"
+                  -DGLFW_BUILD_EXAMPLES=OFF
+                  -DGLFW_BUILD_TESTS=OFF
+                  -DGLFW_BUILD_DOCS=OFF
+                  -DGLFW_INSTALL=OFF
+
+            - name: Build Win64 static library
+              run: cmake --build glfw/build/windows-x64-static --config MinSizeRel --parallel
+
+            - name: Upload Windows x64 static library
+              uses: actions/upload-artifact@main
+              with:
+                  name: glfw-windows-x64-static
+                  path: glfw/build/windows-x64-static/src/MinSizeRel/*.lib
+                  if-no-files-found: error
+
+            # arm64 DLL and import library; /MD avoids embedding the static CRT.
+            - name: Configure Windows arm64 shared library
+              run: >
+                  cmake -S glfw -B glfw/build/windows-arm64-shared
+                  -G "Visual Studio 18 2026"
+                  -A arm64
+                  -DBUILD_SHARED_LIBS=ON
+                  -DCMAKE_POLICY_DEFAULT_CMP0091=NEW
+                  -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreadedDLL
+                  -DCMAKE_C_FLAGS_MINSIZEREL="/O1 /Ob1 /DNDEBUG /Gy /Gw /Zc:inline"
+                  -DCMAKE_SHARED_LINKER_FLAGS_MINSIZEREL="/OPT:REF /OPT:ICF /INCREMENTAL:NO"
+                  -DGLFW_BUILD_EXAMPLES=OFF
+                  -DGLFW_BUILD_TESTS=OFF
+                  -DGLFW_BUILD_DOCS=OFF
+                  -DGLFW_INSTALL=OFF
+
+            - name: Build Windows arm64 shared library
+              run: cmake --build glfw/build/windows-arm64-shared --config MinSizeRel --parallel
+
+            - name: Upload Windows arm64 DLL and import library
+              uses: actions/upload-artifact@main
+              with:
+                  name: glfw-windows-arm64-shared
+                  path: |
+                      glfw/build/windows-arm64-shared/src/MinSizeRel/*.dll
+                      glfw/build/windows-arm64-shared/src/MinSizeRel/*.lib
+                  if-no-files-found: error
+
+            # arm64 static library for Native AOT.
+            - name: Configure Windows arm64 static library
+              run: >
+                  cmake -S glfw -B glfw/build/windows-arm64-static
+                  -G "Visual Studio 18 2026"
+                  -A arm64
+                  -DBUILD_SHARED_LIBS=OFF
+                  -DCMAKE_POLICY_DEFAULT_CMP0091=NEW
+                  -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+                  -DCMAKE_C_FLAGS_MINSIZEREL="/O1 /Ob1 /DNDEBUG /Gy /Gw /Zc:inline /GL"
+                  -DGLFW_BUILD_EXAMPLES=OFF
+                  -DGLFW_BUILD_TESTS=OFF
+                  -DGLFW_BUILD_DOCS=OFF
+                  -DGLFW_INSTALL=OFF
+
+            - name: Build Windows arm64 static library
+              run: cmake --build glfw/build/windows-arm64-static --config MinSizeRel --parallel
+
+            - name: Upload Windows arm64 static library
+              uses: actions/upload-artifact@main
+              with:
+                  name: glfw-windows-arm64-static
+                  path: glfw/build/windows-arm64-static/src/MinSizeRel/*.lib
+                  if-no-files-found: error
