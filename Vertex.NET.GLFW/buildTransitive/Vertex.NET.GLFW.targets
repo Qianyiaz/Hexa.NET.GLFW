@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <_GlfwStaticRoot>$(MSBuildThisFileDirectory)../</_GlfwStaticRoot>
+    </PropertyGroup>
+    <ItemGroup>
+        <DirectPInvoke Include="glfw3" />
+        <LinkerArg Include="gdi32.lib" />
+        <LinkerArg Include="shell32.lib" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(PublishAot)' == 'true' And '$(RuntimeIdentifier)' == 'win-x64'">
+        <NativeLibrary Include="$(_GlfwStaticRoot)runtimes/win-x64/native/glfw3.lib" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(PublishAot)' == 'true' And '$(RuntimeIdentifier)' == 'win-arm64'">
+        <NativeLibrary Include="$(_GlfwStaticRoot)runtimes/win-arm64/native/glfw3.lib" />
+    </ItemGroup>
+</Project>
