@@ -7,10 +7,11 @@ permissions:
 
 jobs:
     build-linux-x86_64:
-        name: Linux x86_64 (Clang, Wayland+X11, Shared)
+        name: Linux x86_64 (Clang, Wayland+X11, Shared & Static)
         runs-on: ubuntu-latest
         env:
             CC: clang
+            CXX: clang++
         steps:
             - uses: actions/checkout@main
               with:
@@ -24,13 +25,14 @@ jobs:
               run: |
                   sudo apt update
                   sudo apt install -y \
-                    build-essential cmake \
+                    build-essential cmake lld \
                     libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev \
                     libwayland-dev libxkbcommon-dev
 
+            # ===== Shared =====
             - name: Configure Wayland+X11 shared library
               run: >
-                  cmake -S glfw -B glfw/build
+                  cmake -S glfw -B glfw/build/shared
                   -DCMAKE_BUILD_TYPE=MinSizeRel
                   -DBUILD_SHARED_LIBS=ON
                   -DGLFW_BUILD_WAYLAND=ON
@@ -39,24 +41,53 @@ jobs:
                   -DGLFW_BUILD_TESTS=OFF
                   -DGLFW_BUILD_DOCS=OFF
                   -DGLFW_INSTALL=OFF
-                  -DCMAKE_C_FLAGS="-ffunction-sections -fdata-sections"
-                  -DCMAKE_SHARED_LINKER_FLAGS="-Wl,--gc-sections -Wl,--as-needed -Wl,-O1"
+                  -DCMAKE_C_FLAGS="-Os -flto=thin -fvisibility=hidden -fvisibility-inlines-hidden -fno-ident -ffunction-sections -fdata-sections"
+                  -DCMAKE_SHARED_LINKER_FLAGS="-flto=thin -fuse-ld=lld -Wl,--gc-sections -Wl,--as-needed -Wl,--icf=all -Wl,--exclude-libs,ALL -Wl,--hash-style=gnu -Wl,-O1"
 
             - name: Build Wayland+X11 shared library
-              run: cmake --build glfw/build --parallel
+              run: cmake --build glfw/build/shared --parallel
 
-            - name: Upload Linux x86_64 artifact
+            - name: Strip shared library
+              run: find glfw/build/shared/src -type f -name 'libglfw*.so*' ! -type l -exec strip --strip-unneeded {} +
+
+            - name: Upload Linux x86_64 shared artifact
               uses: actions/upload-artifact@main
               with:
-                  name: glfw-linux-x86_64
-                  path: glfw/build/src/*.so*
+                  name: glfw-linux-x86_64-shared
+                  path: glfw/build/shared/src/*.so*
+                  if-no-files-found: error
+
+            # ===== Static =====
+            - name: Configure Wayland+X11 static library
+              run: >
+                  cmake -S glfw -B glfw/build/static
+                  -DCMAKE_BUILD_TYPE=MinSizeRel
+                  -DBUILD_SHARED_LIBS=OFF
+                  -DGLFW_BUILD_WAYLAND=ON
+                  -DGLFW_BUILD_X11=ON
+                  -DGLFW_BUILD_EXAMPLES=OFF
+                  -DGLFW_BUILD_TESTS=OFF
+                  -DGLFW_BUILD_DOCS=OFF
+                  -DGLFW_INSTALL=OFF
+                  -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+                  -DCMAKE_C_FLAGS="-Os -flto=thin -fvisibility=hidden -fvisibility-inlines-hidden -fno-ident -ffunction-sections -fdata-sections"
+
+            - name: Build Wayland+X11 static library
+              run: cmake --build glfw/build/static --parallel
+
+            - name: Upload Linux x86_64 static artifact
+              uses: actions/upload-artifact@main
+              with:
+                  name: glfw-linux-x86_64-static
+                  path: glfw/build/static/src/*.a
                   if-no-files-found: error
 
     build-linux-arm64:
-        name: Linux arm64 (Clang, Wayland+X11, Shared)
+        name: Linux arm64 (Clang, Wayland+X11, Shared & Static)
         runs-on: ubuntu-24.04-arm
         env:
             CC: clang
+            CXX: clang++
         steps:
             - uses: actions/checkout@main
               with:
@@ -70,13 +101,14 @@ jobs:
               run: |
                   sudo apt update
                   sudo apt install -y \
-                    build-essential cmake \
+                    build-essential cmake lld \
                     libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev \
                     libwayland-dev libxkbcommon-dev
 
+            # ===== Shared =====
             - name: Configure Wayland+X11 shared library
               run: >
-                  cmake -S glfw -B glfw/build
+                  cmake -S glfw -B glfw/build/shared
                   -DCMAKE_BUILD_TYPE=MinSizeRel
                   -DBUILD_SHARED_LIBS=ON
                   -DGLFW_BUILD_WAYLAND=ON
@@ -85,17 +117,45 @@ jobs:
                   -DGLFW_BUILD_TESTS=OFF
                   -DGLFW_BUILD_DOCS=OFF
                   -DGLFW_INSTALL=OFF
-                  -DCMAKE_C_FLAGS="-ffunction-sections -fdata-sections"
-                  -DCMAKE_SHARED_LINKER_FLAGS="-Wl,--gc-sections -Wl,--as-needed -Wl,-O1"
+                  -DCMAKE_C_FLAGS="-Os -flto=thin -fvisibility=hidden -fvisibility-inlines-hidden -fno-ident -ffunction-sections -fdata-sections"
+                  -DCMAKE_SHARED_LINKER_FLAGS="-flto=thin -fuse-ld=lld -Wl,--gc-sections -Wl,--as-needed -Wl,--icf=all -Wl,--exclude-libs,ALL -Wl,--hash-style=gnu -Wl,-O1"
 
             - name: Build Wayland+X11 shared library
-              run: cmake --build glfw/build --parallel
+              run: cmake --build glfw/build/shared --parallel
 
-            - name: Upload Linux arm64 artifact
+            - name: Strip shared library
+              run: find glfw/build/shared/src -type f -name 'libglfw*.so*' ! -type l -exec strip --strip-unneeded {} +
+
+            - name: Upload Linux arm64 shared artifact
               uses: actions/upload-artifact@main
               with:
-                  name: glfw-linux-arm64
-                  path: glfw/build/src/*.so*
+                  name: glfw-linux-arm64-shared
+                  path: glfw/build/shared/src/*.so*
+                  if-no-files-found: error
+
+            # ===== Static =====
+            - name: Configure Wayland+X11 static library
+              run: >
+                  cmake -S glfw -B glfw/build/static
+                  -DCMAKE_BUILD_TYPE=MinSizeRel
+                  -DBUILD_SHARED_LIBS=OFF
+                  -DGLFW_BUILD_WAYLAND=ON
+                  -DGLFW_BUILD_X11=ON
+                  -DGLFW_BUILD_EXAMPLES=OFF
+                  -DGLFW_BUILD_TESTS=OFF
+                  -DGLFW_BUILD_DOCS=OFF
+                  -DGLFW_INSTALL=OFF
+                  -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+                  -DCMAKE_C_FLAGS="-Os -flto=thin -fvisibility=hidden -fvisibility-inlines-hidden -fno-ident -ffunction-sections -fdata-sections"
+
+            - name: Build Wayland+X11 static library
+              run: cmake --build glfw/build/static --parallel
+
+            - name: Upload Linux arm64 static artifact
+              uses: actions/upload-artifact@main
+              with:
+                  name: glfw-linux-arm64-static
+                  path: glfw/build/static/src/*.a
                   if-no-files-found: error
 
     build-macos:
@@ -122,7 +182,8 @@ jobs:
                   -DGLFW_BUILD_TESTS=OFF
                   -DGLFW_BUILD_DOCS=OFF
                   -DGLFW_INSTALL=OFF
-                  -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-dead_strip"
+                  -DCMAKE_C_FLAGS="-Os -flto=thin -fvisibility=hidden -fvisibility-inlines-hidden -fno-ident -ffunction-sections -fdata-sections"
+                  -DCMAKE_SHARED_LINKER_FLAGS="-flto=thin -Wl,-dead_strip -Wl,-dead_strip_dylibs -Wl,-O1"
 
             - name: Build macOS x86_64 shared library
               run: cmake --build glfw/build --parallel
@@ -147,10 +208,14 @@ jobs:
                   -DGLFW_BUILD_TESTS=OFF
                   -DGLFW_BUILD_DOCS=OFF
                   -DGLFW_INSTALL=OFF
-                  -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-dead_strip"
+                  -DCMAKE_C_FLAGS="-Os -flto=thin -fvisibility=hidden -fvisibility-inlines-hidden -fno-ident -ffunction-sections -fdata-sections"
+                  -DCMAKE_SHARED_LINKER_FLAGS="-flto=thin -Wl,-dead_strip -Wl,-dead_strip_dylibs -Wl,-O1"
 
             - name: Build macOS arm64 shared library
               run: cmake --build glfw/build --parallel
+
+            - name: Strip macOS arm64 library
+              run: find glfw/build/src -type f -name 'libglfw*.dylib' -exec strip -x {} +
 
             - name: Upload macOS arm64 artifact
               uses: actions/upload-artifact@main
@@ -180,8 +245,8 @@ jobs:
                   -DBUILD_SHARED_LIBS=ON
                   -DCMAKE_POLICY_DEFAULT_CMP0091=NEW
                   -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreadedDLL
-                  -DCMAKE_C_FLAGS_MINSIZEREL="/O1 /Ob1 /DNDEBUG /Gy /Gw /Zc:inline"
-                  -DCMAKE_SHARED_LINKER_FLAGS_MINSIZEREL="/OPT:REF /OPT:ICF /INCREMENTAL:NO"
+                  -DCMAKE_C_FLAGS_MINSIZEREL="/O1 /Ob1 /Oi /GF /GS- /Gy /Gw /Zc:inline /GL /DNDEBUG"
+                  -DCMAKE_SHARED_LINKER_FLAGS_MINSIZEREL="/LTCG /OPT:REF /OPT:ICF /INCREMENTAL:NO /DEBUG:NONE"
                   -DGLFW_BUILD_EXAMPLES=OFF
                   -DGLFW_BUILD_TESTS=OFF
                   -DGLFW_BUILD_DOCS=OFF
@@ -208,7 +273,7 @@ jobs:
                   -DBUILD_SHARED_LIBS=OFF
                   -DCMAKE_POLICY_DEFAULT_CMP0091=NEW
                   -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
-                  -DCMAKE_C_FLAGS_MINSIZEREL="/O1 /Ob1 /DNDEBUG /Gy /Gw /Zc:inline /GL"
+                  -DCMAKE_C_FLAGS_MINSIZEREL="/O1 /Ob1 /Oi /GF /GS- /Gy /Gw /Zc:inline /GL /DNDEBUG"
                   -DGLFW_BUILD_EXAMPLES=OFF
                   -DGLFW_BUILD_TESTS=OFF
                   -DGLFW_BUILD_DOCS=OFF
@@ -233,8 +298,8 @@ jobs:
                   -DBUILD_SHARED_LIBS=ON
                   -DCMAKE_POLICY_DEFAULT_CMP0091=NEW
                   -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreadedDLL
-                  -DCMAKE_C_FLAGS_MINSIZEREL="/O1 /Ob1 /DNDEBUG /Gy /Gw /Zc:inline"
-                  -DCMAKE_SHARED_LINKER_FLAGS_MINSIZEREL="/OPT:REF /OPT:ICF /INCREMENTAL:NO"
+                  -DCMAKE_C_FLAGS_MINSIZEREL="/O1 /Ob1 /Oi /GF /GS- /Gy /Gw /Zc:inline /GL /DNDEBUG"
+                  -DCMAKE_SHARED_LINKER_FLAGS_MINSIZEREL="/LTCG /OPT:REF /OPT:ICF /INCREMENTAL:NO /DEBUG:NONE"
                   -DGLFW_BUILD_EXAMPLES=OFF
                   -DGLFW_BUILD_TESTS=OFF
                   -DGLFW_BUILD_DOCS=OFF
@@ -261,7 +326,7 @@ jobs:
                   -DBUILD_SHARED_LIBS=OFF
                   -DCMAKE_POLICY_DEFAULT_CMP0091=NEW
                   -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
-                  -DCMAKE_C_FLAGS_MINSIZEREL="/O1 /Ob1 /DNDEBUG /Gy /Gw /Zc:inline /GL"
+                  -DCMAKE_C_FLAGS_MINSIZEREL="/O1 /Ob1 /Oi /GF /GS- /Gy /Gw /Zc:inline /GL /DNDEBUG"
                   -DGLFW_BUILD_EXAMPLES=OFF
                   -DGLFW_BUILD_TESTS=OFF
                   -DGLFW_BUILD_DOCS=OFF
