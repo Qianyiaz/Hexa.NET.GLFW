@@ -1,17 +1,43 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project>
     <PropertyGroup>
-        <_GlfwStaticRoot>$(MSBuildThisFileDirectory)../</_GlfwStaticRoot>
+        <GlfwStaticLink Condition="'$(GlfwStaticLink)' == ''">true</GlfwStaticLink>
     </PropertyGroup>
-    <ItemGroup>
+
+    <PropertyGroup Condition="'$(GlfwStaticLink)' == 'true' and '$(PublishAot)' == 'true' and $(RuntimeIdentifier.StartsWith('win-'))">
+        <_GlfwStaticLib>glfw3.lib</_GlfwStaticLib>
+        <_GlfwSharedLib>glfw3.dll</_GlfwSharedLib>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(GlfwStaticLink)' == 'true' and '$(PublishAot)' == 'true' and $(RuntimeIdentifier.StartsWith('linux-'))">
+        <_GlfwStaticLib>libglfw3.a</_GlfwStaticLib>
+        <_GlfwSharedLib>libglfw.so</_GlfwSharedLib>
+    </PropertyGroup>
+
+    <ItemGroup Condition="'$(_GlfwStaticLib)' != ''">
         <DirectPInvoke Include="glfw3" />
+        <NativeLibrary Include="$(MSBuildThisFileDirectory)../runtimes/$(RuntimeIdentifier)/native/$(_GlfwStaticLib)" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(_GlfwStaticLib)' == 'glfw3.lib'">
         <LinkerArg Include="gdi32.lib" />
         <LinkerArg Include="shell32.lib" />
     </ItemGroup>
-    <ItemGroup Condition="'$(PublishAot)' == 'true' And '$(RuntimeIdentifier)' == 'win-x64'">
-        <NativeLibrary Include="$(_GlfwStaticRoot)runtimes/win-x64/native/glfw3.lib" />
-    </ItemGroup>
-    <ItemGroup Condition="'$(PublishAot)' == 'true' And '$(RuntimeIdentifier)' == 'win-arm64'">
-        <NativeLibrary Include="$(_GlfwStaticRoot)runtimes/win-arm64/native/glfw3.lib" />
+
+    <ItemGroup Condition="'$(_GlfwStaticLib)' == 'libglfw3.a'">
+        <!-- X11 backend -->
+        <LinkerArg Include="-lX11" />
+        <LinkerArg Include="-lXrandr" />
+        <LinkerArg Include="-lXi" />
+        <LinkerArg Include="-lXcursor" />
+        <LinkerArg Include="-lXinerama" />
+        <!-- Wayland backend -->
+        <LinkerArg Include="-lwayland-client" />
+        <LinkerArg Include="-lwayland-egl" />
+        <LinkerArg Include="-lwayland-cursor" />
+        <LinkerArg Include="-lxkbcommon" />
+        <!-- Common -->
+        <LinkerArg Include="-lm" />
+        <LinkerArg Include="-ldl" />
+        <LinkerArg Include="-lpthread" />
     </ItemGroup>
 </Project>

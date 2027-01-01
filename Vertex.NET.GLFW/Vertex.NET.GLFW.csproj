@@ -9,7 +9,7 @@
 
     <PropertyGroup Condition="'$(Configuration)' == 'Release'">
         <Authors>Qianyiaz</Authors>
-        <Version>1.1.1</Version>
+        <Version>1.2.1</Version>
         <NoWarn>$(NoWarn);1591</NoWarn>
         <PackageId>Vertex.NET.GLFW</PackageId>
         <Description>A C# wrapper for Impeller</Description>
@@ -44,6 +44,18 @@
             <Pack>true</Pack>
         </None>
         <None Include="native\linux-x64\libglfw.so">
+            <Link>runtimes\linux-x64\native\%(RecursiveDir)%(Filename)%(Extension)</Link>
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+            <PackagePath>runtimes/linux-x64/native</PackagePath>
+            <Pack>true</Pack>
+        </None>
+        <None Include="native\linux-arm64\libglfw3.a">
+            <Link>runtimes\linux-arm64\native\%(RecursiveDir)%(Filename)%(Extension)</Link>
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+            <PackagePath>runtimes/linux-arm64/native</PackagePath>
+            <Pack>true</Pack>
+        </None>
+        <None Include="native\linux-x64\libglfw3.a">
             <Link>runtimes\linux-x64\native\%(RecursiveDir)%(Filename)%(Extension)</Link>
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
             <PackagePath>runtimes/linux-x64/native</PackagePath>
