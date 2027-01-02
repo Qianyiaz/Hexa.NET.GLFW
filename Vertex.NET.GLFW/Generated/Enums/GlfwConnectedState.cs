@@ -6,15 +6,14 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwConnectedState : int
-	{
-		GlfwConnected = 0x00040001,
-		GlfwDisconnected = 0x00040002,
-	}
+    public enum GlfwConnectedState : int
+    {
+        Connected = 0x00040001,
+        Disconnected = 0x00040002,
+    }
 }

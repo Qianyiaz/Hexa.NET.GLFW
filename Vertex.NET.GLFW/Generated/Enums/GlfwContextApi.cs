@@ -6,16 +6,15 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwContextApi : int
-	{
-		GlfwNativeContextApi = 0x00036001,
-		GlfwEglContextApi = 0x00036002,
-		GlfwOsmesaContextApi = 0x00036003,
-	}
+    public enum GlfwContextApi : int
+    {
+        NativeContextApi = 0x00036001,
+        EglContextApi = 0x00036002,
+        OsmesaContextApi = 0x00036003,
+    }
 }

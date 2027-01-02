@@ -6,16 +6,15 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwRobustness : int
-	{
-		GlfwNoRobustness = 0,
-		GlfwNoResetNotification = 0x00031001,
-		GlfwLoseContextOnReset = 0x00031002,
-	}
+    public enum GlfwRobustness : int
+    {
+        NoRobustness = 0,
+        NoResetNotification = 0x00031001,
+        LoseContextOnReset = 0x00031002,
+    }
 }

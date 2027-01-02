@@ -6,16 +6,15 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwOpenGlProfile : int
-	{
-		GlfwOpenglAnyProfile = 0,
-		GlfwOpenglCoreProfile = 0x00032001,
-		GlfwOpenglCompatProfile = 0x00032002,
-	}
+    public enum GlfwOpenGlProfile : int
+    {
+        OpenglAnyProfile = 0,
+        OpenglCoreProfile = 0x00032001,
+        OpenglCompatProfile = 0x00032002,
+    }
 }

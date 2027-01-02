@@ -6,19 +6,18 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwWindowAttribute : int
-	{
-		GlfwResizable = 0x00020003,
-		GlfwDecorated = 0x00020005,
-		GlfwAutoIconify = 0x00020006,
-		GlfwFloating = 0x00020007,
-		GlfwFocusOnShow = 0x0002000C,
-		GlfwMousePassthrough = 0x0002000D,
-	}
+    public enum GlfwWindowAttribute : int
+    {
+        Resizable = 0x00020003,
+        Decorated = 0x00020005,
+        AutoIconify = 0x00020006,
+        Floating = 0x00020007,
+        FocusOnShow = 0x0002000C,
+        MousePassthrough = 0x0002000D,
+    }
 }

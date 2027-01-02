@@ -6,15 +6,14 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwInitHintBool : int
-	{
-		GlfwCocoaChdirResources = 0x00051001,
-		GlfwCocoaMenubar = 0x00051002,
-	}
+    public enum GlfwInitHintBool : int
+    {
+        CocoaChdirResources = 0x00051001,
+        CocoaMenubar = 0x00051002,
+    }
 }

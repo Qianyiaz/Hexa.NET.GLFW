@@ -6,17 +6,16 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwWindowHintString : int
-	{
-		GlfwCocoaFrameName = 0x00023002,
-		GlfwX11ClassName = 0x00024001,
-		GlfwX11InstanceName = 0x00024002,
-		GlfwWaylandAppId = 0x00026001,
-	}
+    public enum GlfwWindowHintString : int
+    {
+        CocoaFrameName = 0x00023002,
+        X11ClassName = 0x00024001,
+        X11InstanceName = 0x00024002,
+        WaylandAppId = 0x00026001,
+    }
 }

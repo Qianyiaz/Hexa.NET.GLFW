@@ -6,16 +6,15 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwInputAction : int
-	{
-		GlfwRelease = 0,
-		GlfwPress = 1,
-		GlfwRepeat = 2,
-	}
+    public enum GlfwInputAction : int
+    {
+        Release = 0,
+        Press = 1,
+        Repeat = 2,
+    }
 }

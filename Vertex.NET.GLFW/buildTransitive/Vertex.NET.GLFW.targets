@@ -14,7 +14,7 @@
     </PropertyGroup>
 
     <ItemGroup Condition="'$(_GlfwStaticLib)' != ''">
-        <DirectPInvoke Include="glfw3" />
+        <DirectPInvoke Include="glfw" />
         <NativeLibrary Include="$(MSBuildThisFileDirectory)../runtimes/$(RuntimeIdentifier)/native/$(_GlfwStaticLib)" />
     </ItemGroup>
 

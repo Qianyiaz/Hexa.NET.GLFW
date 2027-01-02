@@ -6,31 +6,30 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwWindowHintInt : int
-	{
-		GlfwPositionX = 0x0002000E,
-		GlfwPositionY = 0x0002000F,
-		GlfwRedBits = 0x00021001,
-		GlfwGreenBits = 0x00021002,
-		GlfwBlueBits = 0x00021003,
-		GlfwAlphaBits = 0x00021004,
-		GlfwDepthBits = 0x00021005,
-		GlfwStencilBits = 0x00021006,
-		GlfwAccumRedBits = 0x00021007,
-		GlfwAccumGreenBits = 0x00021008,
-		GlfwAccumBlueBits = 0x00021009,
-		GlfwAccumAlphaBits = 0x0002100A,
-		GlfwAuxBuffers = 0x0002100B,
-		GlfwSamples = 0x0002100D,
-		GlfwRefreshRate = 0x0002100F,
-		GlfwContextVersionMajor = 0x00022002,
-		GlfwContextVersionMinor = 0x00022003,
-		GlfwContextRevision = 0x00022004,
-	}
+    public enum GlfwWindowHintInt : int
+    {
+        PositionX = 0x0002000E,
+        PositionY = 0x0002000F,
+        RedBits = 0x00021001,
+        GreenBits = 0x00021002,
+        BlueBits = 0x00021003,
+        AlphaBits = 0x00021004,
+        DepthBits = 0x00021005,
+        StencilBits = 0x00021006,
+        AccumRedBits = 0x00021007,
+        AccumGreenBits = 0x00021008,
+        AccumBlueBits = 0x00021009,
+        AccumAlphaBits = 0x0002100A,
+        AuxBuffers = 0x0002100B,
+        Samples = 0x0002100D,
+        RefreshRate = 0x0002100F,
+        ContextVersionMajor = 0x00022002,
+        ContextVersionMinor = 0x00022003,
+        ContextRevision = 0x00022004,
+    }
 }

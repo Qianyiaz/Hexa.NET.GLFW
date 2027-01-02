@@ -165,5 +165,6 @@ batch.Start()
     .AddPrePatch(new ConstantsToEnumPatch("GLFW_RELEASE_BEHAVIOR_", "GlfwReleaseBehavior", "int", [], ["GLFW_ANY_RELEASE_BEHAVIOR"]))
     .AddPrePatch(new ConstantsToEnumPatch("GLFW_ANGLE_PLATFORM_TYPE_", "GlfwAnglePlatformType", "int"))
     .AddPostPatch(new SuppressGcTransitionPatch())
+    .AddPostPatch(new EnumItemPrefixStripPatch(["Glfw", "GLFW"]))
     .Generate("include/main.h", "../../../../Vertex.NET.GLFW/Generated", [.. Directory.GetFiles("include")])
     .Finish();

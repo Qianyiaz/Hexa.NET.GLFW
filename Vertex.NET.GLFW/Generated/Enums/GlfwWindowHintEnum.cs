@@ -6,18 +6,17 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwWindowHintEnum : int
-	{
-		GlfwClientApi = 0x00022001,
-		GlfwContextRobustness = 0x00022005,
-		GlfwOpenglProfile = 0x00022008,
-		GlfwContextReleaseBehavior = 0x00022009,
-		GlfwContextCreationApi = 0x0002200B,
-	}
+    public enum GlfwWindowHintEnum : int
+    {
+        ClientApi = 0x00022001,
+        ContextRobustness = 0x00022005,
+        OpenglProfile = 0x00022008,
+        ContextReleaseBehavior = 0x00022009,
+        ContextCreationApi = 0x0002200B,
+    }
 }

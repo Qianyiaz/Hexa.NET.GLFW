@@ -6,19 +6,18 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwInputMode : int
-	{
-		GlfwCursor = 0x00033001,
-		GlfwStickyKeys = 0x00033002,
-		GlfwStickyMouseButtons = 0x00033003,
-		GlfwLockKeyMods = 0x00033004,
-		GlfwRawMouseMotion = 0x00033005,
-		GlfwUnlimitedMouseButtons = 0x00033006,
-	}
+    public enum GlfwInputMode : int
+    {
+        Cursor = 0x00033001,
+        StickyKeys = 0x00033002,
+        StickyMouseButtons = 0x00033003,
+        LockKeyMods = 0x00033004,
+        RawMouseMotion = 0x00033005,
+        UnlimitedMouseButtons = 0x00033006,
+    }
 }

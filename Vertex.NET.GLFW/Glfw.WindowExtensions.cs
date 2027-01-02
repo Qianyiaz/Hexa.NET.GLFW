@@ -223,7 +223,7 @@ public static class WindowExtensions
 
         /// <summary>
         ///     Reads a boolean window attribute
-        ///     (e.g. <see cref="GlfwWindowAttributeGetBool.GlfwFocused" />).
+        ///     (e.g. <see cref="GlfwWindowAttributeGetBool.Focused" />).
         /// </summary>
         /// <param name="attrib">The window attribute to query.</param>
         /// <returns><c>true</c> if the attribute value is non-zero; otherwise <c>false</c>.</returns>
@@ -291,22 +291,6 @@ public static class WindowExtensions
         #region Input mode
 
         /// <summary>
-        ///     Gets the value of an input mode.
-        /// </summary>
-        /// <param name="mode">The input mode to query.</param>
-        /// <returns>The current mode value.</returns>
-        public int GetInputMode(GlfwInputMode mode)
-            => Glfw.GetInputMode(window, (int)mode);
-
-        /// <summary>
-        ///     Sets the value of an input mode.
-        /// </summary>
-        /// <param name="mode">The input mode to set.</param>
-        /// <param name="value">The new value.</param>
-        public void SetInputMode(GlfwInputMode mode, int value)
-            => Glfw.SetInputMode(window, (int)mode, value);
-
-        /// <summary>
         ///     Sets a boolean input mode.
         /// </summary>
         /// <param name="mode">The input mode to set.</param>
@@ -319,44 +303,44 @@ public static class WindowExtensions
         /// </summary>
         /// <returns>The cursor mode value.</returns>
         public GlfwCursorMode GetCursorMode()
-            => (GlfwCursorMode)Glfw.GetInputMode(window, (int)GlfwInputMode.GlfwCursor);
+            => (GlfwCursorMode)Glfw.GetInputMode(window, (int)GlfwInputMode.Cursor);
 
         /// <summary>
         ///     Sets the cursor mode.
         /// </summary>
         /// <param name="mode">The cursor mode to set.</param>
         public void SetCursorMode(GlfwCursorMode mode)
-            => Glfw.SetInputMode(window, (int)GlfwInputMode.GlfwCursor, (int)mode);
+            => Glfw.SetInputMode(window, (int)GlfwInputMode.Cursor, (int)mode);
 
         /// <summary>
         ///     Returns whether sticky keys mode is enabled.
         /// </summary>
         public bool IsStickyKeys()
-            => Glfw.GetInputMode(window, (int)GlfwInputMode.GlfwStickyKeys) != 0;
+            => Glfw.GetInputMode(window, (int)GlfwInputMode.StickyKeys) != 0;
 
         /// <summary>
         ///     Returns whether sticky mouse buttons mode is enabled.
         /// </summary>
         public bool IsStickyMouseButtons()
-            => Glfw.GetInputMode(window, (int)GlfwInputMode.GlfwStickyMouseButtons) != 0;
+            => Glfw.GetInputMode(window, (int)GlfwInputMode.StickyMouseButtons) != 0;
 
         /// <summary>
         ///     Returns whether raw mouse motion is enabled.
         /// </summary>
         public bool IsRawMouseMotion()
-            => Glfw.GetInputMode(window, (int)GlfwInputMode.GlfwRawMouseMotion) != 0;
+            => Glfw.GetInputMode(window, (int)GlfwInputMode.RawMouseMotion) != 0;
 
         /// <summary>
         ///     Returns whether lock key modifier flags are enabled.
         /// </summary>
         public bool IsLockKeyMods()
-            => Glfw.GetInputMode(window, (int)GlfwInputMode.GlfwLockKeyMods) != 0;
+            => Glfw.GetInputMode(window, (int)GlfwInputMode.LockKeyMods) != 0;
 
         /// <summary>
         ///     Returns whether unlimited mouse buttons mode is enabled.
         /// </summary>
         public bool AreUnlimitedMouseButtons()
-            => Glfw.GetInputMode(window, (int)GlfwInputMode.GlfwUnlimitedMouseButtons) != 0;
+            => Glfw.GetInputMode(window, (int)GlfwInputMode.UnlimitedMouseButtons) != 0;
 
         #endregion
 
@@ -367,9 +351,9 @@ public static class WindowExtensions
         /// </summary>
         /// <param name="key">The key to query.</param>
         /// <returns>
-        ///     <see cref="GlfwInputAction.GlfwPress" /> or
-        ///     <see cref="GlfwInputAction.GlfwRelease" />. Note: this function never
-        ///     returns <see cref="GlfwInputAction.GlfwRepeat" />; repeats are only
+        ///     <see cref="GlfwInputAction.Press" /> or
+        ///     <see cref="GlfwInputAction.Release" />. Note: this function never
+        ///     returns <see cref="GlfwInputAction.Repeat" />; repeats are only
         ///     delivered via the key callback.
         /// </returns>
         public GlfwInputAction GetKey(GlfwKey key)
@@ -380,8 +364,8 @@ public static class WindowExtensions
         /// </summary>
         /// <param name="button">The mouse button to query.</param>
         /// <returns>
-        ///     <see cref="GlfwInputAction.GlfwPress" /> or
-        ///     <see cref="GlfwInputAction.GlfwRelease" />.
+        ///     <see cref="GlfwInputAction.Press" /> or
+        ///     <see cref="GlfwInputAction.Release" />.
         /// </returns>
         public GlfwInputAction GetMouseButton(GlfwMouse button)
             => (GlfwInputAction)Glfw.GetMouseButton(window, (int)button);
@@ -392,7 +376,7 @@ public static class WindowExtensions
         /// <param name="key">The key to query.</param>
         /// <returns><c>true</c> if the key is pressed; otherwise <c>false</c>.</returns>
         public bool IsKeyDown(GlfwKey key)
-            => Glfw.GetKey(window, (int)key) == (int)GlfwInputAction.GlfwPress;
+            => Glfw.GetKey(window, (int)key) == (int)GlfwInputAction.Press;
 
         /// <summary>
         ///     Returns whether the specified mouse button is currently pressed.
@@ -400,7 +384,7 @@ public static class WindowExtensions
         /// <param name="button">The mouse button to query.</param>
         /// <returns><c>true</c> if the button is pressed; otherwise <c>false</c>.</returns>
         public bool IsMouseButtonDown(GlfwMouse button)
-            => Glfw.GetMouseButton(window, (int)button) == (int)GlfwInputAction.GlfwPress;
+            => Glfw.GetMouseButton(window, (int)button) == (int)GlfwInputAction.Press;
 
         #endregion
 

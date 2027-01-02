@@ -6,38 +6,37 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwWindowHintBool : int
-	{
-		GlfwFocused = 0x00020001,
-		GlfwIconified = 0x00020002,
-		GlfwResizable = 0x00020003,
-		GlfwVisible = 0x00020004,
-		GlfwDecorated = 0x00020005,
-		GlfwAutoIconify = 0x00020006,
-		GlfwFloating = 0x00020007,
-		GlfwMaximized = 0x00020008,
-		GlfwCenterCursor = 0x00020009,
-		GlfwTransparentFramebuffer = 0x0002000A,
-		GlfwHovered = 0x0002000B,
-		GlfwFocusOnShow = 0x0002000C,
-		GlfwStereo = 0x0002100C,
-		GlfwSrgbCapable = 0x0002100E,
-		GlfwDoublebuffer = 0x00021010,
-		GlfwOpenglForwardCompat = 0x00022006,
-		GlfwContextDebug = 0x00022007,
-		GlfwOpenglDebugContext = GlfwContextDebug,
-		GlfwContextNoError = 0x0002200A,
-		GlfwScaleToMonitor = 0x0002200C,
-		GlfwScaleFramebuffer = 0x0002200D,
-		GlfwCocoaRetinaFramebuffer = 0x00023001,
-		GlfwCocoaGraphicsSwitching = 0x00023003,
-		GlfwWin32KeyboardMenu = 0x00025001,
-		GlfwWin32Showdefault = 0x00025002,
-	}
+    public enum GlfwWindowHintBool : int
+    {
+        Focused = 0x00020001,
+        Iconified = 0x00020002,
+        Resizable = 0x00020003,
+        Visible = 0x00020004,
+        Decorated = 0x00020005,
+        AutoIconify = 0x00020006,
+        Floating = 0x00020007,
+        Maximized = 0x00020008,
+        CenterCursor = 0x00020009,
+        TransparentFramebuffer = 0x0002000A,
+        Hovered = 0x0002000B,
+        FocusOnShow = 0x0002000C,
+        Stereo = 0x0002100C,
+        SrgbCapable = 0x0002100E,
+        Doublebuffer = 0x00021010,
+        OpenglForwardCompat = 0x00022006,
+        ContextDebug = 0x00022007,
+        OpenglDebugContext = ContextDebug,
+        ContextNoError = 0x0002200A,
+        ScaleToMonitor = 0x0002200C,
+        ScaleFramebuffer = 0x0002200D,
+        CocoaRetinaFramebuffer = 0x00023001,
+        CocoaGraphicsSwitching = 0x00023003,
+        Win32KeyboardMenu = 0x00025001,
+        Win32Showdefault = 0x00025002,
+    }
 }

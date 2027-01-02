@@ -6,15 +6,14 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwWaylandLibDecor : int
-	{
-		GlfwWaylandPreferLibdecor = 0x00038001,
-		GlfwWaylandDisableLibdecor = 0x00038002,
-	}
+    public enum GlfwWaylandLibDecor : int
+    {
+        WaylandPreferLibdecor = 0x00038001,
+        WaylandDisableLibdecor = 0x00038002,
+    }
 }

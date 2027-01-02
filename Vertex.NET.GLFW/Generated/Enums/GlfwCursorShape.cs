@@ -6,26 +6,25 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwCursorShape : int
-	{
-		GlfwArrowCursor = 0x00036001,
-		GlfwIbeamCursor = 0x00036002,
-		GlfwCrosshairCursor = 0x00036003,
-		GlfwPointingHandCursor = 0x00036004,
-		GlfwResizeEwCursor = 0x00036005,
-		GlfwResizeNsCursor = 0x00036006,
-		GlfwResizeNwseCursor = 0x00036007,
-		GlfwResizeNeswCursor = 0x00036008,
-		GlfwResizeAllCursor = 0x00036009,
-		GlfwNotAllowedCursor = 0x0003600A,
-		GlfwHresizeCursor = GlfwResizeEwCursor,
-		GlfwVresizeCursor = GlfwResizeNsCursor,
-		GlfwHandCursor = GlfwPointingHandCursor,
-	}
+    public enum GlfwCursorShape : int
+    {
+        ArrowCursor = 0x00036001,
+        IbeamCursor = 0x00036002,
+        CrosshairCursor = 0x00036003,
+        PointingHandCursor = 0x00036004,
+        ResizeEwCursor = 0x00036005,
+        ResizeNsCursor = 0x00036006,
+        ResizeNwseCursor = 0x00036007,
+        ResizeNeswCursor = 0x00036008,
+        ResizeAllCursor = 0x00036009,
+        NotAllowedCursor = 0x0003600A,
+        HresizeCursor = ResizeEwCursor,
+        VresizeCursor = ResizeNsCursor,
+        HandCursor = PointingHandCursor,
+    }
 }

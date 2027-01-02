@@ -6,16 +6,15 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwClientApi : int
-	{
-		GlfwNoApi = 0,
-		GlfwOpenglApi = 0x00030001,
-		GlfwOpenglEsApi = 0x00030002,
-	}
+    public enum GlfwClientApi : int
+    {
+        NoApi = 0,
+        OpenglApi = 0x00030001,
+        OpenglEsApi = 0x00030002,
+    }
 }

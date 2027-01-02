@@ -6,17 +6,16 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwInitHintInt : int
-	{
-		GlfwAnglePlatformType = 0x00050002,
-		GlfwPlatform = 0x00050003,
-		GlfwX11XcbVulkanSurface = 0x00052001,
-		GlfwWaylandLibdecor = 0x00053001,
-	}
+    public enum GlfwInitHintInt : int
+    {
+        AnglePlatformType = 0x00050002,
+        Platform = 0x00050003,
+        X11XcbVulkanSurface = 0x00052001,
+        WaylandLibdecor = 0x00053001,
+    }
 }

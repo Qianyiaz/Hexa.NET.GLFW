@@ -6,14 +6,13 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-
 using System;
 using HexaGen.Runtime;
 
 namespace Vertex.NET.GLFW
 {
-	public enum GlfwInitHintPlatform : int
-	{
-		GlfwAnyPlatform = 0x00060000,
-	}
+    public enum GlfwInitHintPlatform : int
+    {
+        AnyPlatform = 0x00060000,
+    }
 }
