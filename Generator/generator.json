@@ -1,7 +1,7 @@
 {
   "Namespace": "Vertex.NET.GLFW",
   "ApiName": "Glfw",
-  "LibName": "glfw3",
+  "LibName": "glfw",
   "WrapPointersAsHandle": true,
   "GeneratePlaceholderComments": false,
   "ImportType": "LibraryImport",

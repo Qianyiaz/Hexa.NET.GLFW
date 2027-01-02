@@ -15,7 +15,7 @@ namespace Vertex.NET.GLFW
 {
     public unsafe partial class Glfw
     {
-        internal const string LibName = "glfw3";
+        internal const string LibName = "glfw";
         /// <summary>
         /// <br/>
         /// This function initializes the GLFW library.  Before most GLFW functions can<br/>
